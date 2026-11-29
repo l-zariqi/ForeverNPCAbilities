@@ -68,6 +68,10 @@ function methods:CreateTexture(_, layer)
 end
 function methods:SetText(text) self.text = text end
 function methods:SetChecked(value) self.checked = value end
+function methods:GetChecked() return self.checked end
+function methods:IsVisible() return isVisible(self) end
+function methods:SetOwner(owner, anchor) self.owner, self.anchor = owner, anchor end
+function methods:ClearAllPoints() self.point = nil end
 function methods:SetVertexColor(...) self.vertexColor = {...} end
 function methods:SetColorTexture(...) self.color = {...} end
 function methods:SetTextColor(...) self.textColor = {...} end
@@ -85,6 +89,8 @@ function methods:SetDrawLayer(layer) self.drawLayer = layer end
 function methods:SetWidth(width) self.width = width end
 function methods:SetHeight(height) self.height = height end
 function methods:GetWidth() return self.width or 600 end
+function methods:EnableMouse(enabled) self.mouseEnabled = enabled end
+function methods:Enable() self.enabled = true end
 function methods:EnableKeyboard(enabled) self.keyboardEnabled = enabled end
 function methods:SetPropagateKeyboardInput(propagate) self.propagateKeyboard = propagate end
 function methods:SetValue(value)
@@ -110,6 +116,7 @@ function methods:GenerateMenu()
     for _, entry in ipairs(self.entries) do
         if entry.isSelected(entry.value) then
             self.text = entry.text
+            self.parent:SetSteppersEnabled()
             return
         end
     end
@@ -123,8 +130,13 @@ function methods:Pick(value)
             return
         end
     end
-    error("menu entry not found: " .. value)
+    error("menu entry not found")
 end
+
+MinimalSliderWithSteppersMixin = {
+    Event = {OnValueChanged = "OnValueChanged"},
+    Label = {Left = 1, Right = 2, Top = 3, Min = 4, Max = 5},
+}
 
 for _, method in ipairs({
     "SetAllPoints", "EnableMouseWheel", "SetJustifyH",
@@ -139,14 +151,60 @@ function CreateFrame(_, name, parent, template)
     local frame = newFrame(parent, name, template)
     if template == "InterfaceOptionsCheckButtonTemplate" then
         frame.Text = newFrame(frame)
-    elseif template == "OptionsSliderTemplate" then
-        frame.Low = newFrame(frame)
-        frame.High = newFrame(frame)
-        frame.Text = newFrame(frame)
-    elseif template == "WowStyle1DropdownTemplate" then
-        frame.scripts.OnShow = function(self) self:GenerateMenu() end
-        frame.scripts.OnEnter = function(self) self.nativeHover = true end
-        frame.scripts.OnLeave = function(self) self.nativeHover = false end
+    elseif template == "MinimalSliderWithSteppersTemplate" then
+        frame.Slider = newFrame(frame)
+        frame.Back = newFrame(frame)
+        frame.Forward = newFrame(frame)
+        frame.Labels = {}
+        for index = 1, 5 do
+            frame.Labels[index] = newFrame(frame)
+        end
+        frame.RightText = frame.Labels[MinimalSliderWithSteppersMixin.Label.Right]
+        frame.MinText = frame.Labels[MinimalSliderWithSteppersMixin.Label.Min]
+        frame.MaxText = frame.Labels[MinimalSliderWithSteppersMixin.Label.Max]
+        frame.Slider.scripts.OnEnter = function(self) self.nativeHover = true end
+        frame.Slider.scripts.OnLeave = function(self) self.nativeHover = false end
+        function frame:Init(value, minimum, maximum, steps, formatters)
+            self.minimum, self.maximum, self.step = minimum, maximum, (maximum - minimum) / steps
+            self.formatters = formatters
+            local function update(value)
+                for label, formatter in pairs(self.formatters) do
+                    self.Labels[label]:SetText(formatter(value))
+                end
+            end
+            self.Slider.value = value
+            update(value)
+            self.Slider:SetScript("OnValueChanged", function(_, changedValue)
+                update(changedValue)
+                if self.callback then self.callback(self, changedValue) end
+            end)
+        end
+        function frame.Slider:SetValue(value)
+            value = math.max(frame.minimum, math.min(frame.maximum, value))
+            value = frame.minimum + math.floor((value - frame.minimum) / frame.step + 0.5) * frame.step
+            if self.value ~= value then
+                methods.SetValue(self, value)
+            end
+        end
+        function frame:SetValue(value) self.Slider:SetValue(value) end
+        function frame:RegisterCallback(event, callback)
+            assert(event == MinimalSliderWithSteppersMixin.Event.OnValueChanged)
+            self.callback = callback
+        end
+        frame.Back:SetScript("OnClick", function() frame:SetValue(frame.Slider.value - frame.step) end)
+        frame.Forward:SetScript("OnClick", function() frame:SetValue(frame.Slider.value + frame.step) end)
+    elseif template == "SettingsDropdownWithButtonsTemplate" then
+        frame.Dropdown = newFrame(frame, nil, "WowStyle2DropdownTemplate")
+        frame.DecrementButton = newFrame(frame, nil, "WowStyle2IconButtonTemplate")
+        frame.IncrementButton = newFrame(frame, nil, "WowStyle2IconButtonTemplate")
+        frame.DecrementButton.normalAtlas = "common-dropdown-icon-back"
+        frame.DecrementButton.disabledAtlas = "common-dropdown-icon-back-disabled"
+        frame.IncrementButton.normalAtlas = "common-dropdown-icon-next"
+        frame.IncrementButton.disabledAtlas = "common-dropdown-icon-next-disabled"
+        for _, child in ipairs({frame.Dropdown, frame.DecrementButton, frame.IncrementButton}) do
+            child.scripts.OnEnter = function(self) self.nativeHover = true end
+            child.scripts.OnLeave = function(self) self.nativeHover = false end
+        end
     elseif template == "UIMenuButtonStretchTemplate" then
         frame.scripts.OnShow = function(self) self.nativeShow = true end
         frame.scripts.OnEnter = function(self) self.nativeHover = true end
@@ -182,8 +240,15 @@ Settings = {
     RegisterCanvasLayoutCategory = function(frame) return {frame = frame} end,
     RegisterAddOnCategory = function() end,
 }
+StaticPopupDialogs = {}
+local shownPopup
+function StaticPopup_Show(name) shownPopup = name end
+local reloaded = false
+function ReloadUI() reloaded = true end
+YES, NO = "Yes", "No"
 
 local addonHotkeyMode
+local previewCalls = {}
 local addon = {
     AbilityIconBorderStyles = {
         NONE = {label = "None"},
@@ -191,6 +256,9 @@ local addon = {
     },
     AbilityIconBorderStyleOrder = {"NONE", "QUICKSLOT"},
     SetHotkeyMode = function(mode) addonHotkeyMode = mode end,
+    RenderTooltipPreview = function(tooltip, keyActive, spell)
+        previewCalls[#previewCalls + 1] = {tooltip = tooltip, keyActive = keyActive, spell = spell}
+    end,
 }
 ForeverNPCAbilitiesDB = {
     enabled = true,
@@ -205,9 +273,38 @@ ForeverNPCAbilitiesDB = {
     colors = {name = {r = 0.3, g = 0.4, b = 0.5}},
 }
 
+local savedDatabase = ForeverNPCAbilitiesDB
+if arg and arg[1] == "deDE" then
+    savedDatabase.language = "deDE"
+end
+ForeverNPCAbilitiesDB = nil
 function GetLocale() return "enUS" end
 assert(loadfile("Locales.lua"))("ForeverNPCAbilities", addon)
 assert(loadfile("Options.lua"))("ForeverNPCAbilities", addon)
+assert(not addon.OptionsPanel)
+ForeverNPCAbilitiesDB = savedDatabase
+addon.InitializeLocale()
+addon.InitializeOptions()
+
+if arg and arg[1] == "deDE" then
+    assert(ForeverNPCAbilitiesLanguageDropdown.Dropdown.text == "Deutsch")
+    local selector = ForeverNPCAbilitiesPreviewSpellDropdown
+    assert(selector.Dropdown.text == "Normal")
+    assert(selector.Dropdown.entries[1].text == "Normal" and selector.Dropdown.entries[2].text == "Magie")
+    selector.NextButton.scripts.OnClick()
+    assert(selector.Dropdown.text == "Magie")
+    selector.NextButton.scripts.OnClick()
+    assert(selector.Dropdown.text == "Blutung")
+    local found = false
+    for _, frame in ipairs(frames) do
+        if frame.Text and frame.Text.text == "Fähigkeitsbeschreibungen immer anzeigen" then
+            found = true
+        end
+    end
+    assert(found, "options should use the saved German language")
+    print("German options startup test passed")
+    return
+end
 
 local function findByText(text)
     for _, frame in ipairs(frames) do
@@ -218,14 +315,37 @@ local function findByText(text)
     error("frame not found: " .. text)
 end
 
-local enabled = findByText("Enable NPC ability tooltips")
 local enemy = findByText("Enemy units")
 local friendly = findByText("Friendly units")
 local range = findByText("Show Range")
+local hideKnown = findByText('Hide the "Known abilities" line')
+local alwaysShowDescriptions = findByText("Always show ability descriptions")
+local colorNames = findByText("Color ability names by dispel type")
+local previewKey = findByText("Preview with description key active")
+local tooltipPreview = ForeverNPCAbilitiesOptionsPreview
+local previewDropdown = ForeverNPCAbilitiesPreviewSpellDropdown
+assert(tooltipPreview.template == "GameTooltipTemplate")
+assert(previewDropdown.point[2].text == "Tooltip preview" and previewDropdown.point[3] == "BOTTOMLEFT")
+assert(previewKey.point[2] == previewDropdown and previewKey.point[3] == "BOTTOMLEFT")
+assert(tooltipPreview.point[2] == previewKey and tooltipPreview.point[3] == "BOTTOMLEFT")
+assert(previewDropdown.Dropdown.text == "Normal")
+assert(previewDropdown.Dropdown.entries[1].text == "Normal" and previewDropdown.Dropdown.entries[2].text == "Magic")
+for _, frame in ipairs(frames) do
+    assert(not frame.Text or frame.Text.text ~= "Enable NPC ability tooltips")
+end
+assert(alwaysShowDescriptions.point[2] == hideKnown and alwaysShowDescriptions.point[3] == "BOTTOMLEFT")
+assert(colorNames.point[2] == alwaysShowDescriptions and colorNames.point[3] == "BOTTOMLEFT")
 local slider = ForeverNPCAbilitiesIconSizeSlider
+assert(slider.template == "MinimalSliderWithSteppersTemplate")
+assert(slider.width == 240 and slider.minimum == 8 and slider.maximum == 32 and slider.step == 1)
+assert(slider.MinText.text == "8" and slider.MaxText.text == "32")
+assert(slider.MinText.point[1] == "TOP" and slider.MinText.point[2] == slider.Slider)
+assert(slider.MinText.point[3] == "BOTTOMLEFT" and slider.MinText.point[5] == -4)
+assert(slider.MaxText.point[1] == "TOP" and slider.MaxText.point[2] == slider.Slider)
+assert(slider.MaxText.point[3] == "BOTTOMRIGHT" and slider.MaxText.point[5] == -4)
 local resetIconSizeButton
 for _, frame in ipairs(frames) do
-    if frame.text == "Reset icon size to default" then
+    if frame.text == "Reset size to default" then
         resetIconSizeButton = frame
         break
     end
@@ -247,6 +367,25 @@ for _, frame in ipairs(frames) do
     end
 end
 assert(title and titleUnderline)
+local languageDropdown = ForeverNPCAbilitiesLanguageDropdown
+assert(languageDropdown.point[2].text == "Language")
+local tooltipPreviewLabel = previewDropdown.point[2]
+assert(tooltipPreviewLabel.point[1] == "TOPLEFT" and tooltipPreviewLabel.point[2] == languageDropdown.point[2])
+assert(tooltipPreviewLabel.point[3] == "TOPLEFT" and tooltipPreviewLabel.point[5] == 0)
+assert(enemy.point[2].point[2] == languageDropdown)
+assert(languageDropdown.Dropdown.text == "Automatic" and ForeverNPCAbilitiesDB.language == "AUTO")
+languageDropdown.PreviousButton.scripts.OnClick()
+assert(ForeverNPCAbilitiesDB.language == "deDE" and languageDropdown.Dropdown.text == "German")
+assert(shownPopup == "FOREVER_NPC_ABILITIES_RELOAD_LANGUAGE")
+StaticPopupDialogs[shownPopup].OnAccept()
+assert(reloaded)
+shownPopup = nil
+languageDropdown:Refresh()
+assert(not shownPopup)
+languageDropdown.PreviousButton.scripts.OnClick()
+assert(ForeverNPCAbilitiesDB.language == "enUS" and languageDropdown.Dropdown.text == "English")
+languageDropdown.PreviousButton.scripts.OnClick()
+assert(ForeverNPCAbilitiesDB.language == "AUTO" and languageDropdown.Dropdown.text == "Automatic")
 local borderLabel, previewLabel
 for _, frame in ipairs(frames) do
     if frame.text == "Ability icon border texture" then
@@ -310,17 +449,28 @@ for _, frame in ipairs(frames) do
 end
 assert(sectionCount == 6)
 for _, dropdown in ipairs({
+    languageDropdown,
+    previewDropdown,
     ForeverNPCAbilitiesHotkeyModeDropdown,
     ForeverNPCAbilitiesDetailDisplayDropdown,
     ForeverNPCAbilitiesDetailLayoutDropdown,
     borderDropdown,
 }) do
-    assert(dropdown.template == "WowStyle1DropdownTemplate")
-    assert(dropdown.width == ForeverNPCAbilitiesDetailDisplayDropdown.width)
-    dropdown.scripts.OnEnter(dropdown)
-    assert(dropdown.nativeHover)
-    dropdown.scripts.OnLeave(dropdown)
-    assert(not dropdown.nativeHover)
+    assert(dropdown.width == 240 and dropdown.height == 25)
+    assert(dropdown.template == "SettingsDropdownWithButtonsTemplate")
+    assert(dropdown.Dropdown.template == "WowStyle2DropdownTemplate" and dropdown.Dropdown.width == 179)
+    assert(dropdown.PreviousButton.template == "WowStyle2IconButtonTemplate")
+    assert(dropdown.NextButton.template == "WowStyle2IconButtonTemplate")
+    assert(dropdown.PreviousButton.enabled and dropdown.NextButton.enabled)
+    dropdown.PreviousButton.scripts.OnEnter(dropdown.PreviousButton)
+    assert(GameTooltip.heading and GameTooltip.description)
+    assert(dropdown.PreviousButton.nativeHover)
+    dropdown.PreviousButton.scripts.OnLeave(dropdown.PreviousButton)
+    assert(not dropdown.PreviousButton.nativeHover)
+    dropdown.Dropdown.scripts.OnEnter(dropdown.Dropdown)
+    assert(dropdown.Dropdown.nativeHover)
+    dropdown.Dropdown.scripts.OnLeave(dropdown.Dropdown)
+    assert(not dropdown.Dropdown.nativeHover)
 end
 local swatches = {}
 for _, frame in ipairs(frames) do
@@ -336,8 +486,8 @@ assert(#swatches == 8)
 local nameSwatch = swatches[1]
 local poisonSwatch = swatches[4]
 
-enabled.scripts.OnEnter(enabled)
-assert(GameTooltip.heading[1] == "Enable NPC ability tooltips")
+alwaysShowDescriptions.scripts.OnEnter(alwaysShowDescriptions)
+assert(GameTooltip.heading[1] == "Always show ability descriptions")
 assert(GameTooltip.heading[2] == 1 and GameTooltip.heading[3] == 0.82 and GameTooltip.heading[4] == 0)
 assert(GameTooltip.description[2] == 1 and GameTooltip.description[3] == 1 and GameTooltip.description[4] == 1)
 assert(GameTooltip.description[5] == true)
@@ -345,6 +495,27 @@ assert(GameTooltip.description[5] == true)
 assert(not isVisible(addon.OptionsPanel), "options must start hidden")
 ForeverNPCAbilitiesDB.colors.name = {r = 0.6, g = 0.7, b = 0.8}
 addon.OptionsPanel:Show()
+assert(#previewCalls > 0 and previewCalls[#previewCalls].tooltip == tooltipPreview)
+assert(tooltipPreview.point[2] == previewKey)
+assert(previewCalls[#previewCalls].spell.spellID == 133)
+previewKey:SetChecked(true)
+previewKey.scripts.OnClick(previewKey)
+assert(previewCalls[#previewCalls].keyActive == true)
+for _, choice in ipairs({
+    {589, "Magic"}, {6546, "Bleed"}, {3427, "Disease"},
+    {14868, "Curse"}, {744, "Poison"}, {133, "Normal"},
+}) do
+    previewDropdown.NextButton.scripts.OnClick()
+    assert(previewDropdown.Dropdown.text == choice[2])
+    assert(previewCalls[#previewCalls].spell.spellID == choice[1])
+    assert(previewCalls[#previewCalls].keyActive == true)
+end
+local poisonChoice = previewDropdown.Dropdown.entries[6].value
+previewDropdown.Dropdown:Pick(poisonChoice)
+assert(previewDropdown.Dropdown.text == "Poison")
+assert(previewCalls[#previewCalls].spell.spellID == 744)
+previewDropdown.NextButton.scripts.OnClick()
+assert(previewDropdown.Dropdown.text == "Normal")
 assert(bindingButton.nativeShow and bindingButton.text == "Description key: Not set")
 bindingButton.scripts.OnClick(bindingButton, "LeftButton")
 assert(bindingButton.keyboardEnabled and bindingButton.text == "Press a key (Esc to cancel)")
@@ -364,47 +535,87 @@ local initialUnderlineWidth = titleUnderline.width
 local scrollFrame = titleUnderline.parent.parent
 scrollFrame.scripts.OnSizeChanged(scrollFrame, scrollFrame:GetWidth() + 100)
 assert(titleUnderline.width == initialUnderlineWidth + 100)
-assert(enabled.checked == true and enemy.checked == true and friendly.checked == false)
+assert(enemy.checked == true and friendly.checked == false and alwaysShowDescriptions.checked == false)
+local refreshedUnit
+GameTooltip.IsShown = function() return true end
+GameTooltip.GetUnit = function() return "Test NPC", "target" end
+GameTooltip.SetUnit = function(_, unit) refreshedUnit = unit end
+function UnitExists(unit) return unit == "target" end
+alwaysShowDescriptions:SetChecked(true)
+local previousPreviewCount = #previewCalls
+alwaysShowDescriptions.scripts.OnClick(alwaysShowDescriptions)
+assert(ForeverNPCAbilitiesDB.alwaysShowDescriptions == true)
+assert(refreshedUnit == "target")
+assert(#previewCalls > previousPreviewCount)
+GameTooltip.IsShown = function() return false end
 assert(range.checked == true)
-assert(ForeverNPCAbilitiesHotkeyModeDropdown.text == "Toggle")
-assert(ForeverNPCAbilitiesDetailDisplayDropdown.text == "Always")
-assert(#ForeverNPCAbilitiesDetailDisplayDropdown.entries == 2)
-assert(ForeverNPCAbilitiesDetailLayoutDropdown.text == "Inline")
-assert(ForeverNPCAbilitiesBorderStyleDropdown.text == "None")
-assert(slider.value == 23)
+assert(ForeverNPCAbilitiesHotkeyModeDropdown.Dropdown.text == "Toggle")
+assert(ForeverNPCAbilitiesDetailDisplayDropdown.Dropdown.text == "Always")
+assert(ForeverNPCAbilitiesDetailLayoutDropdown.Dropdown.text == "Inline")
+assert(ForeverNPCAbilitiesBorderStyleDropdown.Dropdown.text == "None")
+assert(slider.Slider.value == 23 and slider.RightText.text == "23 px")
+slider.Slider.scripts.OnEnter(slider.Slider)
+assert(slider.Slider.nativeHover and GameTooltip.heading[1] == "Spell icon size")
+slider.Slider.scripts.OnLeave(slider.Slider)
+assert(not slider.Slider.nativeHover)
+previousPreviewCount = #previewCalls
+slider.Back.scripts.OnClick()
+assert(slider.Slider.value == 22 and ForeverNPCAbilitiesDB.spellIconSize == 22)
+assert(slider.RightText.text == "22 px" and #previewCalls > previousPreviewCount)
+slider.Forward.scripts.OnClick()
+assert(slider.Slider.value == 23 and ForeverNPCAbilitiesDB.spellIconSize == 23)
+previousPreviewCount = #previewCalls
+slider:SetValue(8)
+assert(slider.Slider.value == 8)
+assert(ForeverNPCAbilitiesDB.spellIconSize == 8 and #previewCalls > previousPreviewCount)
+slider.Back.scripts.OnClick()
+assert(slider.Slider.value == 8 and ForeverNPCAbilitiesDB.spellIconSize == 8)
+slider:SetValue(32)
+assert(slider.Slider.value == 32)
+assert(ForeverNPCAbilitiesDB.spellIconSize == 32)
+slider.Forward.scripts.OnClick()
+assert(slider.Slider.value == 32 and ForeverNPCAbilitiesDB.spellIconSize == 32)
+slider.Slider:SetValue(19.6)
+assert(slider.Slider.value == 20 and slider.RightText.text == "20 px")
+assert(ForeverNPCAbilitiesDB.spellIconSize == 20)
+previousPreviewCount = #previewCalls
 resetIconSizeButton.scripts.OnClick()
-assert(slider.value == 16 and ForeverNPCAbilitiesDB.spellIconSize == 16)
+assert(slider.Slider.value == 16 and ForeverNPCAbilitiesDB.spellIconSize == 16)
+assert(#previewCalls > previousPreviewCount)
 assert(nameSwatch.colorTexture.vertexColor[1] == 0.6)
 assert(poisonSwatch.colorTexture.vertexColor[2] == ForeverNPCAbilitiesDB.colors.poison.g)
 assert(previewGlows[1].shown and not previewGlows[2].shown)
-ForeverNPCAbilitiesHotkeyModeDropdown:Pick("HOLD")
+ForeverNPCAbilitiesHotkeyModeDropdown.NextButton.scripts.OnClick()
 assert(ForeverNPCAbilitiesDB.hotkeyMode == "HOLD" and addonHotkeyMode == "HOLD")
-assert(ForeverNPCAbilitiesHotkeyModeDropdown.text == "Hold")
-ForeverNPCAbilitiesDetailDisplayDropdown:Pick("KEY")
+assert(ForeverNPCAbilitiesHotkeyModeDropdown.Dropdown.text == "Hold")
+ForeverNPCAbilitiesDetailDisplayDropdown.NextButton.scripts.OnClick()
 assert(ForeverNPCAbilitiesDB.detailDisplayMode == "KEY")
-assert(ForeverNPCAbilitiesDetailDisplayDropdown.text == "While key is active")
-ForeverNPCAbilitiesDetailLayoutDropdown:Pick("UNDER")
-assert(ForeverNPCAbilitiesDB.detailLayout == "UNDER" and ForeverNPCAbilitiesDetailLayoutDropdown.text == "Under name")
-borderDropdown:Pick("QUICKSLOT")
-assert(ForeverNPCAbilitiesDB.abilityIconBorderStyle == "QUICKSLOT" and borderDropdown.text == "Quickslot frame")
+assert(ForeverNPCAbilitiesDetailDisplayDropdown.Dropdown.text == "While key is active")
+assert(previewCalls[#previewCalls].keyActive == true)
+ForeverNPCAbilitiesDetailLayoutDropdown.PreviousButton.scripts.OnClick()
+assert(ForeverNPCAbilitiesDB.detailLayout == "UNDER" and ForeverNPCAbilitiesDetailLayoutDropdown.Dropdown.text == "Under name")
+previousPreviewCount = #previewCalls
+borderDropdown.NextButton.scripts.OnClick()
+assert(ForeverNPCAbilitiesDB.abilityIconBorderStyle == "QUICKSLOT" and borderDropdown.Dropdown.text == "Quickslot frame")
+assert(#previewCalls > previousPreviewCount)
 assert(not previewGlows[1].shown and previewGlows[2].shown)
-borderDropdown:Pick("NONE")
+borderDropdown.PreviousButton.scripts.OnClick()
 assert(previewGlows[1].shown and not previewGlows[2].shown)
 previewIcons[2].parent.scripts.OnClick()
 assert(not previewGlows[1].shown and previewGlows[2].shown)
-assert(borderDropdown.text == "Quickslot frame")
+assert(borderDropdown.Dropdown.text == "Quickslot frame")
 previewIcons[1].parent.scripts.OnClick()
 
 addon.OptionsPanel:Hide()
-ForeverNPCAbilitiesDB.enabled = false
+ForeverNPCAbilitiesDB.alwaysShowDescriptions = false
 ForeverNPCAbilitiesDB.hotkeyMode = "HOLD"
 ForeverNPCAbilitiesDB.details.range = false
 ForeverNPCAbilitiesDB.spellIconSize = 18
 ForeverNPCAbilitiesDB.colors.name = {r = 0.2, g = 0.3, b = 0.4}
 addon.OptionsPanel:Show()
-assert(enabled.checked == false and range.checked == false)
-assert(ForeverNPCAbilitiesHotkeyModeDropdown.text == "Hold")
-assert(slider.value == 18)
+assert(alwaysShowDescriptions.checked == false and range.checked == false)
+assert(ForeverNPCAbilitiesHotkeyModeDropdown.Dropdown.text == "Hold")
+assert(slider.Slider.value == 18 and slider.RightText.text == "18 px")
 assert(nameSwatch.colorTexture.vertexColor[1] == 0.2)
 
 ColorPickerFrame = {
@@ -412,9 +623,11 @@ ColorPickerFrame = {
     GetColorRGB = function() return 0.9, 0.1, 0.2 end,
 }
 nameSwatch.scripts.OnClick(nameSwatch)
+previousPreviewCount = #previewCalls
 ColorPickerFrame.info.swatchFunc()
 assert(nameSwatch.colorTexture.vertexColor[1] == 0.9)
 assert(ForeverNPCAbilitiesDB.colors.name.r == 0.9)
+assert(#previewCalls > previousPreviewCount)
 ColorPickerFrame.info.cancelFunc({r = 0.2, g = 0.3, b = 0.4})
 assert(nameSwatch.colorTexture.vertexColor[1] == 0.2)
 assert(ForeverNPCAbilitiesDB.colors.name.r == 0.2)

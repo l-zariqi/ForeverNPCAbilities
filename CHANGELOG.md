@@ -1,3 +1,7 @@
+## Version 1.7.0
+- Added a tooltip preview in the options page.
+- Support for German localisation thanks to [byi77](https://github.com/byi77).
+
 ## Version 1.6.0
 - Added abilities for 143 new NPCs.
 - Added missing abilities for 15 existing NPCs.

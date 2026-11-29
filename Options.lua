@@ -1,6 +1,8 @@
 local addonName, addon = ...
 local L = addon.L
 
+function addon.InitializeOptions()
+
 local descriptionKeyBinding = "CLICK ForeverNPCAbilitiesDescriptionKeyButton:LeftButton"
 local defaultSpellIconSize = 16
 local minimumSpellIconSize = 8
@@ -51,6 +53,9 @@ end
 local function getDatabase()
     if type(ForeverNPCAbilitiesDB) ~= "table" then
         ForeverNPCAbilitiesDB = {}
+    end
+    if ForeverNPCAbilitiesDB.language ~= "enUS" and ForeverNPCAbilitiesDB.language ~= "deDE" then
+        ForeverNPCAbilitiesDB.language = "AUTO"
     end
     if type(ForeverNPCAbilitiesDB.enabled) ~= "boolean" then
         ForeverNPCAbilitiesDB.enabled = true
@@ -162,6 +167,7 @@ local function getAbilityColor(colorKey)
 end
 
 local refreshCurrentTooltip
+local refreshTooltipPreview
 
 local updateBorderStylePreviews
 
@@ -208,6 +214,9 @@ end
 
 local function updateBindingText(button)
     button:SetText(L["Description key: "] .. getBindingText())
+    if refreshTooltipPreview then
+        refreshTooltipPreview()
+    end
 end
 
 local function clearBinding()
@@ -254,7 +263,7 @@ optionsScrollFrame:SetScript("OnMouseWheel", function(self, delta)
 end)
 
 local contentPanel = CreateFrame("Frame", nil, optionsScrollFrame)
-contentPanel:SetHeight(1088)
+contentPanel:SetHeight(1140)
 optionsScrollFrame:SetScrollChild(contentPanel)
 
 local sectionSpacing = 20
@@ -269,6 +278,61 @@ local function setOptionTooltip(frame, title, text)
     frame:HookScript("OnLeave", function()
         GameTooltip:Hide()
     end)
+end
+
+local function createCycleControl(name, choices, getValue, setValue, title, text)
+    local control = CreateFrame("Frame", name, contentPanel, "SettingsDropdownWithButtonsTemplate")
+    control:SetSize(240, 25)
+    control:EnableMouse(true)
+    setOptionTooltip(control, title, text)
+
+    local dropdown = control.Dropdown
+    dropdown:SetWidth(179)
+    setOptionTooltip(dropdown, title, text)
+    control.PreviousButton = control.DecrementButton
+    control.NextButton = control.IncrementButton
+
+    -- Keep the existing wraparound behavior when the native menu updates its steppers.
+    function control:SetSteppersEnabled()
+        self.DecrementButton:Enable()
+        self.IncrementButton:Enable()
+    end
+
+    dropdown:SetupMenu(function(_, menu)
+        for _, choice in ipairs(choices) do
+            menu:CreateRadio(choice.text, function(value)
+                return getValue() == value
+            end, function(value)
+                setValue(value)
+            end, choice.value)
+        end
+    end)
+
+    function control:Refresh()
+        dropdown:GenerateMenu()
+    end
+
+    local function setupArrow(button, direction)
+        setOptionTooltip(button, title, text)
+        button:SetScript("OnClick", function()
+            local current = getValue()
+            local nextIndex = 1
+            for index, choice in ipairs(choices) do
+                if choice.value == current then
+                    nextIndex = (index - 1 + direction) % #choices + 1
+                    break
+                end
+            end
+            setValue(choices[nextIndex].value)
+            control:Refresh()
+        end)
+    end
+
+    setupArrow(control.PreviousButton, -1)
+    setupArrow(control.NextButton, 1)
+    control:SetScript("OnShow", control.Refresh)
+    control:Refresh()
+    return control
 end
 
 local title = contentPanel:CreateFontString(nil, "ARTWORK", "GameFontHighlightHuge")
@@ -295,37 +359,92 @@ description:SetWidth(580)
 description:SetJustifyH("LEFT")
 -- description:SetText("Set a key to hold while hovering over an NPC to show ability descriptions.")
 
-local enabledCheck = CreateFrame("CheckButton", nil, contentPanel, "InterfaceOptionsCheckButtonTemplate")
-enabledCheck:SetPoint("TOPLEFT", description, "BOTTOMLEFT", -4, -16)
-enabledCheck.Text:SetText(L["Enable NPC ability tooltips"])
-enabledCheck.Text:SetTextColor(1, 1, 1)
-setOptionTooltip(enabledCheck, L["Enable NPC ability tooltips"], L["Show known NPC abilities in unit tooltips."])
-enabledCheck:SetScript("OnShow", function(self)
-    self:SetChecked(getDatabase().enabled)
-end)
-enabledCheck:SetScript("OnClick", function(self)
-    getDatabase().enabled = self:GetChecked()
-end)
+local languageLabel = contentPanel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+languageLabel:SetPoint("TOPLEFT", description, "BOTTOMLEFT", 0, -16)
+languageLabel:SetText(L["Language"])
 
-local alwaysShowDescriptionsCheck = CreateFrame("CheckButton", nil, contentPanel, "InterfaceOptionsCheckButtonTemplate")
-alwaysShowDescriptionsCheck:SetPoint("TOPLEFT", enabledCheck, "BOTTOMLEFT", 0, -4)
-alwaysShowDescriptionsCheck.Text:SetText(L["Always show ability descriptions"])
-alwaysShowDescriptionsCheck.Text:SetTextColor(1, 1, 1)
-setOptionTooltip(alwaysShowDescriptionsCheck, L["Always show ability descriptions"], L["Show available ability descriptions without holding the description key."])
-alwaysShowDescriptionsCheck:SetScript("OnShow", function(self)
-    self:SetChecked(getDatabase().alwaysShowDescriptions)
-end)
-alwaysShowDescriptionsCheck:SetScript("OnClick", function(self)
-    getDatabase().alwaysShowDescriptions = self:GetChecked()
-    if GameTooltip:IsShown() then
-        local _, unit = GameTooltip:GetUnit()
-        if unit and UnitExists(unit) then
-            GameTooltip:SetUnit(unit)
-        end
+StaticPopupDialogs["FOREVER_NPC_ABILITIES_RELOAD_LANGUAGE"] = {
+    text = L["The language change will take effect after reloading the UI. Reload now?"],
+    button1 = YES,
+    button2 = NO,
+    OnAccept = function() ReloadUI() end,
+    timeout = 0,
+    whileDead = true,
+    hideOnEscape = true,
+}
+
+local languageDropdown = createCycleControl(
+    "ForeverNPCAbilitiesLanguageDropdown",
+    {
+        {value = "AUTO", text = L["Automatic"]},
+        {value = "enUS", text = L["English"]},
+        {value = "deDE", text = L["German"]},
+    },
+    function() return getDatabase().language end,
+    function(value)
+        getDatabase().language = value
+        StaticPopup_Show("FOREVER_NPC_ABILITIES_RELOAD_LANGUAGE")
+    end,
+    L["Language"],
+    L["Choose the addon language. Automatic uses the game client's language. Changes take effect after reloading the UI."]
+)
+languageDropdown:SetPoint("TOPLEFT", languageLabel, "BOTTOMLEFT", 8, -4)
+
+local tooltipPreviewLabel = contentPanel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+tooltipPreviewLabel:SetPoint("TOPLEFT", languageLabel, "TOPLEFT", 304, 0)
+tooltipPreviewLabel:SetText(L["Tooltip preview"])
+
+local previewSpells = {
+    {spellID = 133, label = L["Normal"], texture = "Interface\\Icons\\Spell_Fire_FlameBolt"},
+    {spellID = 589, label = L["Magic"], texture = "Interface\\Icons\\Spell_Shadow_ShadowWordPain"},
+    {spellID = 6546, label = L["Bleed"], texture = "Interface\\Icons\\Ability_Gouge"},
+    {spellID = 3427, label = L["Disease"], texture = "Interface\\Icons\\Spell_Nature_NullifyDisease"},
+    {spellID = 14868, label = L["Curse"], texture = "Interface\\Icons\\Spell_Shadow_CurseOfSargeras"},
+    {spellID = 744, label = L["Poison"], texture = "Interface\\Icons\\Ability_Poisons"},
+}
+local selectedPreviewSpell = previewSpells[1]
+local previewChoices = {}
+for _, spell in ipairs(previewSpells) do
+    previewChoices[#previewChoices + 1] = {value = spell, text = spell.label}
+end
+local previewSpellDropdown = createCycleControl(
+    "ForeverNPCAbilitiesPreviewSpellDropdown",
+    previewChoices,
+    function() return selectedPreviewSpell end,
+    function(value)
+        selectedPreviewSpell = value
+        refreshTooltipPreview()
+    end,
+    L["Preview ability"],
+    L["Choose the type of ability shown in the tooltip preview."]
+)
+previewSpellDropdown:SetPoint("TOPLEFT", tooltipPreviewLabel, "BOTTOMLEFT", 8, -4)
+
+local previewKeyCheck = CreateFrame("CheckButton", nil, contentPanel, "InterfaceOptionsCheckButtonTemplate")
+previewKeyCheck:SetPoint("TOPLEFT", previewSpellDropdown, "BOTTOMLEFT", -12, -4)
+previewKeyCheck.Text:SetText(L["Preview description"])
+previewKeyCheck.Text:SetTextColor(1, 1, 1)
+setOptionTooltip(previewKeyCheck, L["Preview description"], L["Show the preview as if the description key were active."])
+
+local tooltipPreview = CreateFrame("GameTooltip", "ForeverNPCAbilitiesOptionsPreview", contentPanel, "GameTooltipTemplate")
+tooltipPreview:SetOwner(contentPanel, "ANCHOR_NONE")
+tooltipPreview:ClearAllPoints()
+tooltipPreview:SetPoint("TOPLEFT", previewKeyCheck, "BOTTOMLEFT", 4, -6)
+tooltipPreview:SetWidth(240)
+
+refreshTooltipPreview = function()
+    if not optionsPanel:IsVisible() then
+        return
     end
-end)
+    tooltipPreview:SetOwner(contentPanel, "ANCHOR_NONE")
+    tooltipPreview:ClearAllPoints()
+    tooltipPreview:SetPoint("TOPLEFT", previewKeyCheck, "BOTTOMLEFT", 4, -6)
+    addon.RenderTooltipPreview(tooltipPreview, not not previewKeyCheck:GetChecked(), selectedPreviewSpell)
+end
+previewKeyCheck:SetScript("OnClick", refreshTooltipPreview)
 
 refreshCurrentTooltip = function()
+    refreshTooltipPreview()
     if GameTooltip:IsShown() then
         local _, unit = GameTooltip:GetUnit()
         if unit and UnitExists(unit) then
@@ -335,7 +454,7 @@ refreshCurrentTooltip = function()
 end
 
 local unitTypesLabel = contentPanel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-unitTypesLabel:SetPoint("TOPLEFT", alwaysShowDescriptionsCheck, "BOTTOMLEFT", 4, -sectionSpacing)
+unitTypesLabel:SetPoint("TOPLEFT", languageDropdown, "BOTTOMLEFT", -8, -sectionSpacing)
 unitTypesLabel:SetText(L["Show abilities for"])
 
 local enemyUnitsCheck = CreateFrame("CheckButton", nil, contentPanel, "InterfaceOptionsCheckButtonTemplate")
@@ -381,27 +500,23 @@ local hotkeyModeLabel = contentPanel:CreateFontString(nil, "ARTWORK", "GameFontN
 hotkeyModeLabel:SetPoint("TOPLEFT", neutralUnitsCheck, "BOTTOMLEFT", 4, -sectionSpacing)
 hotkeyModeLabel:SetText(L["Hotkey mode"])
 
-local hotkeyModeDropdown = CreateFrame("DropdownButton", "ForeverNPCAbilitiesHotkeyModeDropdown", contentPanel, "WowStyle1DropdownTemplate")
-hotkeyModeDropdown:SetPoint("TOPLEFT", hotkeyModeLabel, "BOTTOMLEFT", 8, -4)
-hotkeyModeDropdown:SetWidth(190)
-setOptionTooltip(hotkeyModeDropdown, L["Hotkey mode"], L["Hold mode shows descriptions only while the key is held. Toggle mode switches descriptions on or off each time the key is pressed."])
-
-hotkeyModeDropdown:SetupMenu(function(_, menu)
-    local modes = {
+local hotkeyModeDropdown = createCycleControl(
+    "ForeverNPCAbilitiesHotkeyModeDropdown",
+    {
         {value = "HOLD", text = L["Hold"]},
         {value = "TOGGLE", text = L["Toggle"]},
-    }
-    for _, mode in ipairs(modes) do
-        menu:CreateRadio(mode.text, function(value)
-            return getDatabase().hotkeyMode == value
-        end, function(value)
-            getDatabase().hotkeyMode = value
-            if addon.SetHotkeyMode then
-                addon.SetHotkeyMode(value)
-            end
-        end, mode.value)
-    end
-end)
+    },
+    function() return getDatabase().hotkeyMode end,
+    function(value)
+        getDatabase().hotkeyMode = value
+        if addon.SetHotkeyMode then
+            addon.SetHotkeyMode(value)
+        end
+    end,
+    L["Hotkey mode"],
+    L["Hold mode shows descriptions only while the key is held. Toggle mode switches descriptions on or off each time the key is pressed."]
+)
+hotkeyModeDropdown:SetPoint("TOPLEFT", hotkeyModeLabel, "BOTTOMLEFT", 8, -4)
 
 local bindingButton = CreateFrame("Button", nil, contentPanel, "UIMenuButtonStretchTemplate")
 bindingButton:SetSize(hotkeyModeDropdown:GetWidth() + 16, 24)
@@ -480,45 +595,37 @@ local detailsLabel = contentPanel:CreateFontString(nil, "ARTWORK", "GameFontNorm
 detailsLabel:SetPoint("TOPLEFT", bindingHelp, "BOTTOMLEFT", 0, -sectionSpacing)
 detailsLabel:SetText(L["Ability details"])
 
-local detailDisplayDropdown = CreateFrame("DropdownButton", "ForeverNPCAbilitiesDetailDisplayDropdown", contentPanel, "WowStyle1DropdownTemplate")
-detailDisplayDropdown:SetPoint("TOPLEFT", detailsLabel, "BOTTOMLEFT", 8, -4)
-detailDisplayDropdown:SetWidth(190)
-setOptionTooltip(detailDisplayDropdown, L["Ability detail display"], L["Choose whether enabled ability details are always shown or shown while the description key is active. Uncheck all details to hide them."])
-
-detailDisplayDropdown:SetupMenu(function(_, menu)
-    local modes = {
+local detailDisplayDropdown = createCycleControl(
+    "ForeverNPCAbilitiesDetailDisplayDropdown",
+    {
         {value = "ALWAYS", text = L["Always"]},
         {value = "KEY", text = L["While key is active"]},
-    }
-    for _, mode in ipairs(modes) do
-        menu:CreateRadio(mode.text, function(value)
-            return getDatabase().detailDisplayMode == value
-        end, function(value)
-            getDatabase().detailDisplayMode = value
-            refreshCurrentTooltip()
-        end, mode.value)
-    end
-end)
+    },
+    function() return getDatabase().detailDisplayMode end,
+    function(value)
+        getDatabase().detailDisplayMode = value
+        refreshCurrentTooltip()
+    end,
+    L["Ability detail display"],
+    L["Choose whether enabled ability details are always shown or shown while the description key is active. Uncheck all details to hide them."]
+)
+detailDisplayDropdown:SetPoint("TOPLEFT", detailsLabel, "BOTTOMLEFT", 8, -4)
 
-local detailLayoutDropdown = CreateFrame("DropdownButton", "ForeverNPCAbilitiesDetailLayoutDropdown", contentPanel, "WowStyle1DropdownTemplate")
-detailLayoutDropdown:SetPoint("TOPLEFT", detailDisplayDropdown, "BOTTOMLEFT", 0, -4)
-detailLayoutDropdown:SetWidth(190)
-setOptionTooltip(detailLayoutDropdown, L["Ability detail layout"], L["Choose whether range, cast time, and spell school appear on the ability name line or underneath it."])
-
-detailLayoutDropdown:SetupMenu(function(_, menu)
-    local layouts = {
+local detailLayoutDropdown = createCycleControl(
+    "ForeverNPCAbilitiesDetailLayoutDropdown",
+    {
         {value = "UNDER", text = L["Under name"]},
         {value = "INLINE", text = L["Inline"]},
-    }
-    for _, layout in ipairs(layouts) do
-        menu:CreateRadio(layout.text, function(value)
-            return getDatabase().detailLayout == value
-        end, function(value)
-            getDatabase().detailLayout = value
-            refreshCurrentTooltip()
-        end, layout.value)
-    end
-end)
+    },
+    function() return getDatabase().detailLayout end,
+    function(value)
+        getDatabase().detailLayout = value
+        refreshCurrentTooltip()
+    end,
+    L["Ability detail layout"],
+    L["Choose whether range, cast time, and spell school appear on the ability name line or underneath it."]
+)
+detailLayoutDropdown:SetPoint("TOPLEFT", detailDisplayDropdown, "BOTTOMLEFT", 0, -4)
 
 local detailOptions = {
     {key = "range", label = L["Show Range"]},
@@ -562,6 +669,19 @@ hideKnownAbilitiesLineCheck:SetScript("OnClick", function(self)
     refreshCurrentTooltip()
 end)
 
+local alwaysShowDescriptionsCheck = CreateFrame("CheckButton", nil, contentPanel, "InterfaceOptionsCheckButtonTemplate")
+alwaysShowDescriptionsCheck:SetPoint("TOPLEFT", hideKnownAbilitiesLineCheck, "BOTTOMLEFT", 0, -4)
+alwaysShowDescriptionsCheck.Text:SetText(L["Always show ability descriptions"])
+alwaysShowDescriptionsCheck.Text:SetTextColor(1, 1, 1)
+setOptionTooltip(alwaysShowDescriptionsCheck, L["Always show ability descriptions"], L["Show available ability descriptions without holding the description key."])
+alwaysShowDescriptionsCheck:SetScript("OnShow", function(self)
+    self:SetChecked(getDatabase().alwaysShowDescriptions)
+end)
+alwaysShowDescriptionsCheck:SetScript("OnClick", function(self)
+    getDatabase().alwaysShowDescriptions = self:GetChecked()
+    refreshCurrentTooltip()
+end)
+
 local appearanceOptions = {
     {
         key = "colorAbilityNames",
@@ -570,11 +690,11 @@ local appearanceOptions = {
     },
 }
 
-local lastAppearanceCheck = hideKnownAbilitiesLineCheck
+local lastAppearanceCheck = alwaysShowDescriptionsCheck
 for index, option in ipairs(appearanceOptions) do
     local optionKey = option.key
     local checkbox = CreateFrame("CheckButton", nil, contentPanel, "InterfaceOptionsCheckButtonTemplate")
-    checkbox:SetPoint("TOPLEFT", detailLayoutDropdown, "BOTTOMLEFT", -8, -4 - (#detailOptions + index) * 28)
+    checkbox:SetPoint("TOPLEFT", alwaysShowDescriptionsCheck, "BOTTOMLEFT", 0, -4 - (index - 1) * 28)
     checkbox.Text:SetText(option.label)
     checkbox.Text:SetTextColor(1, 1, 1)
     setOptionTooltip(checkbox, option.label, option.tooltip)
@@ -592,32 +712,23 @@ local borderStyleLabel = contentPanel:CreateFontString(nil, "ARTWORK", "GameFont
 borderStyleLabel:SetPoint("TOPLEFT", lastAppearanceCheck, "BOTTOMLEFT", 0, -sectionSpacing)
 borderStyleLabel:SetText(L["Ability icon border texture"])
 
-local borderStyleDropdown = CreateFrame(
-    "DropdownButton",
+local borderStyleChoices = {}
+for _, value in ipairs(addon.AbilityIconBorderStyleOrder) do
+    borderStyleChoices[#borderStyleChoices + 1] = {value = value, text = addon.AbilityIconBorderStyles[value].label}
+end
+local borderStyleDropdown = createCycleControl(
     "ForeverNPCAbilitiesBorderStyleDropdown",
-    contentPanel,
-    "WowStyle1DropdownTemplate"
-)
-borderStyleDropdown:SetPoint("TOPLEFT", borderStyleLabel, "BOTTOMLEFT", 8, -4)
-borderStyleDropdown:SetWidth(190)
-setOptionTooltip(
-    borderStyleDropdown,
+    borderStyleChoices,
+    function() return getDatabase().abilityIconBorderStyle end,
+    function(value)
+        getDatabase().abilityIconBorderStyle = value
+        updateBorderStylePreviews()
+        refreshCurrentTooltip()
+    end,
     L["Ability icon border texture"],
     L["Choose the game texture used for ability icon borders, or select None to hide them."]
 )
-
-borderStyleDropdown:SetupMenu(function(_, menu)
-    for _, value in ipairs(addon.AbilityIconBorderStyleOrder) do
-        local style = addon.AbilityIconBorderStyles[value]
-        menu:CreateRadio(style.label, function(styleKey)
-            return getDatabase().abilityIconBorderStyle == styleKey
-        end, function(styleKey)
-            getDatabase().abilityIconBorderStyle = styleKey
-            updateBorderStylePreviews()
-            refreshCurrentTooltip()
-        end, value)
-    end
-end)
+borderStyleDropdown:SetPoint("TOPLEFT", borderStyleLabel, "BOTTOMLEFT", 8, -4)
 
 local borderPreviewLabel = contentPanel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
 borderPreviewLabel:SetPoint("TOPLEFT", borderStyleDropdown, "BOTTOMLEFT", -8, -12)
@@ -685,7 +796,7 @@ for index, styleKey in ipairs(addon.AbilityIconBorderStyleOrder) do
 
     button:SetScript("OnClick", function()
         getDatabase().abilityIconBorderStyle = previewStyleKey
-        borderStyleDropdown:GenerateMenu()
+        borderStyleDropdown:Refresh()
         updateBorderStylePreviews()
         refreshCurrentTooltip()
     end)
@@ -827,40 +938,36 @@ local iconSizeLabel = contentPanel:CreateFontString(nil, "ARTWORK", "GameFontNor
 iconSizeLabel:SetPoint("TOPLEFT", resetColorsButton, "BOTTOMLEFT", 0, -sectionSpacing)
 iconSizeLabel:SetText(L["Spell icon size"])
 
-local iconSizeValue = contentPanel:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
-iconSizeValue:SetPoint("LEFT", iconSizeLabel, "RIGHT", 8, 0)
-
-local iconSizeSlider = CreateFrame("Slider", "ForeverNPCAbilitiesIconSizeSlider", contentPanel, "OptionsSliderTemplate")
+local iconSizeSlider = CreateFrame("Frame", "ForeverNPCAbilitiesIconSizeSlider", contentPanel, "MinimalSliderWithSteppersTemplate")
 iconSizeSlider:SetPoint("TOPLEFT", iconSizeLabel, "BOTTOMLEFT", 0, -12)
-iconSizeSlider:SetWidth(240)
-iconSizeSlider:SetMinMaxValues(minimumSpellIconSize, maximumSpellIconSize)
-iconSizeSlider:SetValueStep(1)
-iconSizeSlider:SetObeyStepOnDrag(true)
-iconSizeSlider.Low:SetText(tostring(minimumSpellIconSize))
-iconSizeSlider.High:SetText(tostring(maximumSpellIconSize))
-iconSizeSlider.Text:SetText("")
-setOptionTooltip(iconSizeSlider, L["Spell icon size"], L["Choose the size of spell icons shown beside abilities in NPC tooltips."])
-
-local function updateIconSizeValue(size)
-    iconSizeValue:SetText(string.format("%d px", size))
+iconSizeSlider:SetSize(240, 24)
+local sliderLabel = MinimalSliderWithSteppersMixin.Label
+iconSizeSlider:Init(getDatabase().spellIconSize, minimumSpellIconSize, maximumSpellIconSize,
+    maximumSpellIconSize - minimumSpellIconSize, {
+        [sliderLabel.Right] = function(value) return string.format("%d px", math.floor(value + 0.5)) end,
+        [sliderLabel.Min] = function() return tostring(minimumSpellIconSize) end,
+        [sliderLabel.Max] = function() return tostring(maximumSpellIconSize) end,
+    })
+iconSizeSlider.MinText:ClearAllPoints()
+iconSizeSlider.MinText:SetPoint("TOP", iconSizeSlider.Slider, "BOTTOMLEFT", 0, -4)
+iconSizeSlider.MaxText:ClearAllPoints()
+iconSizeSlider.MaxText:SetPoint("TOP", iconSizeSlider.Slider, "BOTTOMRIGHT", 0, -4)
+for _, frame in ipairs({iconSizeSlider.Slider, iconSizeSlider.Back, iconSizeSlider.Forward}) do
+    setOptionTooltip(frame, L["Spell icon size"], L["Choose the size of spell icons shown beside abilities in NPC tooltips."])
 end
-
-iconSizeSlider:SetScript("OnShow", function(self)
-    local size = getDatabase().spellIconSize
-    self:SetValue(size)
-    updateIconSizeValue(size)
+iconSizeSlider:HookScript("OnShow", function(self)
+    self:SetValue(getDatabase().spellIconSize)
 end)
-iconSizeSlider:SetScript("OnValueChanged", function(self, value)
+iconSizeSlider:RegisterCallback(MinimalSliderWithSteppersMixin.Event.OnValueChanged, function(_, value)
     local size = math.floor(value + 0.5)
     getDatabase().spellIconSize = size
-    updateIconSizeValue(size)
     refreshCurrentTooltip()
 end)
 
 local resetIconSizeButton = CreateFrame("Button", nil, contentPanel, "UIPanelButtonTemplate")
 resetIconSizeButton:SetSize(180, 24)
 resetIconSizeButton:SetPoint("TOPLEFT", iconSizeSlider, "BOTTOMLEFT", 0, -24)
-resetIconSizeButton:SetText(L["Reset icon size to default"])
+resetIconSizeButton:SetText(L["Reset size to default"])
 setOptionTooltip(resetIconSizeButton, L["Reset spell icon size"], L["Restore the default spell icon size of 16 pixels."])
 resetIconSizeButton:SetScript("OnClick", function()
     iconSizeSlider:SetValue(defaultSpellIconSize)
@@ -869,6 +976,7 @@ end)
 optionsPanel:SetScript("OnShow", function()
     setContentWidth(optionsScrollFrame:GetWidth())
     updateBorderStylePreviews()
+    refreshTooltipPreview()
 end)
 
 local category
@@ -883,3 +991,4 @@ end
 
 addon.OptionsPanel = optionsPanel
 addon.OptionsCategory = category
+end

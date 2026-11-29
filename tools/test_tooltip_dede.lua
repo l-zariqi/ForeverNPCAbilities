@@ -26,7 +26,7 @@ function CreateFrame()
     return frame
 end
 
-function GetLocale() return "deDE" end
+function GetLocale() return (arg and arg[1]) or "deDE" end
 function UnitExists() return true end
 function UnitCanAttack() return true end
 function UnitReaction() return 1 end
@@ -40,6 +40,7 @@ C_Spell = {
 }
 
 ForeverNPCAbilitiesDB = {
+    language = arg and arg[2],
     enabled = true,
     learned = {},
     alwaysShowDescriptions = true,
@@ -48,6 +49,8 @@ ForeverNPCAbilitiesDB = {
     detailLayout = "UNDER",
     details = {range = true, castTime = true, spellSchool = true, dispelType = true},
 }
+local savedDatabase = ForeverNPCAbilitiesDB
+ForeverNPCAbilitiesDB = nil
 
 local addon = {State = {}}
 local function load(path)
@@ -62,11 +65,21 @@ load("Database/Abilities/deDE.lua")
 load("Database/spellSchools.lua")
 load("Database/npcs.lua")
 load("Core.lua")
+local optionsInitialized = false
+addon.InitializeOptions = function()
+    assert(addon.isGerman and addon.L["Language"] == "Sprache")
+    assert(ForeverNPCAbilitiesSpellData.de[9080].name == "Kniesehne")
+    optionsInitialized = true
+end
+ForeverNPCAbilitiesDB = savedDatabase
 for _, frame in ipairs(frames) do
     if frame.events.ADDON_LOADED then
+        frame.scripts.OnEvent(frame, "ADDON_LOADED", "AnotherAddon")
+        assert(not optionsInitialized)
         frame.scripts.OnEvent(frame, "ADDON_LOADED", "ForeverNPCAbilities")
     end
 end
+assert(optionsInitialized and addon.InitializeOptions == nil)
 
 local function hover(npcID)
     currentNpcID = npcID
@@ -110,9 +123,37 @@ hover(48)
 for _, line in ipairs(lines) do print("  48 inline: " .. line) end
 assert(hasPrefix("Kniesehne |cFF"), "inline details")
 
--- Spell without bundled German text uses the client's German description
+-- Spell without bundled German text falls back to the client's description
 addon.Abilities[1] = {{name = "Test", spellID = 999001, description = "English text"}}
 hover(1)
 assert(hasLine("Beschreibung vom Client"), "client description preferred")
+
+local previewLines = {}
+local preview = {
+    ClearLines = function() previewLines = {} end,
+    SetText = function(_, text) previewLines[#previewLines + 1] = text end,
+    AddLine = function(_, text) previewLines[#previewLines + 1] = text end,
+    GetName = function() return nil end,
+    NumLines = function() return #previewLines end,
+    Show = function() end,
+}
+ForeverNPCAbilitiesDB.abilityIconBorderStyle = "NONE"
+ForeverNPCAbilitiesDB.detailLayout = "UNDER"
+addon.RenderTooltipPreview(preview, true, {spellID = 589, texture = "fallback-icon"})
+assert(previewLines[1] == "Beispiel-NPC")
+local foundName, foundDescription = false, false
+for _, line in ipairs(previewLines) do
+    if line:find("Schattenwort: Schmerz", 1, true) then foundName = true end
+    if line == ForeverNPCAbilitiesSpellData.de[589].description then foundDescription = true end
+end
+assert(foundName and foundDescription, "preview uses German spell data")
+
+addon.RenderTooltipPreview(preview, true, {spellID = 6546, texture = "fallback-icon"})
+foundName, foundDescription = false, false
+for _, line in ipairs(previewLines) do
+    if line:find("Verwunden", 1, true) then foundName = true end
+    if line == ForeverNPCAbilitiesSpellData.de[6546].description then foundDescription = true end
+end
+assert(foundName and foundDescription, "selected preview uses German spell data")
 
 print("German tooltip tests passed.")

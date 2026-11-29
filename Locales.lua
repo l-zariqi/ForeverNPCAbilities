@@ -1,13 +1,20 @@
 local _, addon = ...
 
--- English strings are their own keys; other locales override them below.
-local L = setmetatable({}, {
+local L = {}
+addon.L = setmetatable({}, {
     __index = function(_, key)
-        return key
+        return addon.isGerman and L[key] or key
     end,
 })
-addon.L = L
-addon.isGerman = GetLocale() == "deDE"
+
+function addon.InitializeLocale()
+    local language = type(ForeverNPCAbilitiesDB) == "table" and ForeverNPCAbilitiesDB.language
+    addon.isGerman = language == "deDE" or (language ~= "enUS" and GetLocale() == "deDE")
+    if addon.isGerman and addon.LoadGermanSpells then
+        addon.LoadGermanSpells()
+    end
+    addon.LoadGermanSpells = nil
+end
 
 local germanDispelTypes = {
     Magic = "Magie",
@@ -48,10 +55,6 @@ function addon.LocalizeDetail(value, inline)
         return units[unit] or word
     end)
     return germanDecimal(text)
-end
-
-if not addon.isGerman then
-    return
 end
 
 -- Tooltip (Core.lua)
@@ -100,11 +103,31 @@ L["Forever NPC Abilities: use /fna status, /fna debug, /fna on, /fna off, or /fn
     "Forever NPC Abilities: /fna status, /fna debug, /fna on, /fna off oder /fna toggle. Die Beschreibungstaste legst du in den Addon-Optionen fest."
 
 -- Options (Options.lua)
+L["Tooltip preview"] = "Tooltip-Vorschau"
+L["Example NPC"] = "Beispiel-NPC"
+L["Preview ability"] = "Vorschaufähigkeit"
+L["Choose the type of ability shown in the tooltip preview."] =
+    "Wähle die Art der Fähigkeit, die in der Tooltip-Vorschau angezeigt wird."
+L["Normal"] = "Normal"
+L["Bleed"] = "Blutung"
+L["Disease"] = "Krankheit"
+L["Curse"] = "Fluch"
+L["Poison"] = "Gift"
+L["Magic"] = "Magie"
+L["Preview with description key active"] = "Vorschau mit aktiver Beschreibungstaste"
+L["Show the preview as if the description key were active."] =
+    "Zeigt die Vorschau, als wäre die Beschreibungstaste aktiv."
+L["Language"] = "Sprache"
+L["Automatic"] = "Automatisch"
+L["English"] = "Englisch"
+L["German"] = "Deutsch"
+L["Choose the addon language. Automatic uses the game client's language. Changes take effect after reloading the UI."] =
+    "Wähle die Sprache des Addons. Automatisch verwendet die Sprache des Spielclients. Änderungen werden nach dem Neuladen der Benutzeroberfläche übernommen."
+L["The language change will take effect after reloading the UI. Reload now?"] =
+    "Die Sprachänderung wird nach dem Neuladen der Benutzeroberfläche übernommen. Jetzt neu laden?"
 L["Not set"] = "Nicht festgelegt"
 L["Description key: "] = "Beschreibungstaste: "
 L["Forever NPC Abilities: could not assign that key."] = "Forever NPC Abilities: Diese Taste konnte nicht zugewiesen werden."
-L["Enable NPC ability tooltips"] = "NPC-Fähigkeiten im Tooltip anzeigen"
-L["Show known NPC abilities in unit tooltips."] = "Zeigt bekannte NPC-Fähigkeiten im Einheiten-Tooltip."
 L["Always show ability descriptions"] = "Fähigkeitsbeschreibungen immer anzeigen"
 L["Show available ability descriptions without holding the description key."] =
     "Zeigt vorhandene Fähigkeitsbeschreibungen, ohne dass die Beschreibungstaste gedrückt werden muss."

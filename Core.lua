@@ -31,15 +31,15 @@ local dispelBorderAtlases = {
 
 local abilityIconBorderStyles = {
     NONE = {
-        label = L["None"],
+        label = "None",
     },
     QUICKSLOT = {
-        label = L["Quickslot frame"],
+        label = "Quickslot frame",
         texture = "Interface\\Buttons\\UI-Quickslot2",
         scale = 64 / 37,
     },
     AURA_ICON_FRAME = {
-        label = L["Aura frame"],
+        label = "Aura frame",
         atlas = "ui-debuff-border-default-noicon",
         previewAtlas = "ui-debuff-border-default-noicon",
         dispelAtlases = {
@@ -53,7 +53,7 @@ local abilityIconBorderStyles = {
         tint = false,
     },
     MATCH_DISPEL_FRAME = {
-        label = L["Aura icon frame"],
+        label = "Aura icon frame",
         atlas = "ui-debuff-border-default-noicon",
         previewAtlas = dispelBorderAtlases.curse.withIcon,
         dispelAtlases = {
@@ -133,10 +133,10 @@ local abilityNameColorByDispelType = {
 
 local database
 local state = addon.State
-local abilityIconBorders = {}
+local abilityIconBorders = setmetatable({}, {__mode = "k"})
 
-local function hideAbilityIconBorders()
-    for _, border in pairs(abilityIconBorders) do
+local function hideAbilityIconBorders(tooltip)
+    for _, border in pairs(abilityIconBorders[tooltip] or {}) do
         border:Hide()
     end
 end
@@ -148,7 +148,12 @@ local function addAbilityIconBorder(tooltip, lineIndex, iconSize, r, g, b, dispe
         return
     end
 
-    local border = abilityIconBorders[lineIndex]
+    local borders = abilityIconBorders[tooltip]
+    if not borders then
+        borders = {}
+        abilityIconBorders[tooltip] = borders
+    end
+    local border = borders[lineIndex]
     if not border then
         border = CreateFrame("Frame", nil, tooltip)
         border:SetFrameLevel(tooltip:GetFrameLevel() + 1)
@@ -156,7 +161,7 @@ local function addAbilityIconBorder(tooltip, lineIndex, iconSize, r, g, b, dispe
 
         border.texture = border:CreateTexture(nil, "OVERLAY")
         border.texture:SetPoint("CENTER")
-        abilityIconBorders[lineIndex] = border
+        borders[lineIndex] = border
     end
 
     local style = abilityIconBorderStyles[database.abilityIconBorderStyle]
@@ -411,13 +416,16 @@ local function localizeDetail(value)
     return addon.LocalizeDetail(value) or value
 end
 
-local function addAbilityLine(tooltip, ability)
+local function addAbilityLine(tooltip, ability, keyActive)
+    if keyActive == nil then
+        keyActive = state.descriptionKeyDown
+    end
     local iconSize = database.spellIconSize or defaultSpellIconSize
     iconSize = math.max(minimumSpellIconSize, math.min(maximumSpellIconSize, iconSize))
     local icon = ability.texture and ("|T" .. tostring(ability.texture) .. ":" .. iconSize .. ":" .. iconSize .. ":0:0:64:64:4:60:4:60|t ") or ""
     local details = database.details
     local showDetails = database.detailDisplayMode == "ALWAYS"
-        or (database.detailDisplayMode == "KEY" and state.descriptionKeyDown)
+        or (database.detailDisplayMode == "KEY" and keyActive)
     local detailR, detailG, detailB = getAbilityColor("details")
     local inlineDetails = {}
     local underneathDetails = {}
@@ -480,12 +488,49 @@ local function addAbilityLine(tooltip, ability)
         tooltip:AddLine(detail, detailR, detailG, detailB, true)
     end
     local descriptionR, descriptionG, descriptionB = getAbilityColor("description")
-    if (database.alwaysShowDescriptions or state.descriptionKeyDown)
+    if (database.alwaysShowDescriptions or keyActive)
         and ability.description
         and ability.description ~= ""
     then
         tooltip:AddLine(ability.description, descriptionR, descriptionG, descriptionB, true)
     end
+end
+
+local function addDescriptionKeyHint(tooltip, keyActive)
+    local detailsNeedKey = database.detailDisplayMode == "KEY"
+        and (database.details.range or database.details.castTime
+            or database.details.spellSchool or database.details.dispelType)
+    local descriptionKey = (not database.alwaysShowDescriptions or detailsNeedKey)
+        and not keyActive and getDescriptionKeyLabel()
+    if descriptionKey then
+        tooltip:AddLine(string.format(L["(%s for details)"], descriptionKey), 0.8, 0.8, 0.8, true)
+    end
+end
+
+function addon.RenderTooltipPreview(tooltip, keyActive, previewSpell)
+    hideAbilityIconBorders(tooltip)
+    tooltip:ClearLines()
+    tooltip:SetText(L["Example NPC"], 1, 1, 1)
+
+    local spellID = previewSpell.spellID
+    local spell = getSpellEffectData(spellID)
+    local germanSpell = getGermanSpell(spellID)
+    if not database.hideKnownAbilitiesLine then
+        local r, g, b = getAbilityColor("details")
+        tooltip:AddLine(L["Known abilities:"], r, g, b, true)
+    end
+    addAbilityLine(tooltip, {
+        name = (germanSpell and germanSpell.name) or spell.name,
+        description = (germanSpell and germanSpell.description) or spell.description,
+        texture = getSpellTexture(spellID) or previewSpell.texture,
+        range = spell.range,
+        castTime = spell.cast_time,
+        spellSchool = getSpellSchool(spellID),
+        dispelType = spell.dispel_type,
+        mechanic = spell.mechanic,
+    }, keyActive)
+    addDescriptionKeyHint(tooltip, keyActive)
+    tooltip:Show()
 end
 
 local function refreshGameTooltip()
@@ -504,7 +549,7 @@ local function appendAbilities(tooltip, tooltipData)
         return
     end
 
-    hideAbilityIconBorders()
+    hideAbilityIconBorders(tooltip)
 
     if not database or not database.enabled then
         return
@@ -732,18 +777,8 @@ local function appendAbilities(tooltip, tooltipData)
     end
 
     local hasAbilities = hasKnownAbilities or #newObservedSpells > 0
-    local detailsNeedKey = database.detailDisplayMode == "KEY"
-        and (
-            database.details.range
-            or database.details.castTime
-            or database.details.spellSchool
-            or database.details.dispelType
-        )
-    local descriptionKey = (not database.alwaysShowDescriptions or detailsNeedKey)
-        and not state.descriptionKeyDown
-        and getDescriptionKeyLabel()
-    if hasAbilities and descriptionKey then
-        tooltip:AddLine(string.format(L["(%s for details)"], descriptionKey), 0.8, 0.8, 0.8, true)
+    if hasAbilities then
+        addDescriptionKeyHint(tooltip, state.descriptionKeyDown)
     end
 
     if hasAbilities then
@@ -878,6 +913,23 @@ eventFrame:SetScript("OnEvent", function(_, _, loadedAddon)
         return
     end
 
+    addon.InitializeLocale()
+    for _, style in pairs(abilityIconBorderStyles) do
+        style.label = L[style.label]
+    end
+    if type(ForeverNPCAbilitiesDB) ~= "table" then
+        ForeverNPCAbilitiesDB = {}
+    end
+    if type(ForeverNPCAbilitiesDB.enabled) ~= "boolean" then
+        ForeverNPCAbilitiesDB.enabled = true
+    end
+    if type(ForeverNPCAbilitiesDB.learned) ~= "table" then
+        ForeverNPCAbilitiesDB.learned = {}
+    end
+    if addon.InitializeOptions then
+        addon.InitializeOptions()
+        addon.InitializeOptions = nil
+    end
     database = ForeverNPCAbilitiesDB
     if type(database.showEnemyUnits) ~= "boolean" then
         database.showEnemyUnits = true

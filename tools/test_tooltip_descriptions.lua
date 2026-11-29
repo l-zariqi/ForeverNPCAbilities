@@ -33,6 +33,7 @@ function UnitGUID() return "Creature-0-0-0-0-" .. currentNpcID .. "-00000000" en
 function GetBindingKey() return nil end
 
 ForeverNPCAbilitiesDB = {
+    language = arg and arg[2],
     enabled = true,
     learned = {
         [262397] = {
@@ -46,6 +47,8 @@ ForeverNPCAbilitiesDB = {
     detailDisplayMode = "NEVER",
     details = {range = true, castTime = true, spellSchool = true, dispelType = true},
 }
+local savedDatabase = ForeverNPCAbilitiesDB
+ForeverNPCAbilitiesDB = nil
 ForeverNPCAbilitiesSpellData = {
     en = {
         [1] = {description = "Bundled description"},
@@ -82,9 +85,10 @@ local addon = {
     },
 }
 
-function GetLocale() return "enUS" end
+function GetLocale() return (arg and arg[1]) or "enUS" end
 assert(loadfile("Locales.lua"))("ForeverNPCAbilities", addon)
 assert(loadfile("Core.lua"))("ForeverNPCAbilities", addon)
+ForeverNPCAbilitiesDB = savedDatabase
 for _, frame in ipairs(frames) do
     if frame.events.ADDON_LOADED then
         frame.scripts.OnEvent(frame, "ADDON_LOADED", "ForeverNPCAbilities")
@@ -258,5 +262,116 @@ hooks.OnTooltipSetUnit(GameTooltip)
 assert(not hasLine("Known abilities:"))
 assert(not hasLine("Observed in combat"))
 assert(not hasLine("Dazed"))
+
+local preview = {lines = {}}
+function preview:ClearLines() self.lines = {} end
+function preview:SetText(text) self.lines[1] = {text = text} end
+function preview:AddLine(text, r, g, b)
+    self.lines[#self.lines + 1] = {text = text, r = r, g = g, b = b}
+end
+function preview:GetName() return nil end
+function preview:NumLines() return #self.lines end
+function preview:Show() self.shown = true end
+local function previewHas(text)
+    for _, line in ipairs(preview.lines) do
+        if line.text == text then return true end
+    end
+    return false
+end
+ForeverNPCAbilitiesDB.descriptionModifier = "SHIFT"
+ForeverNPCAbilitiesDB.alwaysShowDescriptions = false
+ForeverNPCAbilitiesDB.detailDisplayMode = "KEY"
+ForeverNPCAbilitiesDB.detailLayout = "UNDER"
+ForeverNPCAbilitiesDB.details.range = true
+ForeverNPCAbilitiesDB.spellIconSize = 24
+local magicPreview = {spellID = 589, texture = "Interface\\Icons\\Spell_Shadow_ShadowWordPain"}
+addon.RenderTooltipPreview(preview, false, magicPreview)
+assert(preview.shown and previewHas("Known abilities:") and previewHas("(SHIFT for details)"))
+assert(not previewHas("Range: 30 yards ") and not previewHas(ForeverNPCAbilitiesSpellData.en[589].description))
+assert(preview.lines[3].text:find(":24:24", 1, true))
+assert(preview.lines[3].text:find("Shadow Word: Pain", 1, true))
+addon.RenderTooltipPreview(preview, true, magicPreview)
+assert(previewHas("Range: 30 yards ") and previewHas(ForeverNPCAbilitiesSpellData.en[589].description))
+assert(not previewHas("(SHIFT for details)"))
+ForeverNPCAbilitiesDB.hideKnownAbilitiesLine = true
+ForeverNPCAbilitiesDB.alwaysShowDescriptions = true
+ForeverNPCAbilitiesDB.detailLayout = "INLINE"
+ForeverNPCAbilitiesDB.colors.magic = {r = 0.1, g = 0.2, b = 0.3}
+addon.RenderTooltipPreview(preview, true, magicPreview)
+assert(not previewHas("Known abilities:") and not previewHas("Range: 30 yards "))
+assert(preview.lines[2].text:find("30 yd", 1, true))
+assert(preview.lines[2].r == 0.1 and preview.lines[2].g == 0.2 and preview.lines[2].b == 0.3)
+
+for _, choice in ipairs({
+    {133, "Fireball", "name"}, {6546, "Rend", "physical"},
+    {3427, "Infected Wound", "disease"}, {14868, "Curse of Agony", "curse"},
+    {744, "Poison", "poison"}, {589, "Shadow Word: Pain", "magic"},
+}) do
+    local color = ForeverNPCAbilitiesDB.colors[choice[3]]
+    addon.RenderTooltipPreview(preview, true, {spellID = choice[1], texture = "fallback-icon"})
+    assert(preview.lines[2].text:find(choice[2], 1, true))
+    assert(preview.lines[2].r == color.r and preview.lines[2].g == color.g and preview.lines[2].b == color.b)
+    assert(previewHas(ForeverNPCAbilitiesSpellData.en[choice[1]].description))
+end
+
+local borders = {}
+function CreateFrame(_, _, parent)
+    local border = {parent = parent}
+    function border:SetFrameLevel() end
+    function border:SetSize() end
+    function border:ClearAllPoints() end
+    function border:SetPoint() end
+    function border:Show() self.shown = true end
+    function border:Hide() self.shown = false end
+    function border:CreateTexture()
+        return {
+            SetPoint = function() end,
+            SetAtlas = function(self, atlas) self.atlas = atlas end,
+            SetTexture = function() end,
+            SetBlendMode = function() end,
+            SetSize = function() end,
+            SetVertexColor = function() end,
+        }
+    end
+    borders[#borders + 1] = border
+    return border
+end
+for index = 1, 16 do
+    _G["TestPreviewTextLeft" .. index] = {}
+    _G["TestGameTooltipTextLeft" .. index] = {}
+end
+function preview:GetName() return "TestPreview" end
+function preview:GetFrameLevel() return 1 end
+function GameTooltip:GetName() return "TestGameTooltip" end
+function GameTooltip:GetFrameLevel() return 1 end
+function GameTooltip:NumLines() return #lines end
+C_Spell.GetSpellTexture = function() return "test-icon" end
+ForeverNPCAbilitiesDB.abilityIconBorderStyle = "MATCH_DISPEL_FRAME"
+for _, choice in ipairs({
+    {133, "ui-debuff-border-default-noicon"},
+    {6546, "ui-debuff-border-bleed-icon"},
+    {3427, "ui-debuff-border-disease-icon"},
+    {14868, "ui-debuff-border-curse-icon"},
+    {744, "ui-debuff-border-poison-icon"},
+    {589, "ui-debuff-border-magic-icon"},
+}) do
+    addon.RenderTooltipPreview(preview, true, {spellID = choice[1], texture = "fallback-icon"})
+    assert(borders[#borders].texture.atlas == choice[2])
+end
+ForeverNPCAbilitiesDB.abilityIconBorderStyle = "QUICKSLOT"
+addon.RenderTooltipPreview(preview, true, magicPreview)
+local previewBorder = borders[#borders]
+assert(previewBorder.parent == preview and previewBorder.shown)
+addon.Abilities[43] = {{name = "Shadow Word: Pain", spellID = 589}}
+currentNpcID = 43
+lines = {}
+hooks.OnTooltipSetUnit(GameTooltip)
+local liveBorder = borders[#borders]
+assert(liveBorder ~= previewBorder and liveBorder.parent == GameTooltip and liveBorder.shown)
+addon.RenderTooltipPreview(preview, false, magicPreview)
+assert(previewBorder.shown and liveBorder.shown)
+ForeverNPCAbilitiesDB.abilityIconBorderStyle = "NONE"
+addon.RenderTooltipPreview(preview, false, magicPreview)
+assert(not previewBorder.shown and liveBorder.shown)
 
 print("Tooltip ability and description tests passed.")
