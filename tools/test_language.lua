@@ -7,7 +7,8 @@ local function check(client, language, isGerman)
     ForeverNPCAbilitiesSpellData = {en = {}}
     local addon = {}
     assert(loadfile("Locales.lua"))("ForeverNPCAbilities", addon)
-    assert(loadfile("Database/Abilities/deDE.lua"))("ForeverNPCAbilities", addon)
+    assert(loadfile("Locales/DE.lua"))("ForeverNPCAbilities", addon)
+    assert(loadfile("Database/runtime/DE_spell_metadata.lua"))("ForeverNPCAbilities", addon)
     assert(ForeverNPCAbilitiesSpellData.de == nil)
     ForeverNPCAbilitiesDB = language and {language = language} or nil
     addon.InitializeLocale()
@@ -26,4 +27,10 @@ check("deDE", "AUTO", true)
 check("enUS", "deDE", true)
 check("deDE", "enUS", false)
 check("deDE", "invalid", true)
+local addon = {}
+assert(loadfile("Locales.lua"))("ForeverNPCAbilities", addon)
+addon.LocaleTranslations.xxXX = {["Known abilities:"] = "Example translation"}
+addon.activeLocale = "xxXX"
+assert(addon.L["Known abilities:"] == "Example translation")
+assert(addon.L["Missing translation"] == "Missing translation")
 print("Language selection tests passed")

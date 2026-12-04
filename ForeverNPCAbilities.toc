@@ -1,20 +1,21 @@
 ## Interface: 16001
 ## Title: Forever NPC Abilities
-## Notes: Shows known abilities in NPC tooltips.
-## Notes-deDE: Zeigt bekannte Fähigkeiten im NPC-Tooltip.
-## Version: 1.7.0
+## Notes: Adds known NPC abilities to in-game tooltips.
+## Notes-deDE: Fügt bekannte NSC-Fähigkeiten zu den Tooltips im Spiel hinzu.
+## Version: 1.8.0
 ## SavedVariables: ForeverNPCAbilitiesDB
 ## IconTexture: Interface\AddOns\ForeverNPCAbilities\icon.tga
 
 Locales.lua
-Abilities.lua
-Database/wowheadAbilities.lua
-Database/abilities.lua
-Database/Abilities/enUS.lua
-Database/Abilities/deDE.lua
-Database/spellSchools.lua
-Database/wagoSpells.lua
-Database/npcs.lua
+Locales/DE.lua
+Database/runtime/wowhead_npc_abilities.lua
+Database/runtime/EN_spell_metadata.lua
+Database/runtime/spell_details.lua
+Database/runtime/DE_spell_metadata.lua
+Database/runtime/wago_extra_details.lua
+Database/runtime/EN_spell_descriptions.lua
+Database/runtime/DE_spell_descriptions.lua
+Database/runtime/npc_spells.lua
 Commands.lua
 Core.lua
 Options.lua

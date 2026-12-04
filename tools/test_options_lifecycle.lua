@@ -265,6 +265,7 @@ ForeverNPCAbilitiesDB = {
     showEnemyUnits = true,
     showFriendlyUnits = false,
     hotkeyMode = "TOGGLE",
+    abilitySortOrder = "invalid",
     detailDisplayMode = "ALWAYS",
     detailLayout = "INLINE",
     abilityIconBorderStyle = "NONE",
@@ -280,13 +281,28 @@ end
 ForeverNPCAbilitiesDB = nil
 function GetLocale() return "enUS" end
 assert(loadfile("Locales.lua"))("ForeverNPCAbilities", addon)
+assert(loadfile("Locales/DE.lua"))("ForeverNPCAbilities", addon)
 assert(loadfile("Options.lua"))("ForeverNPCAbilities", addon)
 assert(not addon.OptionsPanel)
 ForeverNPCAbilitiesDB = savedDatabase
 addon.InitializeLocale()
 addon.InitializeOptions()
 
+local sortDropdown = ForeverNPCAbilitiesSortDropdown
+assert(ForeverNPCAbilitiesDB.abilitySortOrder == "DEFAULT")
+assert(sortDropdown.Dropdown.entries[1].value == "DEFAULT")
+assert(sortDropdown.Dropdown.entries[2].value == "ALPHABETICAL")
+assert(sortDropdown.Dropdown.entries[3].value == "ID")
+sortDropdown.NextButton.scripts.OnClick()
+assert(ForeverNPCAbilitiesDB.abilitySortOrder == "ALPHABETICAL")
+sortDropdown.Dropdown:Pick("ID")
+assert(ForeverNPCAbilitiesDB.abilitySortOrder == "ID")
+sortDropdown.NextButton.scripts.OnClick()
+assert(ForeverNPCAbilitiesDB.abilitySortOrder == "DEFAULT")
+
 if arg and arg[1] == "deDE" then
+    assert(sortDropdown.Dropdown.text == "Standard")
+    assert(sortDropdown.Dropdown.entries[2].text == "Alphabetisch")
     assert(ForeverNPCAbilitiesLanguageDropdown.Dropdown.text == "Deutsch")
     local selector = ForeverNPCAbilitiesPreviewSpellDropdown
     assert(selector.Dropdown.text == "Normal")
@@ -321,7 +337,7 @@ local range = findByText("Show Range")
 local hideKnown = findByText('Hide the "Known abilities" line')
 local alwaysShowDescriptions = findByText("Always show ability descriptions")
 local colorNames = findByText("Color ability names by dispel type")
-local previewKey = findByText("Preview with description key active")
+local previewKey = findByText("Preview description")
 local tooltipPreview = ForeverNPCAbilitiesOptionsPreview
 local previewDropdown = ForeverNPCAbilitiesPreviewSpellDropdown
 assert(tooltipPreview.template == "GameTooltipTemplate")
@@ -454,6 +470,7 @@ for _, dropdown in ipairs({
     ForeverNPCAbilitiesHotkeyModeDropdown,
     ForeverNPCAbilitiesDetailDisplayDropdown,
     ForeverNPCAbilitiesDetailLayoutDropdown,
+    sortDropdown,
     borderDropdown,
 }) do
     assert(dropdown.width == 240 and dropdown.height == 25)
@@ -547,6 +564,24 @@ alwaysShowDescriptions.scripts.OnClick(alwaysShowDescriptions)
 assert(ForeverNPCAbilitiesDB.alwaysShowDescriptions == true)
 assert(refreshedUnit == "target")
 assert(#previewCalls > previousPreviewCount)
+refreshedUnit = nil
+sortDropdown.NextButton.scripts.OnClick()
+assert(ForeverNPCAbilitiesDB.abilitySortOrder == "ALPHABETICAL" and refreshedUnit == "target")
+local restricted = {}
+function issecretvalue(value) return rawequal(value, restricted) end
+refreshedUnit = nil
+GameTooltip.GetUnit = function() return "Test NPC", restricted end
+function UnitExists() error("restricted unit must not be inspected") end
+sortDropdown.NextButton.scripts.OnClick()
+assert(not refreshedUnit)
+GameTooltip.GetUnit = function() return "Test NPC", "target" end
+function UnitExists() return restricted end
+sortDropdown.NextButton.scripts.OnClick()
+assert(not refreshedUnit)
+issecretvalue = nil
+function UnitExists(unit) return unit == "target" end
+sortDropdown.NextButton.scripts.OnClick()
+assert(ForeverNPCAbilitiesDB.abilitySortOrder == "ALPHABETICAL")
 GameTooltip.IsShown = function() return false end
 assert(range.checked == true)
 assert(ForeverNPCAbilitiesHotkeyModeDropdown.Dropdown.text == "Toggle")
@@ -614,6 +649,7 @@ ForeverNPCAbilitiesDB.spellIconSize = 18
 ForeverNPCAbilitiesDB.colors.name = {r = 0.2, g = 0.3, b = 0.4}
 addon.OptionsPanel:Show()
 assert(alwaysShowDescriptions.checked == false and range.checked == false)
+assert(sortDropdown.Dropdown.text == "Alphabetical" and ForeverNPCAbilitiesDB.abilitySortOrder == "ALPHABETICAL")
 assert(ForeverNPCAbilitiesHotkeyModeDropdown.Dropdown.text == "Hold")
 assert(slider.Slider.value == 18 and slider.RightText.text == "18 px")
 assert(nameSwatch.colorTexture.vertexColor[1] == 0.2)

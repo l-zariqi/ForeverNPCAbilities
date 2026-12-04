@@ -1,4 +1,4 @@
-"""Build Database/Abilities/deDE.lua from Wago.Tools DB2 exports of the Forever client.
+"""Build a review-only German metadata update from Wago.Tools DB2 exports.
 
 Usage:
     py tools/build_dede_spells.py <csv-dir>
@@ -10,7 +10,7 @@ Usage:
 Download: https://wago.tools/db2/<Table>/csv?build=<version>[&locale=deDE]
 
 German descriptions use the client's raw text with $-tokens. Values are taken
-from the already resolved English description in enUS.lua (the English raw text
+from the already resolved English legacy description (the English raw text
 is matched against it token by token); tokens that cannot be matched that way
 are resolved from the spell tables. Descriptions that still contain tokens are
 left out, so the addon falls back to the client's own description.
@@ -264,7 +264,7 @@ def main():
     en = load("Spell_enUS.csv")
     res = Resolver()
 
-    en_lua = (ROOT / "Database/Abilities/enUS.lua").read_text(encoding="utf-8")
+    en_lua = (ROOT / "Database/legacy/EN_spell_metadata.lua").read_text(encoding="utf-8")
     en_desc = {}
     ids = set()
     for m in re.finditer(r'^\[(\d+)\] = \{name = "(?:[^"\\]|\\.)*", description = (nil|"((?:[^"\\]|\\.)*)")', en_lua, re.M):
@@ -272,12 +272,9 @@ def main():
         ids.add(sid)
         if m.group(3) is not None:
             en_desc[sid] = m.group(3).replace('\\"', '"').replace("\\n", "\n")
-    for path in ("Database/wowheadAbilities.lua", "Abilities.lua"):
-        ids.update(int(x) for x in re.findall(r"spellID = (\d+)", (ROOT / path).read_text(encoding="utf-8")))
-    wago = ROOT / "Database/wagoSpells.lua"
-    if wago.exists():
-        ids.update(int(x) for x in re.findall(r"^\s*add\((\d+),", wago.read_text(encoding="utf-8"), re.M))
-    npcs = (ROOT / "Database/npcs.lua").read_text(encoding="utf-8")
+    wowhead = (ROOT / "Database/runtime/wowhead_npc_abilities.lua").read_text(encoding="utf-8")
+    ids.update(int(x) for x in re.findall(r"spellID = (\d+)", wowhead))
+    npcs = (ROOT / "Database/runtime/npc_spells.lua").read_text(encoding="utf-8")
     for block in re.findall(r"spell_ids = \{([^}]*)\}", npcs):
         ids.update(int(x) for x in re.findall(r"\d+", block))
 
@@ -355,8 +352,10 @@ def main():
         out.append(f"[{sid}] = {{{', '.join(fields)}}},")
     out.append("}")
     out.append("end")
-    (ROOT / "Database/Abilities/deDE.lua").write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
+    output = ROOT / "Database/sources/DE_spell_metadata_updates.lua"
+    output.write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
     print(stats)
+    print(f"Review-only output: {output}")
 
 
 if __name__ == "__main__":

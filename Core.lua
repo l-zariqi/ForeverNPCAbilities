@@ -262,8 +262,16 @@ local function getNpcID(unit)
     return getNpcIDFromGUID(UnitGUID(unit))
 end
 
-local function isDazedAbility(name, spellID)
-    return tonumber(spellID) == 1604
+local excludedSpellIDs = {
+    [1604] = true,
+    [43958] = true,
+    [1229741] = true,
+    [1326064] = true,
+    [1327082] = true,
+}
+
+local function isExcludedAbility(name, spellID)
+    return excludedSpellIDs[tonumber(spellID)]
         or (type(name) == "string" and string.lower(name) == "dazed")
 end
 
@@ -301,6 +309,12 @@ local function getSpellDescription(spellID)
         if type(description) == "string" and description ~= "" then
             return description
         end
+    end
+
+    local descriptions = ForeverNPCAbilitiesWagoDescriptions
+    if descriptions then
+        local localized = descriptions[addon.spellLocale]
+        return (localized and localized[spellID]) or (descriptions.en and descriptions.en[spellID])
     end
 end
 
@@ -345,9 +359,24 @@ local function getSpellEffectData(spellID)
     return englishSpells and englishSpells[spellID]
 end
 
-local function getGermanSpell(spellID)
-    local germanSpells = addon.isGerman and ForeverNPCAbilitiesSpellData and ForeverNPCAbilitiesSpellData.de
-    return germanSpells and spellID and germanSpells[tonumber(spellID)]
+local function getExtraDetails(spellID)
+    local data = ForeverNPCAbilitiesWagoExtraDetails
+    local record = data and data[spellID]
+    if not record then
+        return nil, nil
+    end
+    local seconds = record.cooldown_ms and record.cooldown_ms / 1000
+    local cooldown = seconds and string.format("%g %s", seconds, seconds == 1 and "second" or "seconds")
+    local powerTypes = {[0] = L["Mana"], [2] = L["Focus"], [3] = L["Energy"]}
+    local resource = powerTypes[record.power_type]
+    local cost = resource and record.cost and (tostring(record.cost) .. " " .. resource)
+    return cooldown, cost
+end
+
+local function getLocalizedSpell(spellID)
+    local localized = addon.spellLocale ~= "en" and ForeverNPCAbilitiesSpellData
+        and ForeverNPCAbilitiesSpellData[addon.spellLocale]
+    return localized and spellID and localized[tonumber(spellID)]
 end
 
 local function getAbilityNameColorKey(ability)
@@ -458,6 +487,20 @@ local function addAbilityLine(tooltip, ability, keyActive)
                 underneathDetails[#underneathDetails + 1] = L["Dispel type: "] .. localizeDetail(ability.dispelType)
             end
         end
+        if details.cooldown and ability.cooldown then
+            if database.detailLayout == "INLINE" then
+                inlineDetails[#inlineDetails + 1] = L["Cooldown: "] .. formatInlineDetail(ability.cooldown)
+            else
+                underneathDetails[#underneathDetails + 1] = L["Cooldown: "] .. localizeDetail(ability.cooldown)
+            end
+        end
+        if details.cost and ability.cost then
+            if database.detailLayout == "INLINE" then
+                inlineDetails[#inlineDetails + 1] = L["Cost: "] .. ability.cost
+            else
+                underneathDetails[#underneathDetails + 1] = L["Cost: "] .. ability.cost
+            end
+        end
     end
     local nameColorKey = database.colorAbilityNames and getAbilityNameColorKey(ability) or "name"
     local nameR, nameG, nameB = getAbilityColor(nameColorKey)
@@ -499,7 +542,8 @@ end
 local function addDescriptionKeyHint(tooltip, keyActive)
     local detailsNeedKey = database.detailDisplayMode == "KEY"
         and (database.details.range or database.details.castTime
-            or database.details.spellSchool or database.details.dispelType)
+            or database.details.spellSchool or database.details.dispelType
+            or database.details.cooldown or database.details.cost)
     local descriptionKey = (not database.alwaysShowDescriptions or detailsNeedKey)
         and not keyActive and getDescriptionKeyLabel()
     if descriptionKey then
@@ -514,20 +558,28 @@ function addon.RenderTooltipPreview(tooltip, keyActive, previewSpell)
 
     local spellID = previewSpell.spellID
     local spell = getSpellEffectData(spellID)
-    local germanSpell = getGermanSpell(spellID)
+    local localizedSpell = getLocalizedSpell(spellID)
+    local cooldown, cost = getExtraDetails(spellID)
+    local description = localizedSpell and localizedSpell.description
+    if not description and addon.spellLocale ~= "en" then
+        description = getSpellDescription(spellID)
+    end
+    description = description or spell.description or getSpellDescription(spellID)
     if not database.hideKnownAbilitiesLine then
         local r, g, b = getAbilityColor("details")
         tooltip:AddLine(L["Known abilities:"], r, g, b, true)
     end
     addAbilityLine(tooltip, {
-        name = (germanSpell and germanSpell.name) or spell.name,
-        description = (germanSpell and germanSpell.description) or spell.description,
+        name = (localizedSpell and localizedSpell.name) or spell.name,
+        description = description,
         texture = getSpellTexture(spellID) or previewSpell.texture,
         range = spell.range,
         castTime = spell.cast_time,
         spellSchool = getSpellSchool(spellID),
         dispelType = spell.dispel_type,
         mechanic = spell.mechanic,
+        cooldown = cooldown,
+        cost = cost,
     }, keyActive)
     addDescriptionKeyHint(tooltip, keyActive)
     tooltip:Show()
@@ -539,8 +591,11 @@ local function refreshGameTooltip()
     end
 
     local _, unit = GameTooltip:GetUnit()
-    if unit and not isSecretValue(unit) and UnitExists(unit) then
-        GameTooltip:SetUnit(unit)
+    if not isSecretValue(unit) and unit then
+        local exists = UnitExists(unit)
+        if not isSecretValue(exists) and exists then
+            GameTooltip:SetUnit(unit)
+        end
     end
 end
 
@@ -559,14 +614,46 @@ local function appendAbilities(tooltip, tooltipData)
     if isSecretValue(unit) then
         unit = nil
     end
-    if unit and not UnitExists(unit) then
-        unit = nil
+    local function restrictedVisibility()
+        if state.debugEnabled then
+            tooltip:AddLine("FNA debug: unit visibility is restricted", 0.5, 0.8, 1, true)
+            tooltip:Show()
+        end
+    end
+    if unit then
+        local exists = UnitExists(unit)
+        if isSecretValue(exists) then
+            restrictedVisibility()
+            return
+        end
+        if not exists then
+            unit = nil
+        end
     end
 
     if unit then
         local isEnemy = UnitCanAttack("player", unit)
-        local isNeutral = not isEnemy and UnitReaction("player", unit) == 4
-        local isFriendly = not isNeutral and UnitIsFriend("player", unit)
+        if isSecretValue(isEnemy) then
+            restrictedVisibility()
+            return
+        end
+        local isNeutral = false
+        if not isEnemy then
+            local reaction = UnitReaction("player", unit)
+            if isSecretValue(reaction) then
+                restrictedVisibility()
+                return
+            end
+            isNeutral = reaction == 4
+        end
+        local isFriendly = false
+        if not isNeutral then
+            isFriendly = UnitIsFriend("player", unit)
+            if isSecretValue(isFriendly) then
+                restrictedVisibility()
+                return
+            end
+        end
         if (isEnemy and not database.showEnemyUnits)
             or (isFriendly and not database.showFriendlyUnits)
             or (isNeutral and not database.showNeutralUnits)
@@ -604,23 +691,23 @@ local function appendAbilities(tooltip, tooltipData)
     local knownAbilities = {}
     local knownNames = {}
     local function addKnownAbility(name, spellID, description, metadata)
-        if type(name) ~= "string" or name == "" or isDazedAbility(name, spellID) then
+        if type(name) ~= "string" or name == "" or isExcludedAbility(name, spellID) then
             return
         end
         local normalizedName = string.lower(name)
         local existing = knownNames[normalizedName]
         metadata = metadata or {}
         local effectData = getSpellEffectData(spellID)
-        local germanSpell = getGermanSpell(spellID)
-        if germanSpell then
+        local localizedSpell = getLocalizedSpell(spellID)
+        if localizedSpell then
             -- English name/description stay the fallback; prefer the client's
-            -- own German text over bundled English when no German one is bundled.
+            -- own localized text over bundled English when none is bundled.
             local englishName = name
-            name = germanSpell.name or name
+            name = localizedSpell.name or name
             normalizedName = string.lower(name)
             existing = knownNames[normalizedName] or knownNames[string.lower(englishName)]
-            description = germanSpell.description or getSpellDescription(spellID) or description
-        elseif addon.isGerman and spellID then
+            description = localizedSpell.description or getSpellDescription(spellID) or description
+        elseif addon.spellLocale ~= "en" and spellID then
             local clientDescription = getSpellDescription(spellID)
             if clientDescription then
                 description = clientDescription
@@ -636,6 +723,7 @@ local function appendAbilities(tooltip, tooltipData)
             description = metadata.fallbackDescription
         end
         local texture = getSpellTexture(spellID)
+        local cooldown, cost = getExtraDetails(spellID)
         if not texture and type(metadata.iconName) == "string" and metadata.iconName ~= "" then
             texture = "Interface\\Icons\\" .. metadata.iconName
         end
@@ -652,6 +740,8 @@ local function appendAbilities(tooltip, tooltipData)
                 spellSchool = spellSchool,
                 dispelType = metadata.dispelType or (effectData and effectData.dispel_type),
                 mechanic = metadata.mechanic or (effectData and effectData.mechanic),
+                cooldown = cooldown,
+                cost = cost,
             }
             knownNames[normalizedName] = existing
             knownAbilities[#knownAbilities + 1] = existing
@@ -664,6 +754,8 @@ local function appendAbilities(tooltip, tooltipData)
             existing.spellSchool = existing.spellSchool or spellSchool
             existing.dispelType = existing.dispelType or metadata.dispelType or (effectData and effectData.dispel_type)
             existing.mechanic = existing.mechanic or metadata.mechanic or (effectData and effectData.mechanic)
+            existing.cooldown = existing.cooldown or cooldown
+            existing.cost = existing.cost or cost
         end
     end
 
@@ -705,6 +797,36 @@ local function appendAbilities(tooltip, tooltipData)
         end
     end
 
+    local function alphabetical(left, right)
+        if type(strcmputf8i) == "function" then
+            local comparison = strcmputf8i(left.name, right.name)
+            if comparison ~= 0 then
+                return comparison < 0
+            end
+            return left.name < right.name
+        end
+        local leftName, rightName = string.lower(left.name), string.lower(right.name)
+        if leftName ~= rightName then
+            return leftName < rightName
+        end
+        return left.name < right.name
+    end
+    local function byID(left, right)
+        local leftID, rightID = tonumber(left.spellID), tonumber(right.spellID)
+        if leftID ~= rightID then
+            if not leftID then return false end
+            if not rightID then return true end
+            return leftID < rightID
+        end
+        return alphabetical(left, right)
+    end
+
+    if database.abilitySortOrder == "ALPHABETICAL" then
+        table.sort(knownAbilities, alphabetical)
+    elseif database.abilitySortOrder == "ID" then
+        table.sort(knownAbilities, byID)
+    end
+
     local observedSpells = database.learned[npcID]
     local shownNames = {}
     local hasKnownAbilities = #knownAbilities > 0
@@ -725,11 +847,12 @@ local function appendAbilities(tooltip, tooltipData)
         for spellID, spellName in pairs(observedSpells) do
             local normalizedName = type(spellName) == "string" and string.lower(spellName)
             if normalizedName and spellName ~= ""
-                and not isDazedAbility(spellName, spellID)
+                and not isExcludedAbility(spellName, spellID)
                 and not shownNames[normalizedName]
             then
                 local numericSpellID = tonumber(spellID)
                 local effectData = getSpellEffectData(numericSpellID)
+                local cooldown, cost = getExtraDetails(numericSpellID)
                 newObservedSpells[#newObservedSpells + 1] = {
                     name = spellName,
                     spellID = numericSpellID,
@@ -738,6 +861,8 @@ local function appendAbilities(tooltip, tooltipData)
                     spellSchool = getSpellSchool(numericSpellID),
                     dispelType = effectData and effectData.dispel_type,
                     mechanic = effectData and effectData.mechanic,
+                    cooldown = cooldown,
+                    cost = cost,
                 }
                 shownNames[normalizedName] = true
             end
@@ -767,9 +892,15 @@ local function appendAbilities(tooltip, tooltipData)
     end
 
     if #newObservedSpells > 0 then
-        table.sort(newObservedSpells, function(left, right)
-            return left.name < right.name
-        end)
+        if database.abilitySortOrder == "ID" then
+            table.sort(newObservedSpells, byID)
+        elseif database.abilitySortOrder == "ALPHABETICAL" then
+            table.sort(newObservedSpells, alphabetical)
+        else
+            table.sort(newObservedSpells, function(left, right)
+                return left.name < right.name
+            end)
+        end
         tooltip:AddLine(L["Observed in combat"], 1, 0.82, 0)
         for _, ability in ipairs(newObservedSpells) do
             addAbilityLine(tooltip, ability)
@@ -943,6 +1074,9 @@ eventFrame:SetScript("OnEvent", function(_, _, loadedAddon)
     if type(database.hideKnownAbilitiesLine) ~= "boolean" then
         database.hideKnownAbilitiesLine = false
     end
+    if database.abilitySortOrder ~= "ALPHABETICAL" and database.abilitySortOrder ~= "ID" then
+        database.abilitySortOrder = "DEFAULT"
+    end
     if type(database.colorAbilityNames) ~= "boolean" then
         database.colorAbilityNames = true
     end
@@ -969,7 +1103,7 @@ eventFrame:SetScript("OnEvent", function(_, _, loadedAddon)
     end
     migrateDefaultAbilityColors(database.colors)
     if database.detailDisplayMode == "NEVER" then
-        for _, key in ipairs({"range", "castTime", "spellSchool", "dispelType"}) do
+        for _, key in ipairs({"range", "castTime", "spellSchool", "dispelType", "cooldown", "cost"}) do
             database.details[key] = false
         end
         database.detailDisplayMode = "ALWAYS"
@@ -979,7 +1113,7 @@ eventFrame:SetScript("OnEvent", function(_, _, loadedAddon)
     if database.detailLayout ~= "INLINE" and database.detailLayout ~= "UNDER" then
         database.detailLayout = "UNDER"
     end
-    for _, key in ipairs({"range", "castTime", "spellSchool", "dispelType"}) do
+    for _, key in ipairs({"range", "castTime", "spellSchool", "dispelType", "cooldown", "cost"}) do
         if type(database.details[key]) ~= "boolean" then
             database.details[key] = false
         end

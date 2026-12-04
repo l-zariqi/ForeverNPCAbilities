@@ -43,6 +43,7 @@ ForeverNPCAbilitiesDB = {
         },
     },
     alwaysShowDescriptions = true,
+    abilitySortOrder = "invalid",
     abilityIconBorderStyle = "NONE",
     detailDisplayMode = "NEVER",
     details = {range = true, castTime = true, spellSchool = true, dispelType = true},
@@ -59,6 +60,10 @@ ForeverNPCAbilitiesSpellData = {
 }
 ForeverNPCAbilitiesNpcData = {
     [262397] = {classic_spell_ids = {5}},
+}
+ForeverNPCAbilitiesWagoExtraDetails = {
+    [5] = {cooldown_ms = 2500, cost = 85, power_type = 0},
+    [8] = {cooldown_ms = 3000, cost = 20, power_type = 3},
 }
 C_Spell = {
     GetSpellDescription = function(id)
@@ -87,6 +92,7 @@ local addon = {
 
 function GetLocale() return (arg and arg[1]) or "enUS" end
 assert(loadfile("Locales.lua"))("ForeverNPCAbilities", addon)
+assert(loadfile("Locales/DE.lua"))("ForeverNPCAbilities", addon)
 assert(loadfile("Core.lua"))("ForeverNPCAbilities", addon)
 ForeverNPCAbilitiesDB = savedDatabase
 for _, frame in ipairs(frames) do
@@ -140,6 +146,134 @@ assert(not hasLine("Localized daze"))
 assert(hasLine("Piercing Howl"))
 assert(hasLine("Observed ability"))
 
+local originalExists, originalAttack, originalReaction, originalFriend = UnitExists, UnitCanAttack, UnitReaction, UnitIsFriend
+local restricted = {}
+function issecretvalue(value) return rawequal(value, restricted) end
+addon.State.debugEnabled = true
+for _, which in ipairs({"exists", "attack", "reaction", "friend"}) do
+    UnitExists = function() return which == "exists" and restricted or true end
+    UnitCanAttack = function() return which == "attack" and restricted or false end
+    UnitReaction = function() return which == "reaction" and restricted or 1 end
+    UnitIsFriend = function() return which == "friend" and restricted or false end
+    lines = {}
+    hooks.OnTooltipSetUnit(GameTooltip)
+    assert(hasLine("FNA debug: unit visibility is restricted"), which)
+    assert(not hasLine("Known abilities:"), which)
+end
+UnitExists, UnitCanAttack, UnitReaction, UnitIsFriend = originalExists, originalAttack, originalReaction, originalFriend
+issecretvalue = nil
+addon.State.debugEnabled = false
+
+assert(ForeverNPCAbilitiesDB.abilitySortOrder == "DEFAULT")
+addon.Abilities[80000] = {
+    {name = "Zulu", spellID = 50},
+    {name = "beta", spellID = "2"},
+    {name = "Gamma", spellID = 2},
+    "Alpha",
+}
+ForeverNPCAbilitiesDB.learned[80000] = {[30] = "zeta", [10] = "Bravo", [12] = "aardvark", invalid = "Charlie"}
+currentNpcID = 80000
+local function assertOrder(expected)
+    lines = {}
+    hooks.OnTooltipSetUnit(GameTooltip)
+    local actual = {}
+    for _, line in ipairs(lines) do
+        if line == "Known abilities:" or line == "Observed in combat"
+            or line == "Zulu" or line == "beta" or line == "Gamma" or line == "Alpha"
+            or line == "zeta" or line == "Bravo" or line == "Charlie" or line == "aardvark" then
+            actual[#actual + 1] = line
+        end
+    end
+    assert(table.concat(actual, "|") == expected, table.concat(actual, "|"))
+end
+assertOrder("Known abilities:|Zulu|beta|Gamma|Alpha|Observed in combat|Bravo|Charlie|aardvark|zeta")
+ForeverNPCAbilitiesDB.abilitySortOrder = "ALPHABETICAL"
+assertOrder("Known abilities:|Alpha|beta|Gamma|Zulu|Observed in combat|aardvark|Bravo|Charlie|zeta")
+local comparisons = 0
+function strcmputf8i(left, right)
+    comparisons = comparisons + 1
+    left, right = string.lower(left), string.lower(right)
+    if left == right then return 0 end
+    return left < right and -1 or 1
+end
+assertOrder("Known abilities:|Alpha|beta|Gamma|Zulu|Observed in combat|aardvark|Bravo|Charlie|zeta")
+assert(comparisons > 0)
+strcmputf8i = nil
+ForeverNPCAbilitiesDB.abilitySortOrder = "ID"
+assertOrder("Known abilities:|beta|Gamma|Zulu|Alpha|Observed in combat|Bravo|aardvark|zeta|Charlie")
+addon.Abilities[80004] = {{name = "First", spellID = 900001}, {name = "Second", spellID = 900002}}
+ForeverNPCAbilitiesSpellData.de = {[900001] = {name = "Zweite"}, [900002] = {name = "Anfang"}}
+addon.spellLocale = "de"
+ForeverNPCAbilitiesDB.abilitySortOrder = "ALPHABETICAL"
+currentNpcID = 80004
+lines = {}
+hooks.OnTooltipSetUnit(GameTooltip)
+assert(lines[2] == "Anfang" and lines[3] == "Zweite")
+addon.spellLocale = "en"
+ForeverNPCAbilitiesSpellData.de = nil
+ForeverNPCAbilitiesDB.abilitySortOrder = "DEFAULT"
+currentNpcID = 262397
+
+ForeverNPCAbilitiesSpellData.en[1229741] = {name = "Camp Benefits"}
+ForeverNPCAbilitiesSpellData.en[1326064] = {name = "Vigilant"}
+ForeverNPCAbilitiesSpellData.en[43958] = {name = "You're Infected!"}
+ForeverNPCAbilitiesSpellData.en[1327082] = {name = "You're Infected!"}
+ForeverNPCAbilitiesSpellData.en[999004] = {name = "Other ability"}
+ForeverNPCAbilitiesNpcData[80001] = {classic_spell_ids = {1229741, 1326064, 43958, 1327082, 999004}}
+addon.Abilities[80001] = {
+    {name = "Lagervorteile", spellID = 1229741},
+    {name = "Wachsam", spellID = 1326064},
+    {name = "Localized infection", spellID = "43958"},
+}
+ForeverNPCAbilitiesDB.learned[80001] = {
+    ["1229741"] = "Observed camp",
+    [1326064] = "Observed vigilant",
+    ["1327082"] = "Observed infection",
+    [999005] = "Observed other",
+}
+currentNpcID = 80001
+lines = {}
+hooks.OnTooltipSetUnit(GameTooltip)
+assert(hasLine("Other ability") and hasLine("Observed other"))
+for _, name in ipairs({"Camp Benefits", "Vigilant", "You're Infected!", "Lagervorteile", "Wachsam", "Localized infection", "Observed camp", "Observed vigilant", "Observed infection"}) do
+    assert(not hasLine(name), name)
+end
+addon.Abilities[80002] = {{name = "Vigilant", spellID = 999006}}
+addon.Abilities[80002][2] = {name = "You're Infected!", spellID = 999007}
+currentNpcID = 80002
+lines = {}
+hooks.OnTooltipSetUnit(GameTooltip)
+assert(hasLine("Vigilant"), "unrelated spell IDs should not be excluded by name")
+assert(hasLine("You're Infected!"), "unrelated infection spell IDs should not be excluded by name")
+ForeverNPCAbilitiesNpcData[80003] = {classic_spell_ids = {1229741, 1326064, 43958, 1327082}}
+ForeverNPCAbilitiesDB.learned[80003] = {[1229741] = "Camp Benefits", [1326064] = "Vigilant", [43958] = "You're Infected!"}
+currentNpcID = 80003
+lines = {}
+hooks.OnTooltipSetUnit(GameTooltip)
+assert(not hasLine("Known abilities:") and not hasLine("Observed in combat"))
+currentNpcID = 262397
+
+ForeverNPCAbilitiesDB.detailDisplayMode = "ALWAYS"
+ForeverNPCAbilitiesDB.detailLayout = "UNDER"
+ForeverNPCAbilitiesDB.details.cooldown = true
+ForeverNPCAbilitiesDB.details.cost = true
+lines = {}
+hooks.OnTooltipSetUnit(GameTooltip)
+assert(hasLine("Cooldown: 2.5 seconds"))
+assert(hasLine("Cost: 85 Mana"))
+assert(hasLine("Cooldown: 3 seconds"))
+assert(hasLine("Cost: 20 Energy"))
+ForeverNPCAbilitiesDB.detailLayout = "INLINE"
+lines = {}
+hooks.OnTooltipSetUnit(GameTooltip)
+local inlineExtra = false
+for _, line in ipairs(lines) do
+    if line:find("Cooldown: 2.5 s, Cost: 85 Mana", 1, true) then inlineExtra = true end
+end
+assert(inlineExtra)
+ForeverNPCAbilitiesDB.details.cooldown = false
+ForeverNPCAbilitiesDB.details.cost = false
+
 addon.Abilities[262397][#addon.Abilities[262397] + 1] = {
     name = "Imported", spellID = 99999, fallbackDescription = "Imported description",
     iconName = "spell_fire_fire", schoolMask = 12,
@@ -172,87 +306,91 @@ assert(hasLine("Explicit description"))
 assert(hasLine("Classic description"))
 assert(hasLine("Empty fallback description"))
 
-local manualAddon = {}
-assert(loadfile("Abilities.lua"))("ForeverNPCAbilities", manualAddon)
-assert(manualAddon.Abilities[254560][1].name == "Curse of Agony")
-assert(manualAddon.Abilities[254560][1].spellID == 14868)
-addon.Abilities[254560] = manualAddon.Abilities[254560]
-assert(loadfile("Database/Abilities/enUS.lua"))()
+assert(loadfile("Database/runtime/EN_spell_metadata.lua"))("ForeverNPCAbilities", addon)
+assert(loadfile("Database/runtime/spell_details.lua"))()
+assert(loadfile("Database/runtime/DE_spell_metadata.lua"))("ForeverNPCAbilities", addon)
+assert(loadfile("Database/runtime/EN_spell_descriptions.lua"))()
+assert(loadfile("Database/runtime/DE_spell_descriptions.lua"))()
+assert(loadfile("Database/runtime/npc_spells.lua"))()
+addon.SpellLocaleLoaders.deDE()
+local previousGerman = addon.isGerman
+local previousSpellLocale = addon.spellLocale
+for _, german in ipairs({false, true}) do
+    addon.isGerman = german
+    addon.spellLocale = german and "de" or "en"
+    for _, example in ipairs({
+        {8524, "Intellect reduced by 20%.", "Intelligenz um 20% verringert."},
+        {8534, "Inflicts nature damage every 5 sec and prevents health regeneration.",
+            "Alle 5 Sek. Naturschaden zugefügt.Verhindert die Gesundheitsregeneration."},
+        {6517, "Fire damage inflicted every 3 sec.", "Alle 3 Sek. Feuerschaden zugefügt."},
+        {14304, "Physical damage dealt is increased.\nAttack speed increased by 30%.",
+            "Verursachter körperlicher Schaden erhöht.\nAngriffstempo um 30% erhöht."},
+        {13842, "Causes Nature damage to attacker on hit.",
+            "Verursacht beim Angreifer bei einem Treffer Naturschaden."},
+        {4029, "Time between attacks increased by 50%.",
+            "Zeit zwischen Angriffen um 50% erhöht."},
+    }) do
+        currentNpcID = example[1]
+        lines = {}
+        hooks.OnTooltipSetUnit(GameTooltip)
+        assert(hasLine(german and example[3] or example[2]))
+    end
+end
+addon.isGerman = previousGerman
+addon.spellLocale = previousSpellLocale
+ForeverNPCAbilitiesSpellData.xx = {[16567] = {name = "Locale test name"}}
+ForeverNPCAbilitiesWagoDescriptions.xx = {[16567] = "Locale test description"}
+addon.spellLocale = "xx"
+currentNpcID = 8524
+lines = {}
+hooks.OnTooltipSetUnit(GameTooltip)
+assert(hasAbility("Locale test name") and hasLine("Locale test description"))
+addon.spellLocale = previousSpellLocale
+ForeverNPCAbilitiesSpellData.xx = nil
+ForeverNPCAbilitiesWagoDescriptions.xx = nil
+for _, example in ipairs({
+    {254560, {"Curse of Agony"}},
+    {256798, {"Flame Shock"}},
+    {256749, {"Enrage"}},
+    {257017, {"Tendon Rip"}},
+    {259269, {"Fevered Fatigue"}},
+    {263071, {"Hamstring"}},
+}) do
+    currentNpcID = example[1]
+    lines = {}
+    hooks.OnTooltipSetUnit(GameTooltip)
+    for _, name in ipairs(example[2]) do assert(hasAbility(name), name) end
+    assert(not hasLine("Dazed"))
+end
 currentNpcID = 254560
 lines = {}
 hooks.OnTooltipSetUnit(GameTooltip)
-assert(hasLine("Curse of Agony"))
-assert(hasLine(ForeverNPCAbilitiesSpellData.en[14868].description))
+assert(hasLine(ForeverNPCAbilitiesWagoDescriptions.en[14868]))
 
-assert(manualAddon.Abilities[256798][1].name == "Flame Shock")
-assert(manualAddon.Abilities[256798][1].spellID == 15039)
-addon.Abilities[256798] = manualAddon.Abilities[256798]
-currentNpcID = 256798
-lines = {}
-hooks.OnTooltipSetUnit(GameTooltip)
-assert(hasLine("Flame Shock"))
-assert(hasLine(ForeverNPCAbilitiesSpellData.en[15039].description))
-
-assert(manualAddon.Abilities[256749][1].name == "Enrage")
-assert(manualAddon.Abilities[256749][1].spellID == 8599)
-addon.Abilities[256749] = manualAddon.Abilities[256749]
-currentNpcID = 256749
-lines = {}
-hooks.OnTooltipSetUnit(GameTooltip)
-assert(hasLine("Enrage"))
-assert(not hasLine("Dazed"))
-
-assert(manualAddon.Abilities[263071][1].name == "Enrage")
-assert(manualAddon.Abilities[263071][1].spellID == 8599)
-assert(manualAddon.Abilities[263071][2].name == "Hamstring")
-assert(manualAddon.Abilities[263071][2].spellID == 9080)
-assert(manualAddon.Abilities[263071][3].name == "Wind Strike")
-assert(manualAddon.Abilities[263071][3].spellID == 1270400)
-addon.Abilities[263071] = manualAddon.Abilities[263071]
-currentNpcID = 263071
-lines = {}
-hooks.OnTooltipSetUnit(GameTooltip)
-assert(hasLine("Enrage"))
-assert(hasLine("Hamstring"))
-assert(hasLine("Wind Strike"))
-assert(not hasLine("Dazed"))
-
-local generatedAddon = {Abilities = {}}
-assert(loadfile("Database/wowheadAbilities.lua"))("ForeverNPCAbilities", generatedAddon)
+assert(loadfile("Database/legacy/EN_spell_metadata.lua"))()
+local generatedAddon = {}
+assert(loadfile("Database/runtime/wowhead_npc_abilities.lua"))("ForeverNPCAbilities", generatedAddon)
 local mergedAddon = {Abilities = {[259758] = {{name = "Manual", spellID = 1}}}}
-assert(loadfile("Database/wowheadAbilities.lua"))("ForeverNPCAbilities", mergedAddon)
+assert(loadfile("Database/runtime/wowhead_npc_abilities.lua"))("ForeverNPCAbilities", mergedAddon)
 assert(mergedAddon.Abilities[259758][1].name == "Manual")
 assert(mergedAddon.Abilities[259758][3].name == "Smash")
 assert(generatedAddon.Abilities[259758][2].name == "Smash")
 assert(generatedAddon.Abilities[259758][3].name == "War Stomp")
-assert(generatedAddon.Abilities[259758][4].name == "Shoot")
-assert(generatedAddon.Abilities[259758][4].spellID == 1316579)
+assert(generatedAddon.Abilities[259758][4] == nil)
 addon.Abilities[259758] = generatedAddon.Abilities[259758]
 currentNpcID = 259758
 lines = {}
 hooks.OnTooltipSetUnit(GameTooltip)
 assert(hasAbility("Smash"))
 assert(hasAbility("War Stomp"))
-assert(hasAbility("Shoot"))
+assert(not hasAbility("Shoot"))
 assert(not hasLine("Dazed"))
 
-assert(manualAddon.Abilities[257017][1].name == "Tendon Rip")
-assert(manualAddon.Abilities[257017][1].spellID == 3604)
-addon.Abilities[257017] = manualAddon.Abilities[257017]
-currentNpcID = 257017
+currentNpcID = 9460
 lines = {}
 hooks.OnTooltipSetUnit(GameTooltip)
-assert(hasLine("Tendon Rip"))
-assert(hasLine("Reduces an enemy's movement speed by 71% for 8 sec."))
-
-assert(manualAddon.Abilities[259269][1].name == "Fevered Fatigue")
-assert(manualAddon.Abilities[259269][1].spellID == 8139)
-addon.Abilities[259269] = manualAddon.Abilities[259269]
-currentNpcID = 259269
-lines = {}
-hooks.OnTooltipSetUnit(GameTooltip)
-assert(hasLine("Fevered Fatigue"))
-assert(hasLine(ForeverNPCAbilitiesSpellData.en[8139].description))
+assert(hasAbility("Net"))
+assert(not hasAbility("Shoot"))
 
 addon.Abilities[42] = {"Dazed"}
 ForeverNPCAbilitiesDB.learned[42] = {[1604] = "Dazed"}
@@ -313,6 +451,31 @@ for _, choice in ipairs({
     assert(preview.lines[2].r == color.r and preview.lines[2].g == color.g and preview.lines[2].b == color.b)
     assert(previewHas(ForeverNPCAbilitiesSpellData.en[choice[1]].description))
 end
+
+local originalCurseDescription = ForeverNPCAbilitiesSpellData.en[14868].description
+ForeverNPCAbilitiesSpellData.en[14868].description = nil
+addon.RenderTooltipPreview(preview, true, {spellID = 14868})
+assert(previewHas(ForeverNPCAbilitiesWagoDescriptions.en[14868]))
+ForeverNPCAbilitiesSpellData.en[14868].description = originalCurseDescription
+
+ForeverNPCAbilitiesSpellData.en[999002] = {name = "Wago fallback"}
+ForeverNPCAbilitiesSpellData.en[999003] = {name = "Client fallback"}
+ForeverNPCAbilitiesWagoDescriptions.en[999002] = "Wago fallback description"
+ForeverNPCAbilitiesWagoDescriptions.en[999003] = "Less precise Wago description"
+local originalGetDescription = C_Spell.GetSpellDescription
+C_Spell.GetSpellDescription = function(id)
+    if id == 999003 then return "Client fallback description" end
+    return originalGetDescription(id)
+end
+ForeverNPCAbilitiesDB.alwaysShowDescriptions = false
+addon.RenderTooltipPreview(preview, false, {spellID = 999002})
+assert(not previewHas("Wago fallback description"))
+addon.RenderTooltipPreview(preview, true, {spellID = 999002})
+assert(previewHas("Wago fallback description"))
+addon.RenderTooltipPreview(preview, true, {spellID = 999003})
+assert(previewHas("Client fallback description") and not previewHas("Less precise Wago description"))
+C_Spell.GetSpellDescription = originalGetDescription
+ForeverNPCAbilitiesDB.alwaysShowDescriptions = true
 
 local borders = {}
 function CreateFrame(_, _, parent)

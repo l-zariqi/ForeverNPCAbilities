@@ -227,14 +227,6 @@
       "spellID": 1229741
     },
     {
-      "name": "Dazed",
-      "spellID": 1604
-    },
-    {
-      "name": "Net",
-      "spellID": 12024
-    },
-    {
       "name": "Vigilant",
       "spellID": 1326064
     }
@@ -269,10 +261,6 @@
     }
   ],
   "256952": [
-    {
-      "name": "Dazed",
-      "spellID": 1604
-    },
     {
       "name": "Net",
       "spellID": 12024,
@@ -329,18 +317,6 @@
       "schoolMask": 1,
       "fallbackDescription": "The warrior shouts, increasing the melee attack power of all party or raid members within 20 yards by 24.  Lasts 3 min.",
       "iconName": "ability_warrior_battleshout"
-    },
-    {
-      "name": "Battle Stance",
-      "spellID": 7165
-    },
-    {
-      "name": "Dazed",
-      "spellID": 1604
-    },
-    {
-      "name": "Thunder Clap",
-      "spellID": 8198
     }
   ],
   "259254": [
@@ -414,10 +390,6 @@
       "schoolMask": 1,
       "fallbackDescription": "Knocks nearby enemies back.",
       "iconName": "ability_bullrush"
-    },
-    {
-      "name": "Shoot",
-      "spellID": 1316579
     }
   ],
   "260235": [
@@ -649,12 +621,7 @@
       "spellID": 1604
     }
   ],
-  "275437": [
-    {
-      "name": "Shadow Shock",
-      "spellID": 16583
-    }
-  ],
+  "275437": [],
   "256797": [
     {
       "name": "Curse of Twilight",
@@ -977,24 +944,9 @@
       "spellID": 1307067
     }
   ],
-  "417": [
-    {
-      "name": "Demonic Brand",
-      "spellID": 1293697
-    }
-  ],
-  "1863": [
-    {
-      "name": "Demonic Brand",
-      "spellID": 1293697
-    }
-  ],
-  "185317": [
-    {
-      "name": "Demonic Brand",
-      "spellID": 1293697
-    }
-  ],
+  "417": [],
+  "1863": [],
+  "185317": [],
   "15068": [
     {
       "name": "Claw",
@@ -1080,12 +1032,7 @@
       "spellID": 412609
     }
   ],
-  "4813": [
-    {
-      "name": "Deep Wound",
-      "spellID": 412609
-    }
-  ],
+  "4813": [],
   "10506": [
     {
       "name": "Deep Wound",

@@ -75,6 +75,9 @@ local function getDatabase()
     if type(ForeverNPCAbilitiesDB.hideKnownAbilitiesLine) ~= "boolean" then
         ForeverNPCAbilitiesDB.hideKnownAbilitiesLine = false
     end
+    if ForeverNPCAbilitiesDB.abilitySortOrder ~= "ALPHABETICAL" and ForeverNPCAbilitiesDB.abilitySortOrder ~= "ID" then
+        ForeverNPCAbilitiesDB.abilitySortOrder = "DEFAULT"
+    end
     if type(ForeverNPCAbilitiesDB.colorAbilityNames) ~= "boolean" then
         ForeverNPCAbilitiesDB.colorAbilityNames = true
     end
@@ -132,7 +135,7 @@ local function getDatabase()
     if ForeverNPCAbilitiesDB.detailLayout ~= "INLINE" and ForeverNPCAbilitiesDB.detailLayout ~= "UNDER" then
         ForeverNPCAbilitiesDB.detailLayout = "UNDER"
     end
-    for _, key in ipairs({"range", "castTime", "spellSchool", "dispelType"}) do
+    for _, key in ipairs({"range", "castTime", "spellSchool", "dispelType", "cooldown", "cost"}) do
         if type(ForeverNPCAbilitiesDB.details[key]) ~= "boolean" then
             ForeverNPCAbilitiesDB.details[key] = false
         end
@@ -263,7 +266,7 @@ optionsScrollFrame:SetScript("OnMouseWheel", function(self, delta)
 end)
 
 local contentPanel = CreateFrame("Frame", nil, optionsScrollFrame)
-contentPanel:SetHeight(1140)
+contentPanel:SetHeight(1260)
 optionsScrollFrame:SetScrollChild(contentPanel)
 
 local sectionSpacing = 20
@@ -447,8 +450,11 @@ refreshCurrentTooltip = function()
     refreshTooltipPreview()
     if GameTooltip:IsShown() then
         local _, unit = GameTooltip:GetUnit()
-        if unit and UnitExists(unit) then
-            GameTooltip:SetUnit(unit)
+        if not (type(issecretvalue) == "function" and issecretvalue(unit)) and unit then
+            local exists = UnitExists(unit)
+            if not (type(issecretvalue) == "function" and issecretvalue(exists)) and exists then
+                GameTooltip:SetUnit(unit)
+            end
         end
     end
 end
@@ -591,8 +597,29 @@ bindingHelp:SetWidth(580)
 bindingHelp:SetJustifyH("LEFT")
 bindingHelp:SetText(L["Click to assign a key, key combination, or modifier by itself. Right-click to clear it."])
 
+local sortLabel = contentPanel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+sortLabel:SetPoint("TOPLEFT", bindingHelp, "BOTTOMLEFT", 0, -sectionSpacing)
+sortLabel:SetText(L["Ability order"])
+
+local sortDropdown = createCycleControl(
+    "ForeverNPCAbilitiesSortDropdown",
+    {
+        {value = "DEFAULT", text = L["Default"]},
+        {value = "ALPHABETICAL", text = L["Alphabetical"]},
+        {value = "ID", text = L["ID"]},
+    },
+    function() return getDatabase().abilitySortOrder end,
+    function(value)
+        getDatabase().abilitySortOrder = value
+        refreshCurrentTooltip()
+    end,
+    L["Ability order"],
+    L["Sort known and observed abilities separately by their default order, name, or spell ID."]
+)
+sortDropdown:SetPoint("TOPLEFT", sortLabel, "BOTTOMLEFT", 8, -4)
+
 local detailsLabel = contentPanel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-detailsLabel:SetPoint("TOPLEFT", bindingHelp, "BOTTOMLEFT", 0, -sectionSpacing)
+detailsLabel:SetPoint("TOPLEFT", sortDropdown, "BOTTOMLEFT", -8, -sectionSpacing)
 detailsLabel:SetText(L["Ability details"])
 
 local detailDisplayDropdown = createCycleControl(
@@ -632,6 +659,8 @@ local detailOptions = {
     {key = "castTime", label = L["Show Cast time"]},
     {key = "spellSchool", label = L["Show Spell school"]},
     {key = "dispelType", label = L["Show Dispel type"]},
+    {key = "cooldown", label = L["Show Cooldown"]},
+    {key = "cost", label = L["Show Resource cost"]},
 }
 
 for index, option in ipairs(detailOptions) do
@@ -645,6 +674,8 @@ for index, option in ipairs(detailOptions) do
         castTime = {L["Show Cast time"], L["Include the ability's cast time in its tooltip when cast-time details are enabled."]},
         spellSchool = {L["Show Spell school"], L["Include the ability's spell school in its tooltip when spell-school details are enabled."]},
         dispelType = {L["Show Dispel type"], L["Include the ability's dispel type, such as Magic, Poison, Curse, or Disease."]},
+        cooldown = {L["Show Cooldown"], L["Include the ability's Wago cooldown when available."]},
+        cost = {L["Show Resource cost"], L["Include the ability's Wago resource cost when available."]},
     }
     setOptionTooltip(checkbox, detailTooltips[optionKey][1], detailTooltips[optionKey][2])
     checkbox:SetScript("OnShow", function(self)

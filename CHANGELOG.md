@@ -1,3 +1,12 @@
+## Version 1.8.0
+- Rebuilt the NPC ability database using Wowhead Forever NPC pages, with spell details from Wago.Tools. Some previously listed abilities may have changed.
+- Added optional cooldown and resource cost details where available. These client-data values may differ from actual NPC behavior.
+- Added options to sort tooltip abilities by their default order, name, or spell ID.
+- Improved English and German descriptions.
+- Added safeguards for restricted unit visibility values.
+- Excluded Camp Benefits, Vigilant, and the seasonal abilities from tooltips.
+- Separated localised spell data to make future translations easier to maintain.
+
 ## Version 1.7.0
 - Added a tooltip preview in the options page.
 - Support for German localisation thanks to [byi77](https://github.com/byi77).

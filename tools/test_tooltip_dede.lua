@@ -36,6 +36,8 @@ function GetBindingKey() return nil end
 C_Spell = {
     GetSpellDescription = function(id)
         if id == 999001 then return "Beschreibung vom Client" end
+        if id == 589 then return "Schattenwort vom Client" end
+        if id == 6546 then return "Verwunden vom Client" end
     end,
 }
 
@@ -57,13 +59,14 @@ local function load(path)
     assert(loadfile(path))("ForeverNPCAbilities", addon)
 end
 load("Locales.lua")
-load("Abilities.lua")
-load("Database/wowheadAbilities.lua")
-load("Database/abilities.lua")
-load("Database/Abilities/enUS.lua")
-load("Database/Abilities/deDE.lua")
-load("Database/spellSchools.lua")
-load("Database/npcs.lua")
+load("Locales/DE.lua")
+load("Database/runtime/wowhead_npc_abilities.lua")
+load("Database/runtime/EN_spell_metadata.lua")
+load("Database/runtime/spell_details.lua")
+load("Database/runtime/DE_spell_metadata.lua")
+load("Database/runtime/EN_spell_descriptions.lua")
+load("Database/runtime/DE_spell_descriptions.lua")
+load("Database/runtime/npc_spells.lua")
 load("Core.lua")
 local optionsInitialized = false
 addon.InitializeOptions = function()
@@ -109,6 +112,15 @@ assert(hasLine("Zauberzeit: Spontan"), "cast time")
 assert(hasLine("Zauberschule: Körperlich"), "school")
 for _, line in ipairs(lines) do print("  48: " .. line) end
 
+ForeverNPCAbilitiesWagoExtraDetails = {[9080] = {cooldown_ms = 2500, cost = 85, power_type = 0}}
+ForeverNPCAbilitiesDB.details.cooldown = true
+ForeverNPCAbilitiesDB.details.cost = true
+hover(48)
+assert(hasLine("Abklingzeit: 2,5 Sek."), "localized cooldown")
+assert(hasLine("Kosten: 85 Mana"), "localized cost")
+ForeverNPCAbilitiesDB.details.cooldown = false
+ForeverNPCAbilitiesDB.details.cost = false
+
 -- Wowhead catalog entry with English names (14990) -> German names, deduplicated
 hover(14990)
 local count = 0
@@ -144,7 +156,7 @@ assert(previewLines[1] == "Beispiel-NPC")
 local foundName, foundDescription = false, false
 for _, line in ipairs(previewLines) do
     if line:find("Schattenwort: Schmerz", 1, true) then foundName = true end
-    if line == ForeverNPCAbilitiesSpellData.de[589].description then foundDescription = true end
+    if line == "Schattenwort vom Client" then foundDescription = true end
 end
 assert(foundName and foundDescription, "preview uses German spell data")
 
@@ -152,8 +164,18 @@ addon.RenderTooltipPreview(preview, true, {spellID = 6546, texture = "fallback-i
 foundName, foundDescription = false, false
 for _, line in ipairs(previewLines) do
     if line:find("Verwunden", 1, true) then foundName = true end
-    if line == ForeverNPCAbilitiesSpellData.de[6546].description then foundDescription = true end
+    if line == "Verwunden vom Client" then foundDescription = true end
 end
 assert(foundName and foundDescription, "selected preview uses German spell data")
+
+ForeverNPCAbilitiesSpellData.de[999002] = {name = "Test"}
+ForeverNPCAbilitiesSpellData.en[999002] = {name = "Test", description = "English description"}
+ForeverNPCAbilitiesWagoDescriptions = {de = {[999002] = "Deutsche Beschreibung"}}
+addon.RenderTooltipPreview(preview, true, {spellID = 999002})
+local foundFallback = false
+for _, line in ipairs(previewLines) do
+    if line == "Deutsche Beschreibung" then foundFallback = true end
+end
+assert(foundFallback, "preview uses the German Wago fallback before English")
 
 print("German tooltip tests passed.")

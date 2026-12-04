@@ -3,10 +3,10 @@
 
 Fills in school, range, cast time, dispel type and mechanic for the spell IDs the
 Wowhead importer (or you) reference, using the same string formats as
-Database/Abilities/enUS.lua. Output is additive: the generated Lua only adds
+Database/legacy/EN_spell_metadata.lua. Output is additive: the generated Lua only adds
 entries the bundled databases do not already have.
 
-    py tools\\update_wago_spells.py                 # IDs from Database\\wowhead_abilities.json
+    py tools\\update_wago_spells.py                 # IDs from Database\\sources\\wowhead_npc_abilities.json
     py tools\\update_wago_spells.py --spell-id 1241325 --build 1.60.1.70245
     py tools\\update_wago_spells.py --inspect       # show the CSV headers Wago returned
 
@@ -28,12 +28,12 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_STATE = ROOT / "Database" / "wowhead_abilities.json"
-DEFAULT_JSON = ROOT / "Database" / "wago_spells.json"
-DEFAULT_LUA = ROOT / "Database" / "wagoSpells.lua"
+DEFAULT_STATE = ROOT / "Database" / "sources" / "wowhead_npc_abilities.json"
+DEFAULT_JSON = ROOT / "Database" / "sources" / "wago_spell_metadata_updates.json"
+DEFAULT_LUA = ROOT / "Database" / "sources" / "wago_spell_metadata_updates.lua"
 DEFAULT_CACHE = ROOT / "tools" / "cache" / "wago"
-EXISTING_ENUS = ROOT / "Database" / "Abilities" / "enUS.lua"
-EXISTING_SCHOOLS = ROOT / "Database" / "spellSchools.lua"
+EXISTING_ENUS = ROOT / "Database" / "legacy" / "EN_spell_metadata.lua"
+EXISTING_SCHOOLS = ROOT / "Database" / "legacy" / "spell_schools.lua"
 
 # Priority order: the first build containing a spell supplies all of its fields.
 # Put a newer Forever build first if Wago has one.
@@ -88,7 +88,7 @@ class AccessBlocked(RuntimeError):
     """The server refused the download (HTTP 403/429). Retrying will not help."""
 
 
-# --- formatting (matches the strings in Database/Abilities/enUS.lua) ------------
+# --- formatting (matches the strings in the legacy English data) ---------------
 def to_int(value: str | None, default: int = 0) -> int:
     try:
         return int(float(value))  # type: ignore[arg-type]
@@ -462,7 +462,7 @@ def run(args: argparse.Namespace) -> int:
         write_atomic(args.json_file, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
         write_atomic(args.lua_file, render_lua(records, builds))
         print(f"Wrote {args.json_file} and {args.lua_file}")
-        print("Make sure the .toc lists Database/wagoSpells.lua after Database/spellSchools.lua.")
+        print("Review these additive updates before merging them into the full metadata source.")
     return 2 if (unresolved and args.strict) else 0
 
 

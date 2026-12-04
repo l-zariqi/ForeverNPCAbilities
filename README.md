@@ -1,41 +1,43 @@
 # Forever NPC Abilities
 
-Shows known NPC abilities and spell details to the in-game tooltip. It uses a bundled NPC and spell database to show ability names, icons, and available details such as range, cast time, spell school and dispel type.
+Adds known NPC abilities to in-game tooltips, including icons and available details such as range, cast time, spell school, and dispel type.
 
 ## Install
 
-### CurseForge
+### [CurseForge](https://www.curseforge.com/wow/addons/forever-npc-abilities)
 
-- Open the [Forever NPC Abilities](https://www.curseforge.com/wow/addons/forever-npc-abilities) project page and select **Install** to open it in the CurseForge app. You can also search for **Forever NPC Abilities** in the app's World of Warcraft category.
-
+- Install through the CurseForge app, or install it manually by extracting the projects .ZIP files into WoW's Interface/AddOns folder.
 ## Ability data
 
-The bundled catalog includes NPC abilities that appear immediately when you hover a listed NPC, whether it is friendly, neutral, or hostile. Neutral NPCs can be enabled or disabled separately in the options. Vehicle units are also supported when their NPC ID is present in the catalog. Automatic combat-log learning is disabled because this Forever client blocks the addon's combat-log event registration. Previously saved observations remain available, but NPCs missing from the catalog will not be learned automatically.
+The catalog shows abilities for listed friendly, neutral, hostile, and vehicle NPCs. Mappings come from Wowhead Forever NPC pages, limited to the 4,472 spells in the completed scan and including all embedded ability modes. Spell data comes from Wago.Tools and the game client; some descriptions may be unavailable.
 
-The generic Dazed effect is excluded from known and previously observed ability lists.
+Descriptions appear with the configured keybind or can be shown always. Known and observed abilities can be sorted separately by default order, name, or spell ID; entries without IDs sort last by ID. Dazed, Camp Benefits, Vigilant, and You're Infected! are excluded.
 
-The bundled catalog also includes the original NpcAbilities Classic NPC-to-spell mappings and English spell data. For NPCs in that catalog, abilities appear immediately when you hover them, with the spell icon and description where available. Imported abilities use their provided descriptions, bundled English spell data, or the game client's spell descriptions. Descriptions appear while holding the configured description key, or always if enabled in the addon options; some spells may not have a description available.
+Optional cooldowns and fixed mana, focus, and energy costs come from Wago.Tools build `1.60.1.71139` and may differ from NPC behavior.
 
-Spell school masks are bundled from Wago.Tools' Classic `SpellMisc` data (build `1.60.1.70245`), with missing records backfilled from TBC Classic (build `2.5.6.70006`). School details may be unavailable for spell IDs absent from both exports.
+To regenerate details and descriptions from the completed scraper progress and Wago exports:
 
-You can add a manually maintained catalog in `Abilities.lua`, keyed by the NPC ID shown on the [Forever Wowhead NPC database](https://www.wowhead.com/forever/npcs). Each entry is a list of ability names:
-
-```lua
-addon.Abilities = {
-    [12345] = {
-        "Ability name",
-        "Another ability",
-    },
-}
+```powershell
+python tools\build_wago_extra_details.py --progress "C:\path\to\progress.json" --tables "C:\path\to\wago tables"
+python tools\build_wago_descriptions.py --progress "C:\path\to\progress.json" --tables "C:\path\to\wago tables" --english "C:\path\to\Spell.csv" --german "C:\path\to\Spell_deDE.csv"
 ```
 
-Replace `12345` and the example names with NPC and ability data you have permission to use. The game client does not provide complete NPC spell lists, and addons cannot query Wowhead while running in-game.
+Descriptions with unresolved values are omitted unless a safe fallback is available. The addon uses client descriptions where available.
+
+## Localization and spell data
+
+English and German spell text and supplemental descriptions are stored separately in `Database/runtime/`; `spell_details.lua` contains shared data. German interface translations are in `Locales/DE.lua`, with English as the fallback.
+
+Regenerate metadata with `python tools\build_localized_spell_metadata.py`; use `--part en`, `--part de`, or `--part details` for individual files. The description generator also accepts `--part en` or `--part de`, leaving the combined source JSON unchanged. Adding a language requires translations, localized data, locale selection, a spell loader, and generator support.
+
+`Database/sources/` contains generator data; `Database/legacy/` contains historical snapshots. Neither is loaded by the addon. The separate `ForeverNPCAbilityReverseLookup` project can cross-check NPC pages; its `--old-index` input is `Database/legacy/npc_ability_users.json`. Re-imports can reintroduce conflicts, so rerun its filter against a completed cross-check and preserve the removal report.
 
 ## Debug
 
 - `/fna status`, `/fna debug`, `/fna on`, `/fna off`, or `/fna toggle` to check and control tooltip output.
 - `/fna status` reports whether the core and tooltip hook loaded.
 - `/fna debug` adds the hovered NPC ID and catalog counts to its tooltip. The setting is saved between sessions.
+- If unit visibility is restricted, debug mode reports this and the addon skips its ability list for that tooltip.
 
 ## Contributors
 

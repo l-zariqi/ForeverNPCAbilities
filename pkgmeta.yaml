@@ -1,5 +1,9 @@
 ignore:
   - CHANGES.txt
+  - Database/legacy
+  - Database/sources
+  - tools
+  - pkgmeta.yaml
 
 manual-changelog:
   filename: CHANGELOG.md
