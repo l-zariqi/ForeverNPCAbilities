@@ -264,7 +264,9 @@ end
 
 local excludedSpellIDs = {
     [1604] = true,
+    [26683] = true,
     [43958] = true,
+    [1229451] = true,
     [1229741] = true,
     [1326064] = true,
     [1327082] = true,
@@ -586,6 +588,9 @@ function addon.RenderTooltipPreview(tooltip, keyActive, previewSpell)
 end
 
 local function refreshGameTooltip()
+    if addon.RefreshDungeonWindow then
+        addon.RefreshDungeonWindow()
+    end
     if not GameTooltip:IsShown() then
         return
     end
@@ -598,6 +603,8 @@ local function refreshGameTooltip()
         end
     end
 end
+
+local renderNpcAbilities
 
 local function appendAbilities(tooltip, tooltipData)
     if tooltip ~= GameTooltip then
@@ -688,6 +695,10 @@ local function appendAbilities(tooltip, tooltipData)
         return
     end
 
+    renderNpcAbilities(tooltip, npcID)
+end
+
+renderNpcAbilities = function(tooltip, npcID)
     local knownAbilities = {}
     local knownNames = {}
     local function addKnownAbility(name, spellID, description, metadata)
@@ -915,6 +926,12 @@ local function appendAbilities(tooltip, tooltipData)
     if hasAbilities then
         tooltip:Show()
     end
+    return hasAbilities
+end
+
+function addon.RenderNpcAbilities(tooltip, npcID)
+    hideAbilityIconBorders(tooltip)
+    return renderNpcAbilities(tooltip, npcID)
 end
 
 if type(GameTooltip.GetPrimaryTooltipData) == "function"

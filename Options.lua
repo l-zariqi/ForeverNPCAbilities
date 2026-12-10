@@ -96,6 +96,12 @@ local function getDatabase()
             math.min(maximumSpellIconSize, math.floor(ForeverNPCAbilitiesDB.spellIconSize + 0.5))
         )
     end
+    local opacity = ForeverNPCAbilitiesDB.dungeonBackgroundOpacity
+    if type(opacity) ~= "number" or opacity ~= opacity then
+        ForeverNPCAbilitiesDB.dungeonBackgroundOpacity = 100
+    else
+        ForeverNPCAbilitiesDB.dungeonBackgroundOpacity = math.max(0, math.min(100, math.floor(opacity + 0.5)))
+    end
     if ForeverNPCAbilitiesDB.hotkeyMode ~= "TOGGLE" then
         ForeverNPCAbilitiesDB.hotkeyMode = "HOLD"
     end
@@ -266,7 +272,7 @@ optionsScrollFrame:SetScript("OnMouseWheel", function(self, delta)
 end)
 
 local contentPanel = CreateFrame("Frame", nil, optionsScrollFrame)
-contentPanel:SetHeight(1260)
+contentPanel:SetHeight(1370)
 optionsScrollFrame:SetScrollChild(contentPanel)
 
 local sectionSpacing = 20
@@ -1002,6 +1008,35 @@ resetIconSizeButton:SetText(L["Reset size to default"])
 setOptionTooltip(resetIconSizeButton, L["Reset spell icon size"], L["Restore the default spell icon size of 16 pixels."])
 resetIconSizeButton:SetScript("OnClick", function()
     iconSizeSlider:SetValue(defaultSpellIconSize)
+end)
+
+local dungeonOpacityLabel = contentPanel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+dungeonOpacityLabel:SetPoint("TOPLEFT", resetIconSizeButton, "BOTTOMLEFT", 0, -sectionSpacing)
+dungeonOpacityLabel:SetText(L["Instance window frame opacity"])
+
+local dungeonOpacitySlider = CreateFrame("Frame", "ForeverNPCAbilitiesDungeonOpacitySlider", contentPanel, "MinimalSliderWithSteppersTemplate")
+dungeonOpacitySlider:SetPoint("TOPLEFT", dungeonOpacityLabel, "BOTTOMLEFT", 0, -12)
+dungeonOpacitySlider:SetSize(240, 24)
+dungeonOpacitySlider:Init(getDatabase().dungeonBackgroundOpacity, 0, 100, 100, {
+    [sliderLabel.Right] = function(value) return string.format("%d%%", math.floor(value + 0.5)) end,
+    [sliderLabel.Min] = function() return "0%" end,
+    [sliderLabel.Max] = function() return "100%" end,
+})
+dungeonOpacitySlider.MinText:ClearAllPoints()
+dungeonOpacitySlider.MinText:SetPoint("TOP", dungeonOpacitySlider.Slider, "BOTTOMLEFT", 0, -4)
+dungeonOpacitySlider.MaxText:ClearAllPoints()
+dungeonOpacitySlider.MaxText:SetPoint("TOP", dungeonOpacitySlider.Slider, "BOTTOMRIGHT", 0, -4)
+for _, frame in ipairs({dungeonOpacitySlider.Slider, dungeonOpacitySlider.Back, dungeonOpacitySlider.Forward}) do
+    setOptionTooltip(frame, L["Instance window frame opacity"], L["Set the opacity of the background, border, close button, and scrollbar. Zero hides them."])
+end
+dungeonOpacitySlider:HookScript("OnShow", function(self)
+    self:SetValue(getDatabase().dungeonBackgroundOpacity)
+end)
+dungeonOpacitySlider:RegisterCallback(MinimalSliderWithSteppersMixin.Event.OnValueChanged, function(_, value)
+    getDatabase().dungeonBackgroundOpacity = math.floor(value + 0.5)
+    if addon.UpdateDungeonWindowAppearance then
+        addon.UpdateDungeonWindowAppearance()
+    end
 end)
 
 optionsPanel:SetScript("OnShow", function()

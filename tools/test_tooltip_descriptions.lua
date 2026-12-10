@@ -146,6 +146,17 @@ assert(not hasLine("Localized daze"))
 assert(hasLine("Piercing Howl"))
 assert(hasLine("Observed ability"))
 
+lines = {}
+UnitGUID = function() error("Roster lookup must not inspect a live unit") end
+ForeverNPCAbilitiesDB.enabled = false
+assert(addon.RenderNpcAbilities(GameTooltip, 262397))
+assert(hasLine("Bundled") and hasLine("Observed ability"))
+assert(not hasLine("Dazed"))
+lines = {}
+assert(not addon.RenderNpcAbilities(GameTooltip, 999999))
+ForeverNPCAbilitiesDB.enabled = true
+UnitGUID = function() return "Creature-0-0-0-0-" .. currentNpcID .. "-00000000" end
+
 local originalExists, originalAttack, originalReaction, originalFriend = UnitExists, UnitCanAttack, UnitReaction, UnitIsFriend
 local restricted = {}
 function issecretvalue(value) return rawequal(value, restricted) end
@@ -248,6 +259,39 @@ assert(hasLine("You're Infected!"), "unrelated infection spell IDs should not be
 ForeverNPCAbilitiesNpcData[80003] = {classic_spell_ids = {1229741, 1326064, 43958, 1327082}}
 ForeverNPCAbilitiesDB.learned[80003] = {[1229741] = "Camp Benefits", [1326064] = "Vigilant", [43958] = "You're Infected!"}
 currentNpcID = 80003
+lines = {}
+hooks.OnTooltipSetUnit(GameTooltip)
+assert(not hasLine("Known abilities:") and not hasLine("Observed in combat"))
+currentNpcID = 262397
+
+ForeverNPCAbilitiesSpellData.en[26683] = {name = "Get Gosssip, Test"}
+ForeverNPCAbilitiesSpellData.en[26684] = {name = "Get Gossip, Male"}
+ForeverNPCAbilitiesSpellData.en[26685] = {name = "Get Gossip, Female"}
+ForeverNPCAbilitiesSpellData.en[1297670] = {name = "Test"}
+ForeverNPCAbilitiesNpcData[3084] = {classic_spell_ids = {26683, 26684, 26685, 1297670}}
+addon.Abilities[80005] = {
+    {name = "Localized gossip", spellID = "26683"},
+    {name = "Get Gosssip, Test", spellID = 999008},
+}
+ForeverNPCAbilitiesDB.learned[80005] = {
+    ["26683"] = "Observed localized gossip",
+    [999010] = "Other observed ability",
+}
+currentNpcID = 3084
+lines = {}
+hooks.OnTooltipSetUnit(GameTooltip)
+assert(not hasLine("Get Gosssip, Test"))
+assert(hasLine("Get Gossip, Male") and hasLine("Get Gossip, Female") and hasLine("Test"))
+currentNpcID = 80005
+lines = {}
+hooks.OnTooltipSetUnit(GameTooltip)
+assert(hasLine("Get Gosssip, Test") and hasLine("Other observed ability"))
+for _, name in ipairs({"Localized gossip", "Observed localized gossip"}) do
+    assert(not hasLine(name), name)
+end
+ForeverNPCAbilitiesNpcData[80006] = {classic_spell_ids = {26683}}
+ForeverNPCAbilitiesDB.learned[80006] = {[26683] = "Get Gosssip, Test"}
+currentNpcID = 80006
 lines = {}
 hooks.OnTooltipSetUnit(GameTooltip)
 assert(not hasLine("Known abilities:") and not hasLine("Observed in combat"))

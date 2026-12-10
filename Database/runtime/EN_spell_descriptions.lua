@@ -373,6 +373,7 @@ ForeverNPCAbilitiesWagoDescriptions = { en = {
     [15797] = "Breathes lightning at an enemy, inflicting Nature damage.",
     [15798] = "Burns the enemy for Arcane damage and inflicts additional damage over 12 seconds.",
     [15801] = "Blasts an enemy with lightning, inflicting Nature damage.",
+    [15850] = "Time between attacks increased by 25%.\nMovement speed reduced by 30%.",
     [15867] = "Summons a Flame Buffet Totem at the caster's feet. Totem lasts for 35 seconds. and attacks an enemy every 2 sec.",
     [15869] = "Summons a ward that lasts 30 seconds. and periodically heals allies in an area around it.",
     [15878] = "Stunned.",

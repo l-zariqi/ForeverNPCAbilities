@@ -49,8 +49,25 @@ L["Forever NPC Abilities disabled."] = "Forever NPC Abilities deaktiviert."
 L["Forever NPC Abilities tooltip debug enabled; hover an NPC."] =
     "Forever NPC Abilities: Tooltip-Debug aktiviert; fahre mit der Maus über einen NPC."
 L["Forever NPC Abilities tooltip debug disabled."] = "Forever NPC Abilities: Tooltip-Debug deaktiviert."
-L["Forever NPC Abilities: use /fna status, /fna debug, /fna on, /fna off, or /fna toggle. Set the description key in the addon options."] =
-    "Forever NPC Abilities: /fna status, /fna debug, /fna on, /fna off oder /fna toggle. Die Beschreibungstaste legst du in den Addon-Optionen fest."
+L["Forever NPC Abilities: use /fna status, /fna debug, /fna on, /fna off, /fna toggle, or /fna dungeon. Set the description key in the addon options."] =
+    "Forever NPC Abilities: /fna status, /fna debug, /fna on, /fna off, /fna toggle oder /fna dungeon. Die Beschreibungstaste legst du in den Addon-Optionen fest."
+
+-- Dungeon browser
+L["Instance Abilities"] = "Instanz-Fähigkeiten"
+L["LMB: Instance Abilities"] = "LMT: Instanz-Fähigkeiten"
+L["RMB: open options"] = "RMT: Optionen öffnen"
+L["Ragefire Chasm"] = "Der Flammenschlund"
+L["Bosses"] = "Bosse"
+L["Trash mobs"] = "Gegner"
+L["Dungeons"] = "Dungeons"
+L["Raids"] = "Schlachtzüge"
+L["No NPCs available"] = "Keine NSC verfügbar"
+L["No NPCs have been added for this instance yet."] = "Für diese Instanz wurden noch keine NSC hinzugefügt."
+L["Select an NPC to view its abilities."] = "Wähle einen NSC, um seine Fähigkeiten anzuzeigen."
+L["No abilities are available for this NPC."] = "Für diesen NSC sind keine Fähigkeiten verfügbar."
+L["Instance window frame opacity"] = "Deckkraft des Instanzfensters"
+L["Set the opacity of the background, border, close button, and scrollbar. Zero hides them."] =
+    "Legt die Deckkraft von Hintergrund, Rahmen, Schließen-Schaltfläche und Bildlaufleiste fest. Null blendet sie aus."
 
 -- Options (Options.lua)
 L["Tooltip preview"] = "Tooltip-Vorschau"

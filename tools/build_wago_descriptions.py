@@ -104,6 +104,19 @@ def description_from_row(row, language, misc, durations, effects, spell_id):
     resolved = resolve_description(text, language, misc, durations, effects, spell_id)
     if resolved is not None:
         return resolved
+    chilled = {
+        "en": (
+            "Time between attacks increased by $s1%.\nMovement speed reduced by $s2%.",
+            "Time between attacks increased by 25%.\nMovement speed reduced by 30%.",
+        ),
+        "de": (
+            "Zeit zwischen Angriffen um $s1% erhöht.\nBewegungstempo um $s2% verlangsamt.",
+            "Zeit zwischen Angriffen um 25% erhöht.\nBewegungstempo um 30% verlangsamt.",
+        ),
+    }
+    template = chilled.get(language)
+    if spell_id == 15850 and template and text.replace("\r\n", "\n") == template[0]:
+        return template[1]
     # This periodic effect has a spell-power coefficient, so omit the variable
     # damage amount rather than presenting its base points as a fixed value.
     burning_tar = {

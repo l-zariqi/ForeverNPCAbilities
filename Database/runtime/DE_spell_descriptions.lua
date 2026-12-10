@@ -373,6 +373,7 @@ ForeverNPCAbilitiesWagoDescriptions.de = {
     [15797] = "Bläst Blitzschlag auf einen Feind und fügt ihm Naturschaden zu.",
     [15798] = "Verbrennt den Feind und fügt ihm Arkanschaden sowie 12 Sek. lang zusätzlichen Schaden zu.",
     [15801] = "Deckt einen Feind mit Blitzschlägen ein und fügt ihm Naturschaden zu.",
+    [15850] = "Zeit zwischen Angriffen um 25% erhöht.\nBewegungstempo um 30% verlangsamt.",
     [15867] = "Beschwört ein Flammenpuffer-Totem zu Füßen des Zaubernden. Das Totem bleibt 35 Sek. lang bestehen und greift einen Feind alle 2 Sek. an.",
     [15869] = "Beschwört einen Zauberschutz, der 30 Sek. lang anhält und regelmäßig alle Verbündeten in der nächsten Umgebung heilt.",
     [15878] = "Betäubt.",

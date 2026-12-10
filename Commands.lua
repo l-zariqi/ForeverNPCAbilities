@@ -59,9 +59,11 @@ SlashCmdList.FNA = function(message)
     elseif command == "debug" then
         state.debugEnabled = not state.debugEnabled
         DEFAULT_CHAT_FRAME:AddMessage(state.debugEnabled and L["Forever NPC Abilities tooltip debug enabled; hover an NPC."] or L["Forever NPC Abilities tooltip debug disabled."])
+    elseif command == "dungeon" then
+        addon.ToggleDungeonWindow()
     elseif command == "" or command == "status" then
         reportStatus()
     else
-        DEFAULT_CHAT_FRAME:AddMessage(L["Forever NPC Abilities: use /fna status, /fna debug, /fna on, /fna off, or /fna toggle. Set the description key in the addon options."])
+        DEFAULT_CHAT_FRAME:AddMessage(L["Forever NPC Abilities: use /fna status, /fna debug, /fna on, /fna off, /fna toggle, or /fna dungeon. Set the description key in the addon options."])
     end
 end

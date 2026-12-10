@@ -11,9 +11,9 @@ Adds known NPC abilities to in-game tooltips, including icons and available deta
 
 The catalog shows abilities for listed friendly, neutral, hostile, and vehicle NPCs. Mappings come from Wowhead Forever NPC pages, limited to the 4,472 spells in the completed scan and including all embedded ability modes. Spell data comes from Wago.Tools and the game client; some descriptions may be unavailable.
 
-Descriptions appear with the configured keybind or can be shown always. Known and observed abilities can be sorted separately by default order, name, or spell ID; entries without IDs sort last by ID. Dazed, Camp Benefits, Vigilant, and You're Infected! are excluded.
+Descriptions appear with the configured keybind or can be shown always. Known and observed abilities can be sorted separately by default order, name, or spell ID; entries without IDs sort last by ID.
 
-Optional cooldowns and fixed mana, focus, and energy costs come from Wago.Tools build `1.60.1.71139` and may differ from NPC behavior.
+Optional cooldowns and fixed mana, focus, and energy costs come from Wago.Tools build `1.60.1.71139` and may differ from actual NPC behavior.
 
 To regenerate details and descriptions from the completed scraper progress and Wago exports:
 
@@ -34,9 +34,9 @@ Regenerate metadata with `python tools\build_localized_spell_metadata.py`; use `
 
 ## Debug
 
-- `/fna status`, `/fna debug`, `/fna on`, `/fna off`, or `/fna toggle` to check and control tooltip output.
 - `/fna status` reports whether the core and tooltip hook loaded.
 - `/fna debug` adds the hovered NPC ID and catalog counts to its tooltip. The setting is saved between sessions.
+- `/fna dungeon` opens or closes the standalone instance ability browser.
 - If unit visibility is restricted, debug mode reports this and the addon skips its ability list for that tooltip.
 
 ## Contributors

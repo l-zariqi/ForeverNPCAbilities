@@ -124,6 +124,29 @@ class DescriptionTests(unittest.TestCase):
         self.assertIsNone(description_from_row(row, "de", {}, {}, effects, 7998))
         self.assertIsNone(description_from_row(row, "de", {}, {}, effects, 1))
 
+    def test_chilled_uses_fixed_percentages_for_known_template(self):
+        row = {
+            "Description_lang": "",
+            "AuraDescription_lang": (
+                "Time between attacks increased by $s1%.\r\n"
+                "Movement speed reduced by $s2%."
+            ),
+        }
+        self.assertEqual(
+            description_from_row(row, "en", {}, {}, {}, 15850),
+            "Time between attacks increased by 25%.\nMovement speed reduced by 30%.",
+        )
+        row["AuraDescription_lang"] = (
+            "Zeit zwischen Angriffen um $s1% erhöht.\r\n"
+            "Bewegungstempo um $s2% verlangsamt."
+        )
+        self.assertEqual(
+            description_from_row(row, "de", {}, {}, {}, 15850),
+            "Zeit zwischen Angriffen um 25% erhöht.\nBewegungstempo um 30% verlangsamt.",
+        )
+        row["AuraDescription_lang"] += " Extra effect."
+        self.assertIsNone(description_from_row(row, "de", {}, {}, {}, 15850))
+
     def test_enrage_omits_scaling_damage_and_checks_attack_speed(self):
         effects = {
             (8599, 0): {"Effect": "6", "EffectAura": "13"},

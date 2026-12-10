@@ -1,3 +1,8 @@
+## Version 1.9.0
+- Added a standalone "Instance Abilities" browser with a compact NPC roster and abilities for every Dungeon and Raid.
+- Added a minimap button: left-click opens the Instance Abilities window, right-click opens the options.
+- Excluded "Get Gossip, Test" from NPCs.
+
 ## Version 1.8.0
 - Rebuilt the NPC ability database using Wowhead Forever NPC pages, with spell details from Wago.Tools. Some previously listed abilities may have changed.
 - Added optional cooldown and resource cost details where available. These client-data values may differ from actual NPC behavior.

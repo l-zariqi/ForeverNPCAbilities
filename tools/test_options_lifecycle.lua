@@ -352,6 +352,15 @@ end
 assert(alwaysShowDescriptions.point[2] == hideKnown and alwaysShowDescriptions.point[3] == "BOTTOMLEFT")
 assert(colorNames.point[2] == alwaysShowDescriptions and colorNames.point[3] == "BOTTOMLEFT")
 local slider = ForeverNPCAbilitiesIconSizeSlider
+local dungeonOpacitySlider = ForeverNPCAbilitiesDungeonOpacitySlider
+assert(dungeonOpacitySlider.minimum == 0 and dungeonOpacitySlider.maximum == 100)
+assert(dungeonOpacitySlider.Slider.value == 100 and dungeonOpacitySlider.RightText.text == "100%")
+local appearanceUpdates = 0
+addon.UpdateDungeonWindowAppearance = function() appearanceUpdates = appearanceUpdates + 1 end
+dungeonOpacitySlider:SetValue(0)
+assert(ForeverNPCAbilitiesDB.dungeonBackgroundOpacity == 0 and appearanceUpdates == 1)
+dungeonOpacitySlider:SetValue(50)
+assert(ForeverNPCAbilitiesDB.dungeonBackgroundOpacity == 50 and appearanceUpdates == 2)
 assert(slider.template == "MinimalSliderWithSteppersTemplate")
 assert(slider.width == 240 and slider.minimum == 8 and slider.maximum == 32 and slider.step == 1)
 assert(slider.MinText.text == "8" and slider.MaxText.text == "32")
@@ -646,12 +655,14 @@ ForeverNPCAbilitiesDB.alwaysShowDescriptions = false
 ForeverNPCAbilitiesDB.hotkeyMode = "HOLD"
 ForeverNPCAbilitiesDB.details.range = false
 ForeverNPCAbilitiesDB.spellIconSize = 18
+ForeverNPCAbilitiesDB.dungeonBackgroundOpacity = 25
 ForeverNPCAbilitiesDB.colors.name = {r = 0.2, g = 0.3, b = 0.4}
 addon.OptionsPanel:Show()
 assert(alwaysShowDescriptions.checked == false and range.checked == false)
 assert(sortDropdown.Dropdown.text == "Alphabetical" and ForeverNPCAbilitiesDB.abilitySortOrder == "ALPHABETICAL")
 assert(ForeverNPCAbilitiesHotkeyModeDropdown.Dropdown.text == "Hold")
 assert(slider.Slider.value == 18 and slider.RightText.text == "18 px")
+assert(dungeonOpacitySlider.Slider.value == 25 and dungeonOpacitySlider.RightText.text == "25%")
 assert(nameSwatch.colorTexture.vertexColor[1] == 0.2)
 
 ColorPickerFrame = {

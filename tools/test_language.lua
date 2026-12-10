@@ -14,6 +14,7 @@ local function check(client, language, isGerman)
     addon.InitializeLocale()
     assert(addon.isGerman == isGerman, client .. " / " .. tostring(language))
     assert(addon.L["Known abilities:"] == (isGerman and "Bekannte Fähigkeiten:" or "Known abilities:"))
+    assert(addon.L["LMB: Instance Abilities"] == (isGerman and "LMT: Instanz-Fähigkeiten" or "LMB: Instance Abilities"))
     assert((ForeverNPCAbilitiesSpellData.de ~= nil) == isGerman)
     if isGerman then
         assert(ForeverNPCAbilitiesSpellData.de[9080].name == "Kniesehne")
