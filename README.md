@@ -9,6 +9,7 @@ Adds known NPC abilities to in-game tooltips, including icons and available deta
 ### [CurseForge](https://www.curseforge.com/wow/addons/forever-npc-abilities)
 
 - Install through the CurseForge app, or install it manually by extracting the projects .ZIP files into WoW's Interface/AddOns folder.
+
 ## Ability data
 
 The catalog shows abilities for listed friendly, neutral, hostile, and vehicle NPCs. Mappings come from Wowhead Forever NPC pages, limited to the 4,472 spells in the completed scan and including all embedded ability modes. Spell data comes from Wago.Tools and the game client; some descriptions may be unavailable.
@@ -34,7 +35,7 @@ Regenerate metadata with `python tools\build_localized_spell_metadata.py`; use `
 
 `Database/sources/` contains generator data; `Database/legacy/` contains historical snapshots. Neither is loaded by the addon. The separate `ForeverNPCAbilityReverseLookup` project can cross-check NPC pages; its `--old-index` input is `Database/legacy/npc_ability_users.json`. Re-imports can reintroduce conflicts, so rerun its filter against a completed cross-check and preserve the removal report.
 
-## Debug
+## Commands
 
 - `/fna status` reports whether the core and tooltip hook loaded.
 - `/fna debug` adds the hovered NPC ID and catalog counts to its tooltip. The setting is saved between sessions.
