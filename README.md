@@ -2,6 +2,8 @@
 
 Adds known NPC abilities to in-game tooltips, including icons and available details such as range, cast time, spell school, and dispel type.
 
+![Tooltip abilities](https://media.forgecdn.net/attachments/2179/310/screenshot-2026-11-09-230918-png.png) ![Instance Abilities window](https://media.forgecdn.net/attachments/2373/674/screenshot-2026-12-10-190810-png.png)
+
 ## Install
 
 ### [CurseForge](https://www.curseforge.com/wow/addons/forever-npc-abilities)
