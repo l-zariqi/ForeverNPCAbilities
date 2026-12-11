@@ -153,9 +153,25 @@ assert(addon.RenderNpcAbilities(GameTooltip, 262397))
 assert(hasLine("Bundled") and hasLine("Observed ability"))
 assert(not hasLine("Dazed"))
 lines = {}
+assert(addon.RenderNpcAbilities(GameTooltip, 262397, true))
+assert(not hasLine("Known abilities:") and hasLine("Bundled"))
+lines = {}
+assert(addon.RenderNpcAbilities(GameTooltip, 262397, false))
+assert(hasLine("Known abilities:"))
+ForeverNPCAbilitiesDB.hideKnownAbilitiesLine = true
+lines = {}
+assert(addon.RenderNpcAbilities(GameTooltip, 262397, false))
+assert(not hasLine("Known abilities:"))
+ForeverNPCAbilitiesDB.hideKnownAbilitiesLine = false
+lines = {}
 assert(not addon.RenderNpcAbilities(GameTooltip, 999999))
 ForeverNPCAbilitiesDB.enabled = true
 UnitGUID = function() return "Creature-0-0-0-0-" .. currentNpcID .. "-00000000" end
+ForeverNPCAbilitiesDB.dungeonHideKnownAbilitiesLine = true
+lines = {}
+hooks.OnTooltipSetUnit(GameTooltip)
+assert(hasLine("Known abilities:"))
+ForeverNPCAbilitiesDB.dungeonHideKnownAbilitiesLine = false
 
 local originalExists, originalAttack, originalReaction, originalFriend = UnitExists, UnitCanAttack, UnitReaction, UnitIsFriend
 local restricted = {}
@@ -365,6 +381,28 @@ assert(loadfile("Database/runtime/EN_spell_descriptions.lua"))()
 assert(loadfile("Database/runtime/DE_spell_descriptions.lua"))()
 assert(loadfile("Database/runtime/npc_spells.lua"))()
 addon.SpellLocaleLoaders.deDE()
+do
+    local originalMode = ForeverNPCAbilitiesDB.detailDisplayMode
+    local originalDescriptions = ForeverNPCAbilitiesDB.alwaysShowDescriptions
+    local originalKeyDown = addon.State.descriptionKeyDown
+    ForeverNPCAbilitiesDB.detailDisplayMode = "NEVER"
+    ForeverNPCAbilitiesDB.alwaysShowDescriptions = false
+    addon.State.descriptionKeyDown = false
+    ForeverNPCAbilitiesDB.learned[10436] = {[118] = "Polymorph", [16867] = "Different curse name"}
+    addon.Abilities[10436] = {{name = "Manual unrelated ability", spellID = 865}}
+    lines = {}
+    addon.RenderNpcAbilities(GameTooltip, 10436, true)
+    for _, name in ipairs({"Banshee Curse", "Banshee Wail", "Possess", "Silence"}) do
+        assert(hasAbility(name), name)
+    end
+    assert(#lines == 4, "Baroness Anastari should show exactly four abilities")
+    assert(ForeverNPCAbilitiesDB.learned[10436][118] == "Polymorph")
+    addon.Abilities[10436] = nil
+    ForeverNPCAbilitiesDB.learned[10436] = nil
+    ForeverNPCAbilitiesDB.detailDisplayMode = originalMode
+    ForeverNPCAbilitiesDB.alwaysShowDescriptions = originalDescriptions
+    addon.State.descriptionKeyDown = originalKeyDown
+end
 local previousGerman = addon.isGerman
 local previousSpellLocale = addon.spellLocale
 for _, german in ipairs({false, true}) do

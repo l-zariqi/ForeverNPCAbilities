@@ -1,4 +1,11 @@
 local frames = {}
+local timers = {}
+C_Timer = {After = function(_, callback) timers[#timers + 1] = callback end}
+local function runTimers()
+    local pending = timers
+    timers = {}
+    for _, callback in ipairs(pending) do callback() end
+end
 local methods = {}
 local frameMeta = {__index = methods}
 
@@ -60,13 +67,16 @@ function methods:SetScrollChild(child)
     assert(child.parent == self, "scroll child must be parented to the scroll frame")
     self.scrollChild = child
 end
+function methods:GetScrollChild() return self.scrollChild end
 function methods:CreateFontString() return newFrame(self) end
 function methods:CreateTexture(_, layer)
     local texture = newFrame(self)
     texture.drawLayer = layer
     return texture
 end
-function methods:SetText(text) self.text = text end
+function methods:SetText(text) self.text = text; self.lines = {text} end
+function methods:ClearLines() self.lines = {} end
+function methods:AddLine(text) self.lines[#self.lines + 1] = text end
 function methods:SetChecked(value) self.checked = value end
 function methods:GetChecked() return self.checked end
 function methods:IsVisible() return isVisible(self) end
@@ -75,8 +85,10 @@ function methods:ClearAllPoints() self.point = nil end
 function methods:SetVertexColor(...) self.vertexColor = {...} end
 function methods:SetColorTexture(...) self.color = {...} end
 function methods:SetTextColor(...) self.textColor = {...} end
+function methods:SetAlpha(value) self.alpha = value end
 function methods:SetTexture(texture) self.texture = texture end
 function methods:SetAtlas(atlas) self.atlas = atlas end
+function methods:SetMask(mask) self.mask = mask end
 function methods:SetSize(width, height) self.width, self.height = width, height end
 function methods:SetPoint(...) self.point = {...} end
 function methods:SetNormalTexture(texture)
@@ -88,9 +100,16 @@ function methods:GetNormalTexture() return self.normalTextureObject end
 function methods:SetDrawLayer(layer) self.drawLayer = layer end
 function methods:SetWidth(width) self.width = width end
 function methods:SetHeight(height) self.height = height end
+function methods:SetClampedToScreen(value) self.clamped = value end
 function methods:GetWidth() return self.width or 600 end
+function methods:GetHeight() return self.height or (self.template == "GameTooltipTemplate" and 60) or 400 end
+function methods:GetFrameStrata() return self.strata or "MEDIUM" end
+function methods:GetFrameLevel() return self.level or 1 end
+function methods:SetFrameStrata(value) self.strata = value end
+function methods:SetFrameLevel(value) self.level = value end
 function methods:EnableMouse(enabled) self.mouseEnabled = enabled end
 function methods:Enable() self.enabled = true end
+function methods:LockHighlight() self.highlighted = true end
 function methods:EnableKeyboard(enabled) self.keyboardEnabled = enabled end
 function methods:SetPropagateKeyboardInput(propagate) self.propagateKeyboard = propagate end
 function methods:SetValue(value)
@@ -116,7 +135,7 @@ function methods:GenerateMenu()
     for _, entry in ipairs(self.entries) do
         if entry.isSelected(entry.value) then
             self.text = entry.text
-            self.parent:SetSteppersEnabled()
+            if self.parent.SetSteppersEnabled then self.parent:SetSteppersEnabled() end
             return
         end
     end
@@ -151,6 +170,15 @@ function CreateFrame(_, name, parent, template)
     local frame = newFrame(parent, name, template)
     if template == "InterfaceOptionsCheckButtonTemplate" then
         frame.Text = newFrame(frame)
+    elseif template == "SettingsFrameTemplate" then
+        frame.Bg = newFrame(frame)
+        frame.NineSlice = newFrame(frame)
+        frame.NineSlice.Text = newFrame(frame.NineSlice)
+        frame.ClosePanelButton = newFrame(frame)
+    elseif template == "GameTooltipTemplate" then
+        frame.NineSlice = newFrame(frame)
+    elseif template == "UIPanelScrollFrameTemplate" then
+        frame.ScrollBar = newFrame(frame)
     elseif template == "MinimalSliderWithSteppersTemplate" then
         frame.Slider = newFrame(frame)
         frame.Back = newFrame(frame)
@@ -159,6 +187,7 @@ function CreateFrame(_, name, parent, template)
         for index = 1, 5 do
             frame.Labels[index] = newFrame(frame)
         end
+        function SetPortraitTextureFromCreatureDisplayID(texture, id) texture.displayID = id end
         frame.RightText = frame.Labels[MinimalSliderWithSteppersMixin.Label.Right]
         frame.MinText = frame.Labels[MinimalSliderWithSteppersMixin.Label.Min]
         frame.MaxText = frame.Labels[MinimalSliderWithSteppersMixin.Label.Max]
@@ -239,6 +268,9 @@ GameTooltip = {
 Settings = {
     RegisterCanvasLayoutCategory = function(frame) return {frame = frame} end,
     RegisterAddOnCategory = function() end,
+    RegisterCanvasLayoutSubcategory = function(parent, frame, name)
+        Settings.instanceCategory = {parent = parent, frame = frame, name = name}
+    end,
 }
 StaticPopupDialogs = {}
 local shownPopup
@@ -249,6 +281,7 @@ YES, NO = "Yes", "No"
 
 local addonHotkeyMode
 local previewCalls = {}
+local instancePreviewCalls = {}
 local minimapVisibilityUpdates = 0
 local addon = {
     AbilityIconBorderStyles = {
@@ -261,7 +294,23 @@ local addon = {
     RenderTooltipPreview = function(tooltip, keyActive, spell)
         previewCalls[#previewCalls + 1] = {tooltip = tooltip, keyActive = keyActive, spell = spell}
     end,
+    RenderNpcAbilities = function(tooltip, npcID, hideKnown)
+        instancePreviewCalls[#instancePreviewCalls + 1] = {tooltip = tooltip, npcID = npcID}
+        if not hideKnown and not ForeverNPCAbilitiesDB.hideKnownAbilitiesLine then
+            tooltip:AddLine("Known abilities:")
+        end
+        tooltip:AddLine("|Ttest-icon:16|t Cleave")
+        return true
+    end,
 }
+function addon.RenderInstanceNpc(tooltip, npc)
+    tooltip:ClearLines()
+    if not ForeverNPCAbilitiesDB.dungeonHideNpcName then
+        tooltip:SetText(npc.name)
+    end
+    addon.RenderNpcAbilities(tooltip, npc.id, ForeverNPCAbilitiesDB.dungeonHideKnownAbilitiesLine)
+    tooltip:Show()
+end
 ForeverNPCAbilitiesDB = {
     enabled = true,
     showEnemyUnits = true,
@@ -284,6 +333,8 @@ ForeverNPCAbilitiesDB = nil
 function GetLocale() return "enUS" end
 assert(loadfile("Locales.lua"))("ForeverNPCAbilities", addon)
 assert(loadfile("Locales/DE.lua"))("ForeverNPCAbilities", addon)
+addon.InstanceNpcMetadata = {[11517] = {11611, 16, 16, 1}, [11318] = {11609, 13, 15, 1}}
+assert(loadfile("InstanceNpcDisplay.lua"))("ForeverNPCAbilities", addon)
 assert(loadfile("Options.lua"))("ForeverNPCAbilities", addon)
 assert(not addon.OptionsPanel)
 ForeverNPCAbilitiesDB = savedDatabase
@@ -306,6 +357,15 @@ if arg and arg[1] == "deDE" then
     assert(sortDropdown.Dropdown.text == "Standard")
     assert(sortDropdown.Dropdown.entries[2].text == "Alphabetisch")
     assert(ForeverNPCAbilitiesLanguageDropdown.Dropdown.text == "Deutsch")
+    assert(ForeverNPCAbilitiesInstancePreview.listPanel)
+    assert(ForeverNPCAbilitiesDungeonLayoutDropdown.Dropdown.entries[3].text == "Einzel-NSC-Auswahl")
+    assert(ForeverNPCAbilitiesDungeonLayoutDropdown.Dropdown.entries[4].text == "Liste mit Auswahl")
+    local hasPreviewLabel, hasTranslatedOption = false, false
+    for _, frame in ipairs(frames) do
+        if frame.text == "Vorschau des Instanzfensters" then hasPreviewLabel = true end
+        if frame.Text and frame.Text.text == "Fähigkeiten ohne Tooltip-Rahmen anzeigen" then hasTranslatedOption = true end
+    end
+    assert(hasPreviewLabel and hasTranslatedOption)
     local selector = ForeverNPCAbilitiesPreviewSpellDropdown
     assert(selector.Dropdown.text == "Normal")
     assert(selector.Dropdown.entries[1].text == "Normal" and selector.Dropdown.entries[2].text == "Magie")
@@ -336,10 +396,10 @@ end
 local enemy = findByText("Enemy units")
 local friendly = findByText("Friendly units")
 local range = findByText("Show Range")
-local hideKnown = findByText('Hide the "Known abilities" line')
+local hideKnown = findByText('Show the "Known abilities" line')
 local alwaysShowDescriptions = findByText("Always show ability descriptions")
-local hideMinimapButton = findByText("Hide minimap button")
-local hideAbilityIcons = findByText("Hide ability icons")
+local hideMinimapButton = findByText("Show minimap button")
+local hideAbilityIcons = findByText("Show ability icons")
 local colorNames = findByText("Color ability names by dispel type")
 local previewKey = findByText("Preview description")
 local tooltipPreview = ForeverNPCAbilitiesOptionsPreview
@@ -359,14 +419,98 @@ assert(hideMinimapButton.point[2] == hideKnown and hideMinimapButton.point[3] ==
 assert(hideAbilityIcons.point[2] == hideMinimapButton and hideAbilityIcons.point[3] == "BOTTOMLEFT")
 local slider = ForeverNPCAbilitiesIconSizeSlider
 local dungeonOpacitySlider = ForeverNPCAbilitiesDungeonOpacitySlider
+local dungeonLayoutDropdown = ForeverNPCAbilitiesDungeonLayoutDropdown
+local instancePreview = ForeverNPCAbilitiesInstancePreview
+local framelessAbilitiesCheck = ForeverNPCAbilitiesFramelessAbilitiesCheck
+local hideInstanceNpcNameCheck = ForeverNPCAbilitiesHideInstanceNpcNameCheck
+local hideInstanceKnownCheck = ForeverNPCAbilitiesHideInstanceKnownAbilitiesCheck
+local showPortraitsCheck = ForeverNPCAbilitiesShowInstanceNpcPortraitsCheck
+local showLevelsCheck = ForeverNPCAbilitiesShowInstanceNpcLevelsCheck
+assert(Settings.instanceCategory.parent == addon.OptionsCategory)
+assert(Settings.instanceCategory.frame == addon.InstanceOptionsPanel)
+assert(dungeonOpacitySlider.parent == addon.InstanceOptionsPanel)
+assert(dungeonLayoutDropdown.parent == addon.InstanceOptionsPanel)
+local instanceUnderline
+for _, frame in ipairs(frames) do
+    if frame.parent == addon.InstanceOptionsPanel and frame.atlas == "Options_HorizontalDivider" then
+        instanceUnderline = frame
+    end
+end
+assert(instanceUnderline and instanceUnderline.point[2].text == "Instance window")
+addon.InstanceOptionsPanel.scripts.OnSizeChanged(addon.InstanceOptionsPanel, 700)
+assert(instanceUnderline.width == 656)
+assert(not ForeverNPCAbilitiesDB.dungeonHideNpcName and not ForeverNPCAbilitiesDB.dungeonHideKnownAbilitiesLine)
+assert(not ForeverNPCAbilitiesDB.dungeonShowNpcPortraits and not ForeverNPCAbilitiesDB.dungeonShowNpcLevels)
+showPortraitsCheck:SetChecked(true)
+showPortraitsCheck.scripts.OnClick(showPortraitsCheck)
+showLevelsCheck:SetChecked(true)
+showLevelsCheck.scripts.OnClick(showLevelsCheck)
+local previewRow
+for _, frame in ipairs(frames) do
+    if frame.label and frame.label.text == "Oggleflint" then previewRow = frame; break end
+end
+assert(previewRow and previewRow.portrait.shown and previewRow.portrait.displayID == 11611)
+assert(previewRow.level.text == "16" and previewRow.classification.shown)
+showPortraitsCheck:SetChecked(false)
+showPortraitsCheck.scripts.OnClick(showPortraitsCheck)
+showLevelsCheck:SetChecked(false)
+showLevelsCheck.scripts.OnClick(showLevelsCheck)
+assert(not previewRow.portrait.shown and not previewRow.classification.shown)
+assert(ForeverNPCAbilitiesDB.dungeonLayout == "LIST_TOOLTIP")
+assert(instancePreview.listTooltip.shown and not instancePreview.listPanel.shown and not instancePreview.classic.shown)
+assert(dungeonLayoutDropdown.Dropdown.text == "List and hover tooltip")
+assert(dungeonLayoutDropdown.Dropdown.entries[1].text == "List and hover tooltip")
+assert(dungeonLayoutDropdown.Dropdown.entries[4].text == "Single NPC selector")
+assert(dungeonLayoutDropdown.Dropdown.entries[3].text == "List and select")
+assert(instancePreview.Bg.alpha == 1 and instancePreview.NineSlice.alpha == 1)
+local hasNativeInstanceDropdown, hasNativeNpcSelector = false, false
+for _, frame in ipairs(frames) do
+    if frame.parent == instancePreview and frame.template == "WowStyle2DropdownTemplate" then
+        hasNativeInstanceDropdown = true
+    elseif frame.parent == instancePreview.classic and frame.template == "SettingsDropdownWithButtonsTemplate" then
+        hasNativeNpcSelector = true
+    end
+end
+assert(hasNativeInstanceDropdown and hasNativeNpcSelector)
+local layoutUpdates = 0
+addon.UpdateDungeonWindowLayout = function() layoutUpdates = layoutUpdates + 1 end
+dungeonLayoutDropdown.Dropdown:Pick("LIST_PANEL")
+assert(ForeverNPCAbilitiesDB.dungeonLayout == "LIST_PANEL" and layoutUpdates == 1)
+assert(instancePreview.listPanel.shown and not instancePreview.classic.shown and not instancePreview.listTooltip.shown)
+dungeonLayoutDropdown.Dropdown:Pick("LIST_TOOLTIP")
+assert(ForeverNPCAbilitiesDB.dungeonLayout == "LIST_TOOLTIP" and layoutUpdates == 2)
+assert(instancePreview.listTooltip.shown and not instancePreview.classic.shown and not instancePreview.listPanel.shown)
+dungeonLayoutDropdown.Dropdown:Pick("CLASSIC")
+assert(ForeverNPCAbilitiesDB.dungeonLayout == "CLASSIC")
+assert(instancePreview.classic.shown and not instancePreview.listTooltip.shown)
+assert(dungeonLayoutDropdown.Dropdown.text == "Single NPC selector")
+ForeverNPCAbilitiesDB.dungeonLayout = "invalid"
+dungeonLayoutDropdown:Refresh()
+assert(ForeverNPCAbilitiesDB.dungeonLayout == "LIST_TOOLTIP")
+dungeonLayoutDropdown.Dropdown:Pick("CLASSIC")
 assert(dungeonOpacitySlider.minimum == 0 and dungeonOpacitySlider.maximum == 100)
 assert(dungeonOpacitySlider.Slider.value == 100 and dungeonOpacitySlider.RightText.text == "100%")
 local appearanceUpdates = 0
 addon.UpdateDungeonWindowAppearance = function() appearanceUpdates = appearanceUpdates + 1 end
 dungeonOpacitySlider:SetValue(0)
 assert(ForeverNPCAbilitiesDB.dungeonBackgroundOpacity == 0 and appearanceUpdates == 1)
+assert(instancePreview.Bg.alpha == 0 and instancePreview.NineSlice.alpha == 0 and instancePreview.ClosePanelButton.alpha == 0)
 dungeonOpacitySlider:SetValue(50)
 assert(ForeverNPCAbilitiesDB.dungeonBackgroundOpacity == 50 and appearanceUpdates == 2)
+assert(instancePreview.Bg.alpha == 0.5 and instancePreview.NineSlice.alpha == 0.5)
+local classicInstanceTooltip = ForeverNPCAbilitiesInstancePreviewClassicTooltip
+local panelInstanceTooltip = ForeverNPCAbilitiesInstancePreviewPanelTooltip
+assert(ForeverNPCAbilitiesInstancePreviewHoverTooltip == nil)
+assert(classicInstanceTooltip.template == "GameTooltipTemplate")
+assert(ForeverNPCAbilitiesDB.dungeonFramelessAbilities == false)
+framelessAbilitiesCheck:SetChecked(true)
+framelessAbilitiesCheck.scripts.OnClick(framelessAbilitiesCheck)
+assert(ForeverNPCAbilitiesDB.dungeonFramelessAbilities and appearanceUpdates == 3)
+assert(classicInstanceTooltip.NineSlice.alpha == 0 and panelInstanceTooltip.NineSlice.alpha == 0)
+framelessAbilitiesCheck:SetChecked(false)
+framelessAbilitiesCheck.scripts.OnClick(framelessAbilitiesCheck)
+assert(not ForeverNPCAbilitiesDB.dungeonFramelessAbilities)
+assert(classicInstanceTooltip.NineSlice.alpha == 1 and panelInstanceTooltip.NineSlice.alpha == 1)
 assert(slider.template == "MinimalSliderWithSteppersTemplate")
 assert(slider.width == 240 and slider.minimum == 8 and slider.maximum == 32 and slider.step == 1)
 assert(slider.MinText.text == "8" and slider.MaxText.text == "32")
@@ -527,6 +671,68 @@ assert(GameTooltip.description[5] == true)
 assert(not isVisible(addon.OptionsPanel), "options must start hidden")
 ForeverNPCAbilitiesDB.colors.name = {r = 0.6, g = 0.7, b = 0.8}
 addon.OptionsPanel:Show()
+addon.InstanceOptionsPanel:Show()
+assert(#instancePreviewCalls == 0)
+runTimers()
+assert(instancePreviewCalls[#instancePreviewCalls].npcID == 11517)
+assert(instancePreviewCalls[#instancePreviewCalls].tooltip == classicInstanceTooltip)
+assert(classicInstanceTooltip.owner == instancePreview and classicInstanceTooltip.lines[3] == "|Ttest-icon:16|t Cleave")
+local instancePreviewCount = #instancePreviewCalls
+addon.RefreshInstancePreview()
+addon.RefreshInstancePreview()
+assert(#instancePreviewCalls == instancePreviewCount)
+runTimers()
+assert(#instancePreviewCalls == instancePreviewCount + 1)
+dungeonLayoutDropdown.Dropdown:Pick("LIST_PANEL")
+runTimers()
+assert(instancePreviewCalls[#instancePreviewCalls].tooltip == panelInstanceTooltip)
+framelessAbilitiesCheck:SetChecked(true)
+framelessAbilitiesCheck.scripts.OnClick(framelessAbilitiesCheck)
+instancePreviewCount = #instancePreviewCalls
+runTimers()
+assert(#instancePreviewCalls == instancePreviewCount and panelInstanceTooltip.NineSlice.alpha == 0)
+dungeonLayoutDropdown.Dropdown:Pick("LIST_TOOLTIP")
+runTimers()
+assert(#instancePreviewCalls == instancePreviewCount and instancePreview.listTooltip.shown)
+assert(panelInstanceTooltip.NineSlice.alpha == 0)
+dungeonLayoutDropdown.Dropdown:Pick("LIST_SELECT")
+runTimers()
+local selectPreviewTooltip = ForeverNPCAbilitiesInstancePreviewSelectTooltip
+assert(ForeverNPCAbilitiesDB.dungeonLayout == "LIST_SELECT" and instancePreview.listSelect.shown)
+assert(instancePreviewCalls[#instancePreviewCalls].tooltip == selectPreviewTooltip)
+assert(selectPreviewTooltip.lines[1] == "Oggleflint" and selectPreviewTooltip.NineSlice.alpha == nil)
+assert(selectPreviewTooltip.owner == selectPreviewTooltip.parent and selectPreviewTooltip.clamped == false)
+assert(selectPreviewTooltip.point[4] == 4 and selectPreviewTooltip.point[5] == -44)
+framelessAbilitiesCheck:SetChecked(false)
+framelessAbilitiesCheck.scripts.OnClick(framelessAbilitiesCheck)
+dungeonLayoutDropdown.Dropdown:Pick("CLASSIC")
+runTimers()
+instancePreviewCount = #instancePreviewCalls
+dungeonLayoutDropdown.Dropdown:Pick("LIST_PANEL")
+addon.InstanceOptionsPanel:Hide()
+runTimers()
+assert(#instancePreviewCalls == instancePreviewCount)
+addon.InstanceOptionsPanel:Show()
+runTimers()
+assert(instancePreviewCalls[#instancePreviewCalls].tooltip == panelInstanceTooltip)
+dungeonLayoutDropdown.Dropdown:Pick("CLASSIC")
+runTimers()
+local dungeonRefreshes = 0
+addon.RefreshDungeonWindow = function() dungeonRefreshes = dungeonRefreshes + 1 end
+hideInstanceNpcNameCheck:SetChecked(false)
+hideInstanceNpcNameCheck.scripts.OnClick(hideInstanceNpcNameCheck)
+hideInstanceKnownCheck:SetChecked(false)
+hideInstanceKnownCheck.scripts.OnClick(hideInstanceKnownCheck)
+runTimers()
+assert(ForeverNPCAbilitiesDB.dungeonHideNpcName and ForeverNPCAbilitiesDB.dungeonHideKnownAbilitiesLine)
+assert(not ForeverNPCAbilitiesDB.hideKnownAbilitiesLine and dungeonRefreshes == 2)
+assert(#classicInstanceTooltip.lines == 1 and classicInstanceTooltip.lines[1] == "|Ttest-icon:16|t Cleave")
+hideInstanceNpcNameCheck:SetChecked(true)
+hideInstanceNpcNameCheck.scripts.OnClick(hideInstanceNpcNameCheck)
+hideInstanceKnownCheck:SetChecked(true)
+hideInstanceKnownCheck.scripts.OnClick(hideInstanceKnownCheck)
+runTimers()
+assert(classicInstanceTooltip.lines[1] == "Oggleflint" and classicInstanceTooltip.lines[2] == "Known abilities:")
 assert(#previewCalls > 0 and previewCalls[#previewCalls].tooltip == tooltipPreview)
 assert(tooltipPreview.point[2] == previewKey)
 assert(previewCalls[#previewCalls].spell.spellID == 133)
@@ -568,12 +774,12 @@ local scrollFrame = titleUnderline.parent.parent
 scrollFrame.scripts.OnSizeChanged(scrollFrame, scrollFrame:GetWidth() + 100)
 assert(titleUnderline.width == initialUnderlineWidth + 100)
 assert(enemy.checked == true and friendly.checked == false and alwaysShowDescriptions.checked == false)
-assert(hideAbilityIcons.checked == false and ForeverNPCAbilitiesDB.hideAbilityIcons == false)
-assert(hideMinimapButton.checked == false and ForeverNPCAbilitiesDB.hideMinimapButton == false)
-hideMinimapButton:SetChecked(true)
+assert(hideAbilityIcons.checked == true and ForeverNPCAbilitiesDB.hideAbilityIcons == false)
+assert(hideMinimapButton.checked == true and ForeverNPCAbilitiesDB.hideMinimapButton == false)
+hideMinimapButton:SetChecked(false)
 hideMinimapButton.scripts.OnClick(hideMinimapButton)
 assert(ForeverNPCAbilitiesDB.hideMinimapButton == true and minimapVisibilityUpdates == 1)
-hideMinimapButton:SetChecked(false)
+hideMinimapButton:SetChecked(true)
 hideMinimapButton.scripts.OnClick(hideMinimapButton)
 assert(ForeverNPCAbilitiesDB.hideMinimapButton == false and minimapVisibilityUpdates == 2)
 local refreshedUnit
@@ -588,10 +794,10 @@ assert(ForeverNPCAbilitiesDB.alwaysShowDescriptions == true)
 assert(refreshedUnit == "target")
 assert(#previewCalls > previousPreviewCount)
 refreshedUnit = nil
-hideAbilityIcons:SetChecked(true)
+hideAbilityIcons:SetChecked(false)
 hideAbilityIcons.scripts.OnClick(hideAbilityIcons)
 assert(ForeverNPCAbilitiesDB.hideAbilityIcons == true and refreshedUnit == "target")
-hideAbilityIcons:SetChecked(false)
+hideAbilityIcons:SetChecked(true)
 hideAbilityIcons.scripts.OnClick(hideAbilityIcons)
 assert(ForeverNPCAbilitiesDB.hideAbilityIcons == false)
 refreshedUnit = nil
@@ -672,18 +878,31 @@ assert(borderDropdown.Dropdown.text == "Quickslot frame")
 previewIcons[1].parent.scripts.OnClick()
 
 addon.OptionsPanel:Hide()
+addon.InstanceOptionsPanel:Hide()
 ForeverNPCAbilitiesDB.alwaysShowDescriptions = false
 ForeverNPCAbilitiesDB.hotkeyMode = "HOLD"
 ForeverNPCAbilitiesDB.details.range = false
 ForeverNPCAbilitiesDB.spellIconSize = 18
 ForeverNPCAbilitiesDB.dungeonBackgroundOpacity = 25
+ForeverNPCAbilitiesDB.dungeonLayout = "LIST_PANEL"
+ForeverNPCAbilitiesDB.dungeonFramelessAbilities = true
+ForeverNPCAbilitiesDB.dungeonHideNpcName = true
+ForeverNPCAbilitiesDB.dungeonHideKnownAbilitiesLine = true
 ForeverNPCAbilitiesDB.colors.name = {r = 0.2, g = 0.3, b = 0.4}
 addon.OptionsPanel:Show()
+addon.InstanceOptionsPanel:Show()
 assert(alwaysShowDescriptions.checked == false and range.checked == false)
 assert(sortDropdown.Dropdown.text == "Alphabetical" and ForeverNPCAbilitiesDB.abilitySortOrder == "ALPHABETICAL")
 assert(ForeverNPCAbilitiesHotkeyModeDropdown.Dropdown.text == "Hold")
 assert(slider.Slider.value == 18 and slider.RightText.text == "18 px")
 assert(dungeonOpacitySlider.Slider.value == 25 and dungeonOpacitySlider.RightText.text == "25%")
+assert(instancePreview.Bg.alpha == 0.25)
+assert(instancePreview.listPanel.shown and not instancePreview.classic.shown)
+assert(dungeonLayoutDropdown.Dropdown.text == "List and ability panel")
+assert(framelessAbilitiesCheck.checked and panelInstanceTooltip.NineSlice.alpha == 0)
+assert(not hideInstanceNpcNameCheck.checked and not hideInstanceKnownCheck.checked)
+runTimers()
+assert(#panelInstanceTooltip.lines == 1 and panelInstanceTooltip.lines[1] == "|Ttest-icon:16|t Cleave")
 assert(nameSwatch.colorTexture.vertexColor[1] == 0.2)
 
 ColorPickerFrame = {

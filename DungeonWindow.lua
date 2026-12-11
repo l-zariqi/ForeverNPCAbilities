@@ -2195,6 +2195,15 @@ local cityOfDalaranRoster = {
     },
 }
 
+local onyxiasLairRoster = {
+    {
+        heading = "Bosses",
+        npcs = {
+            {id = 10184, name = "Onyxia"},
+        },
+    },
+}
+
 -- Instance order and level ranges follow the in-game instance list.
 local instances = {
     {heading = "Dungeons", entries = {
@@ -2237,7 +2246,7 @@ local instances = {
     {heading = "Raids", entries = {
         {name = "Mount Hyjal"},
         {name = "Barrow Deeps"},
-        {name = "Onyxia's Lair"},
+        {name = "Onyxia's Lair", roster = onyxiasLairRoster},
     }},
 }
 
@@ -2246,7 +2255,22 @@ local selectedInstance = instances[1].entries[1]
 local selectedIndex = 1
 local abilityTooltip
 local abilityScroll
+local mobScroll
+local mobTooltip
+local hoveredIndex
+local mobRows = {}
+local mobHeadings = {}
+local renderQueued = false
+local queueMobListLayout
 local npcs = {}
+
+local function currentLayout()
+    local layout = type(ForeverNPCAbilitiesDB) == "table" and ForeverNPCAbilitiesDB.dungeonLayout
+    if layout == "CLASSIC" or layout == "LIST_PANEL" or layout == "LIST_SELECT" then
+        return layout
+    end
+    return "LIST_TOOLTIP"
+end
 
 local function loadNpcs()
     npcs = {}
@@ -2259,7 +2283,7 @@ end
 loadNpcs()
 
 local defaultWidth, defaultHeight = 400, 480
-local minWidth, minHeight = 280, 200
+local minWidth, minHeight = 200, 200
 
 local function difficultyColor(level)
     local color = GetQuestDifficultyColor(tonumber(level))
@@ -2282,11 +2306,23 @@ function addon.UpdateDungeonWindowAppearance()
     window.NineSlice:SetAlpha(opacity)
     window.ClosePanelButton:SetAlpha(opacity)
     abilityScroll.ScrollBar:SetAlpha(opacity)
+    abilityTooltip.NineSlice:SetAlpha(
+        type(ForeverNPCAbilitiesDB) == "table" and ForeverNPCAbilitiesDB.dungeonFramelessAbilities and 0 or 1
+    )
+    if mobScroll then
+        mobScroll.ScrollBar:SetAlpha(opacity)
+    end
 end
 
 local function saveSize()
     if type(ForeverNPCAbilitiesDB) == "table" then
         ForeverNPCAbilitiesDB.dungeonWindowSize = {width = window:GetWidth(), height = window:GetHeight()}
+    end
+end
+
+local function saveVisibility(visible)
+    if type(ForeverNPCAbilitiesDB) == "table" then
+        ForeverNPCAbilitiesDB.dungeonWindowOpen = visible
     end
 end
 
@@ -2321,27 +2357,64 @@ local function restorePosition()
     end
 end
 
+function addon.RenderInstanceNpc(tooltip, npc)
+    tooltip:ClearLines()
+    if not npc then
+        tooltip:SetText(L["No NPCs have been added for this instance yet."], 1, 1, 1)
+    else
+        local database = type(ForeverNPCAbilitiesDB) == "table" and ForeverNPCAbilitiesDB
+        if not (database and database.dungeonHideNpcName) then
+            tooltip:SetText(npc.name, 1, 0.82, 0)
+        end
+        if not addon.RenderNpcAbilities(tooltip, npc.id, database and database.dungeonHideKnownAbilitiesLine) then
+            tooltip:AddLine(L["No abilities are available for this NPC."], 1, 1, 1, true)
+        end
+    end
+    tooltip:Show()
+end
+
 local function renderSelectedNpc()
-    if not window or not window:IsShown() then
+    if not window or not window:IsShown() or renderQueued then
         return
     end
-    local selectedNpc = npcs[selectedIndex]
+    if queueMobListLayout and currentLayout() == "LIST_SELECT" then
+        queueMobListLayout()
+        return
+    end
+    if currentLayout() == "LIST_TOOLTIP" then
+        if hoveredIndex and mobRows[hoveredIndex] then
+            mobTooltip:SetOwner(mobRows[hoveredIndex], "ANCHOR_RIGHT")
+            addon.RenderInstanceNpc(mobTooltip, npcs[hoveredIndex])
+        end
+        return
+    end
+    local width = abilityScroll:GetWidth()
+    if not width or width <= 0 then
+        return
+    end
     abilityTooltip:SetOwner(window, "ANCHOR_NONE")
     abilityTooltip:SetFrameStrata(abilityScroll:GetFrameStrata())
     abilityTooltip:SetFrameLevel(abilityScroll:GetFrameLevel() + 1)
     abilityTooltip:ClearAllPoints()
     abilityTooltip:SetPoint("TOPLEFT", abilityScroll, "TOPLEFT")
-    abilityTooltip:ClearLines()
-    if not selectedNpc then
-        abilityTooltip:SetText(L["No NPCs have been added for this instance yet."], 1, 1, 1)
-    else
-        abilityTooltip:SetText(selectedNpc.name, 1, 0.82, 0)
-        if not addon.RenderNpcAbilities(abilityTooltip, selectedNpc.id) then
-            abilityTooltip:AddLine(L["No abilities are available for this NPC."], 1, 1, 1, true)
-        end
-    end
-    abilityTooltip:Show()
+    local index = currentLayout() == "LIST_PANEL" and (hoveredIndex or selectedIndex) or selectedIndex
+    addon.RenderInstanceNpc(abilityTooltip, npcs[index])
     addon.UpdateDungeonWindowAppearance()
+end
+
+local function queueRenderSelectedNpc()
+    if renderQueued then
+        return
+    end
+    renderQueued = true
+    C_Timer.After(0, function()
+        renderQueued = false
+        local width = abilityScroll:GetWidth()
+        if width and width > 0 and abilityTooltip:GetWidth() ~= width then
+            abilityTooltip:SetWidth(width)
+        end
+        renderSelectedNpc()
+    end)
 end
 
 function addon.RefreshDungeonWindow()
@@ -2349,6 +2422,16 @@ function addon.RefreshDungeonWindow()
 end
 
 local function createWindow()
+    local savedInstance = type(ForeverNPCAbilitiesDB) == "table" and ForeverNPCAbilitiesDB.dungeonSelectedInstance
+    for _, category in ipairs(instances) do
+        for _, instance in ipairs(category.entries) do
+            if instance.name == savedInstance then
+                selectedInstance = instance
+                loadNpcs()
+                break
+            end
+        end
+    end
     window = CreateFrame("Frame", "ForeverNPCAbilitiesDungeonWindow", UIParent, "SettingsFrameTemplate")
     window:SetSize(savedSize())
     restorePosition()
@@ -2369,6 +2452,7 @@ local function createWindow()
     window.TitleText:SetText(L["Instance Abilities"])
     window.ClosePanelButton:SetScript("OnClick", function()
         window:Hide()
+        saveVisibility(false)
     end)
     window:Hide()
 
@@ -2380,6 +2464,14 @@ local function createWindow()
     selector:SetPoint("TOPLEFT", 20, -69)
     selector:SetSize(240, 25)
     selector.Dropdown:SetWidth(179)
+    local function resizeSelectors(_, width)
+        local controlWidth = math.min(240, math.max(1, width - 40))
+        instanceDropdown:SetWidth(controlWidth)
+        selector:SetWidth(controlWidth)
+        selector.Dropdown:SetWidth(math.max(1, controlWidth - 61))
+    end
+    window:SetScript("OnSizeChanged", resizeSelectors)
+    resizeSelectors(window, window:GetWidth())
     selector.Dropdown:SetDefaultText(L["No NPCs available"])
     function selector:SetSteppersEnabled()
         if #npcs > 0 then
@@ -2402,13 +2494,217 @@ local function createWindow()
     abilityTooltip = CreateFrame("GameTooltip", "ForeverNPCAbilitiesDungeonTooltip", abilityScroll, "GameTooltipTemplate")
     abilityScroll:SetScrollChild(abilityTooltip)
     addon.UpdateDungeonWindowAppearance()
-    abilityScroll:SetScript("OnSizeChanged", function(_, width)
-        abilityTooltip:SetWidth(width)
-        renderSelectedNpc()
+    abilityScroll:SetScript("OnSizeChanged", function()
+        queueRenderSelectedNpc()
     end)
     abilityTooltip:SetWidth(abilityScroll:GetWidth())
+
+    mobScroll = CreateFrame("ScrollFrame", "ForeverNPCAbilitiesMobList", window, "UIPanelScrollFrameTemplate")
+    mobScroll:SetPoint("TOPLEFT", 20, -69)
+    mobScroll:SetPoint("BOTTOMRIGHT", -30, 8)
+    mobScroll.ScrollBar:ClearAllPoints()
+    mobScroll.ScrollBar:SetPoint("TOPLEFT", mobScroll, "TOPRIGHT", 6, -16)
+    mobScroll.ScrollBar:SetPoint("BOTTOMLEFT", mobScroll, "BOTTOMRIGHT", 6, 36)
+    mobScroll:EnableMouseWheel(true)
+    mobScroll:SetScript("OnMouseWheel", function(self, delta)
+        self:SetVerticalScroll(math.max(0, math.min(self:GetVerticalScrollRange(), self:GetVerticalScroll() - delta * 32)))
+    end)
+    local mobContent = CreateFrame("Frame", nil, mobScroll)
+    mobScroll:SetScrollChild(mobContent)
+    mobScroll:SetScript("OnSizeChanged", function(_, width)
+        mobContent:SetWidth(width)
+        if queueMobListLayout and currentLayout() == "LIST_SELECT" then
+            queueMobListLayout()
+        end
+    end)
+    mobContent:SetWidth(mobScroll:GetWidth())
+    local emptyList = mobContent:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+    emptyList:SetPoint("TOPLEFT", 0, 0)
+    emptyList:SetPoint("TOPRIGHT", 0, 0)
+    emptyList:SetJustifyH("LEFT")
+    emptyList:SetText(L["No NPCs have been added for this instance yet."])
+    mobTooltip = CreateFrame("GameTooltip", "ForeverNPCAbilitiesMobTooltip", window, "GameTooltipTemplate")
+    mobTooltip:Hide()
+
+    local mobListLayoutQueued = false
+    queueMobListLayout = function()
+        if mobListLayoutQueued then return end
+        mobListLayoutQueued = true
+        C_Timer.After(0, function()
+            mobListLayoutQueued = false
+            if not window:IsShown() or currentLayout() ~= "LIST_SELECT" then return end
+            local width = mobScroll:GetWidth()
+            if not width or width <= 0 then return end
+            local index, offset = 0, 0
+            for groupIndex, group in ipairs(selectedInstance.roster or {}) do
+                local heading = mobHeadings[groupIndex]
+                if groupIndex > 1 then offset = offset + 12 end
+                heading:ClearAllPoints()
+                heading:SetPoint("TOPLEFT", 0, -offset)
+                offset = offset + 22
+                for _, npc in ipairs(group.npcs) do
+                    index = index + 1
+                    local row = mobRows[index]
+                    row:ClearAllPoints()
+                    row:SetPoint("TOPLEFT", mobContent, "TOPLEFT", 0, -offset)
+                    row:SetPoint("TOPRIGHT", mobContent, "TOPRIGHT", 0, -offset)
+                    offset = offset + 22
+                    if row.expanded then
+                        local tooltip = row.abilityTooltip
+                        tooltip:SetOwner(mobContent, "ANCHOR_NONE")
+                        tooltip:SetFrameStrata(mobScroll:GetFrameStrata())
+                        tooltip:SetFrameLevel(mobScroll:GetFrameLevel() + 1)
+                        tooltip:ClearAllPoints()
+                        tooltip:SetPoint("TOPLEFT", mobContent, "TOPLEFT", 4, -offset)
+                        tooltip:SetWidth(math.max(1, width - 8))
+                        addon.RenderInstanceNpc(tooltip, npc)
+                        offset = offset + tooltip:GetHeight() + 4
+                    end
+                end
+            end
+            mobContent:SetHeight(math.max(44, offset))
+            mobScroll:SetVerticalScroll(math.min(mobScroll:GetVerticalScroll(), mobScroll:GetVerticalScrollRange()))
+        end)
+    end
+
+    local function updateHighlights()
+        for index, row in ipairs(mobRows) do
+            if currentLayout() == "LIST_PANEL" and index == selectedIndex then
+                row:LockHighlight()
+            else
+                row:UnlockHighlight()
+            end
+        end
+    end
+
+    local function populateMobList()
+        hoveredIndex = nil
+        mobTooltip:Hide()
+        for _, row in ipairs(mobRows) do
+            row:Hide()
+            row.expanded = false
+            if row.abilityTooltip then row.abilityTooltip:Hide() end
+        end
+        for _, heading in ipairs(mobHeadings) do heading:Hide() end
+        local index, headingIndex, offset = 0, 0, 0
+        for _, group in ipairs(selectedInstance.roster or {}) do
+            headingIndex = headingIndex + 1
+            local heading = mobHeadings[headingIndex]
+            if headingIndex > 1 then offset = offset + 12 end
+            if not heading then
+                heading = mobContent:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+                mobHeadings[headingIndex] = heading
+            end
+            heading:ClearAllPoints()
+            heading:SetPoint("TOPLEFT", 0, -offset)
+            heading:SetText(L[group.heading])
+            heading:Show()
+            offset = offset + 22
+            for _, npc in ipairs(group.npcs) do
+                index = index + 1
+                local row = mobRows[index]
+                if not row then
+                    row = addon.CreateInstanceNpcRow(mobContent)
+                    row:SetScript("OnEnter", function(self)
+                        if currentLayout() == "LIST_SELECT" then return end
+                        hoveredIndex = self.npcIndex
+                        if currentLayout() == "LIST_PANEL" then
+                            abilityScroll:SetVerticalScroll(0)
+                        end
+                        renderSelectedNpc()
+                    end)
+                    row:SetScript("OnLeave", function()
+                        if currentLayout() == "LIST_SELECT" then return end
+                        hoveredIndex = nil
+                        mobTooltip:Hide()
+                        if currentLayout() == "LIST_PANEL" then
+                            abilityScroll:SetVerticalScroll(0)
+                        end
+                        renderSelectedNpc()
+                    end)
+                    row:SetScript("OnClick", function(self)
+                        if currentLayout() == "LIST_SELECT" then
+                            self.expanded = not self.expanded
+                            if self.expanded and not self.abilityTooltip then
+                                self.abilityTooltip = CreateFrame(
+                                    "GameTooltip", "ForeverNPCAbilitiesDungeonListTooltip" .. self.npcIndex,
+                                    mobContent, "GameTooltipTemplate")
+                                self.abilityTooltip:EnableMouse(false)
+                                self.abilityTooltip:SetClampedToScreen(false)
+                                self.abilityTooltip:Hide()
+                            elseif not self.expanded then
+                                self.abilityTooltip:Hide()
+                            end
+                            queueMobListLayout()
+                            return
+                        end
+                        selectedIndex = self.npcIndex
+                        selector.Dropdown:GenerateMenu()
+                        updateHighlights()
+                        abilityScroll:SetVerticalScroll(0)
+                        renderSelectedNpc()
+                    end)
+                    mobRows[index] = row
+                end
+                row:ClearAllPoints()
+                row:SetPoint("TOPLEFT", mobContent, "TOPLEFT", 0, -offset)
+                row:SetPoint("TOPRIGHT", mobContent, "TOPRIGHT", 0, -offset)
+                row.npcIndex = index
+                row.isBoss = group.heading == "Bosses"
+                addon.UpdateInstanceNpcRow(row, npc, row.isBoss, ForeverNPCAbilitiesDB or {})
+                row:Show()
+                offset = offset + 22
+            end
+        end
+        if index == 0 then emptyList:Show() else emptyList:Hide() end
+        mobContent:SetHeight(math.max(44, offset))
+        mobScroll:SetVerticalScroll(0)
+        updateHighlights()
+    end
+
+    function addon.UpdateDungeonWindowNpcRows()
+        for _, row in ipairs(mobRows) do
+            if row:IsShown() then
+                addon.UpdateInstanceNpcRow(row, npcs[row.npcIndex], row.isBoss, ForeverNPCAbilitiesDB or {})
+            end
+        end
+    end
+
+    function addon.UpdateDungeonWindowLayout()
+        queueRenderSelectedNpc()
+        local layout = currentLayout()
+        hoveredIndex = nil
+        mobTooltip:Hide()
+        abilityScroll:ClearAllPoints()
+        mobScroll:ClearAllPoints()
+        if layout == "CLASSIC" then
+            selector:Show()
+            mobScroll:Hide()
+            abilityScroll:SetPoint("TOPLEFT", 20, -104)
+            abilityScroll:SetPoint("BOTTOMRIGHT", -30, 8)
+            abilityScroll:Show()
+        else
+            selector:Hide()
+            mobScroll:SetPoint("TOPLEFT", 20, -69)
+            if layout == "LIST_PANEL" then
+                mobScroll:SetPoint("BOTTOMRIGHT", window, "BOTTOM", -12, 8)
+                abilityScroll:SetPoint("TOPLEFT", mobScroll, "TOPRIGHT", 30, 0)
+                abilityScroll:SetPoint("BOTTOMRIGHT", -30, 8)
+                abilityScroll:Show()
+            else
+                mobScroll:SetPoint("BOTTOMRIGHT", -30, 8)
+                abilityScroll:Hide()
+            end
+            mobScroll:Show()
+            populateMobList()
+        end
+        addon.UpdateDungeonWindowAppearance()
+    end
+
     local function selectNpc(index)
         selectedIndex = index
+        hoveredIndex = nil
+        updateHighlights()
         selector.Dropdown:GenerateMenu()
         renderSelectedNpc()
         abilityScroll:SetVerticalScroll(0)
@@ -2455,8 +2751,12 @@ local function createWindow()
                     return selectedInstance == value
                 end, function(value)
                     selectedInstance = value
+                    if type(ForeverNPCAbilitiesDB) == "table" then
+                        ForeverNPCAbilitiesDB.dungeonSelectedInstance = value.name
+                    end
                     selectedIndex = 1
                     loadNpcs()
+                    populateMobList()
                     instanceDropdown:GenerateMenu()
                     selector.Dropdown:GenerateMenu()
                     selector:SetSteppersEnabled()
@@ -2467,12 +2767,17 @@ local function createWindow()
         end
     end)
     instanceDropdown:GenerateMenu()
+    addon.UpdateDungeonWindowLayout()
     window:RegisterUnitEvent("UNIT_LEVEL", "player")
     window:SetScript("OnEvent", function()
         instanceDropdown:GenerateMenu()
     end)
     window:SetScript("OnShow", function()
         instanceDropdown:GenerateMenu()
+    end)
+    window:SetScript("OnHide", function()
+        hoveredIndex = nil
+        mobTooltip:Hide()
     end)
 
     local grip = CreateFrame("Button", nil, window)
@@ -2498,8 +2803,21 @@ function addon.ToggleDungeonWindow()
     end
     if window:IsShown() then
         window:Hide()
+        saveVisibility(false)
     else
         window:Show()
+        saveVisibility(true)
         renderSelectedNpc()
     end
 end
+
+local loader = CreateFrame("Frame")
+loader:RegisterEvent("PLAYER_LOGIN")
+loader:SetScript("OnEvent", function(self)
+    self:UnregisterAllEvents()
+    if type(ForeverNPCAbilitiesDB) == "table" and ForeverNPCAbilitiesDB.dungeonWindowOpen == true
+        and not (window and window:IsShown())
+    then
+        addon.ToggleDungeonWindow()
+    end
+end)

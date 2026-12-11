@@ -108,6 +108,28 @@ local function getDatabase()
     else
         ForeverNPCAbilitiesDB.dungeonBackgroundOpacity = math.max(0, math.min(100, math.floor(opacity + 0.5)))
     end
+    if ForeverNPCAbilitiesDB.dungeonLayout ~= "CLASSIC"
+        and ForeverNPCAbilitiesDB.dungeonLayout ~= "LIST_PANEL"
+        and ForeverNPCAbilitiesDB.dungeonLayout ~= "LIST_TOOLTIP"
+        and ForeverNPCAbilitiesDB.dungeonLayout ~= "LIST_SELECT"
+    then
+        ForeverNPCAbilitiesDB.dungeonLayout = "LIST_TOOLTIP"
+    end
+    if type(ForeverNPCAbilitiesDB.dungeonFramelessAbilities) ~= "boolean" then
+        ForeverNPCAbilitiesDB.dungeonFramelessAbilities = false
+    end
+    if type(ForeverNPCAbilitiesDB.dungeonHideNpcName) ~= "boolean" then
+        ForeverNPCAbilitiesDB.dungeonHideNpcName = false
+    end
+    if type(ForeverNPCAbilitiesDB.dungeonHideKnownAbilitiesLine) ~= "boolean" then
+        ForeverNPCAbilitiesDB.dungeonHideKnownAbilitiesLine = false
+    end
+    if type(ForeverNPCAbilitiesDB.dungeonShowNpcPortraits) ~= "boolean" then
+        ForeverNPCAbilitiesDB.dungeonShowNpcPortraits = false
+    end
+    if type(ForeverNPCAbilitiesDB.dungeonShowNpcLevels) ~= "boolean" then
+        ForeverNPCAbilitiesDB.dungeonShowNpcLevels = false
+    end
     if ForeverNPCAbilitiesDB.hotkeyMode ~= "TOGGLE" then
         ForeverNPCAbilitiesDB.hotkeyMode = "HOLD"
     end
@@ -295,8 +317,8 @@ local function setOptionTooltip(frame, title, text)
     end)
 end
 
-local function createCycleControl(name, choices, getValue, setValue, title, text)
-    local control = CreateFrame("Frame", name, contentPanel, "SettingsDropdownWithButtonsTemplate")
+local function createCycleControl(name, choices, getValue, setValue, title, text, parent)
+    local control = CreateFrame("Frame", name, parent or contentPanel, "SettingsDropdownWithButtonsTemplate")
     control:SetSize(240, 25)
     control:EnableMouse(true)
     setOptionTooltip(control, title, text)
@@ -740,27 +762,27 @@ end
 
 local hideKnownAbilitiesLineCheck = CreateFrame("CheckButton", nil, contentPanel, "InterfaceOptionsCheckButtonTemplate")
 hideKnownAbilitiesLineCheck:SetPoint("TOPLEFT", lastAppearanceCheck, "BOTTOMLEFT", 0, -4)
-hideKnownAbilitiesLineCheck.Text:SetText(L["Hide the \"Known abilities\" line"])
+hideKnownAbilitiesLineCheck.Text:SetText(L["Show the \"Known abilities\" line"])
 hideKnownAbilitiesLineCheck.Text:SetTextColor(1, 1, 1)
-setOptionTooltip(hideKnownAbilitiesLineCheck, L["Hide the \"Known abilities\" line"], L["Hide the heading above cataloged abilities in unit tooltips."])
+setOptionTooltip(hideKnownAbilitiesLineCheck, L["Show the \"Known abilities\" line"], L["Show the heading above cataloged abilities in unit tooltips."])
 hideKnownAbilitiesLineCheck:SetScript("OnShow", function(self)
-    self:SetChecked(getDatabase().hideKnownAbilitiesLine)
+    self:SetChecked(not getDatabase().hideKnownAbilitiesLine)
 end)
 hideKnownAbilitiesLineCheck:SetScript("OnClick", function(self)
-    getDatabase().hideKnownAbilitiesLine = self:GetChecked()
+    getDatabase().hideKnownAbilitiesLine = not self:GetChecked()
     refreshCurrentTooltip()
 end)
 
 local hideMinimapButtonCheck = CreateFrame("CheckButton", nil, contentPanel, "InterfaceOptionsCheckButtonTemplate")
 hideMinimapButtonCheck:SetPoint("TOPLEFT", hideKnownAbilitiesLineCheck, "BOTTOMLEFT", 0, -4)
-hideMinimapButtonCheck.Text:SetText(L["Hide minimap button"])
+hideMinimapButtonCheck.Text:SetText(L["Show minimap button"])
 hideMinimapButtonCheck.Text:SetTextColor(1, 1, 1)
-setOptionTooltip(hideMinimapButtonCheck, L["Hide minimap button"], L["Hide the addon button on the minimap."])
+setOptionTooltip(hideMinimapButtonCheck, L["Show minimap button"], L["Show the addon button on the minimap."])
 hideMinimapButtonCheck:SetScript("OnShow", function(self)
-    self:SetChecked(getDatabase().hideMinimapButton)
+    self:SetChecked(not getDatabase().hideMinimapButton)
 end)
 hideMinimapButtonCheck:SetScript("OnClick", function(self)
-    getDatabase().hideMinimapButton = self:GetChecked()
+    getDatabase().hideMinimapButton = not self:GetChecked()
     if addon.UpdateMinimapButtonVisibility then
         addon.UpdateMinimapButtonVisibility()
     end
@@ -768,14 +790,14 @@ end)
 
 local hideAbilityIconsCheck = CreateFrame("CheckButton", nil, contentPanel, "InterfaceOptionsCheckButtonTemplate")
 hideAbilityIconsCheck:SetPoint("TOPLEFT", hideMinimapButtonCheck, "BOTTOMLEFT", 0, -4)
-hideAbilityIconsCheck.Text:SetText(L["Hide ability icons"])
+hideAbilityIconsCheck.Text:SetText(L["Show ability icons"])
 hideAbilityIconsCheck.Text:SetTextColor(1, 1, 1)
-setOptionTooltip(hideAbilityIconsCheck, L["Hide ability icons"], L["Hide spell icons shown beside abilities in NPC tooltips."])
+setOptionTooltip(hideAbilityIconsCheck, L["Show ability icons"], L["Show spell icons beside abilities in NPC tooltips."])
 hideAbilityIconsCheck:SetScript("OnShow", function(self)
-    self:SetChecked(getDatabase().hideAbilityIcons)
+    self:SetChecked(not getDatabase().hideAbilityIcons)
 end)
 hideAbilityIconsCheck:SetScript("OnClick", function(self)
-    getDatabase().hideAbilityIcons = self:GetChecked()
+    getDatabase().hideAbilityIcons = not self:GetChecked()
     refreshCurrentTooltip()
 end)
 lastAppearanceCheck = hideAbilityIconsCheck
@@ -1045,11 +1067,54 @@ resetIconSizeButton:SetScript("OnClick", function()
     iconSizeSlider:SetValue(defaultSpellIconSize)
 end)
 
-local dungeonOpacityLabel = contentPanel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-dungeonOpacityLabel:SetPoint("TOPLEFT", resetIconSizeButton, "BOTTOMLEFT", 0, -sectionSpacing)
+local instancePanel = CreateFrame("Frame")
+instancePanel.name = L["Instance window"]
+instancePanel:Hide()
+
+local instanceTitle = instancePanel:CreateFontString(nil, "ARTWORK", "GameFontHighlightHuge")
+instanceTitle:SetPoint("TOPLEFT", 16, -16)
+instanceTitle:SetText(L["Instance window"])
+
+local instanceUnderline = instancePanel:CreateTexture(nil, "ARTWORK")
+instanceUnderline:SetPoint("TOPLEFT", instanceTitle, "BOTTOMLEFT", 12, -8)
+instanceUnderline:SetHeight(1)
+instanceUnderline:SetAtlas("Options_HorizontalDivider")
+instancePanel:SetScript("OnSizeChanged", function(_, width)
+    instanceUnderline:SetWidth(math.max(1, width - 44))
+end)
+
+local dungeonLayoutLabel = instancePanel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+dungeonLayoutLabel:SetPoint("TOPLEFT", instanceUnderline, "BOTTOMLEFT", -12, -12)
+dungeonLayoutLabel:SetText(L["Instance window layout"])
+
+local updateInstancePreview
+local dungeonLayoutDropdown = createCycleControl(
+    "ForeverNPCAbilitiesDungeonLayoutDropdown",
+    {
+        {value = "LIST_TOOLTIP", text = L["List and hover tooltip"]},
+        {value = "LIST_PANEL", text = L["List and ability panel"]},
+        {value = "LIST_SELECT", text = L["List and select"]},
+        {value = "CLASSIC", text = L["Single NPC selector"]},
+    },
+    function() return getDatabase().dungeonLayout end,
+    function(value)
+        getDatabase().dungeonLayout = value
+        updateInstancePreview(true)
+        if addon.UpdateDungeonWindowLayout then
+            addon.UpdateDungeonWindowLayout()
+        end
+    end,
+    L["Instance window layout"],
+    L["Choose how mobs and their abilities are displayed in the instance window."],
+    instancePanel
+)
+dungeonLayoutDropdown:SetPoint("TOPLEFT", dungeonLayoutLabel, "BOTTOMLEFT", 8, -4)
+
+local dungeonOpacityLabel = instancePanel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+dungeonOpacityLabel:SetPoint("TOPLEFT", dungeonLayoutDropdown, "BOTTOMLEFT", -8, -sectionSpacing)
 dungeonOpacityLabel:SetText(L["Instance window frame opacity"])
 
-local dungeonOpacitySlider = CreateFrame("Frame", "ForeverNPCAbilitiesDungeonOpacitySlider", contentPanel, "MinimalSliderWithSteppersTemplate")
+local dungeonOpacitySlider = CreateFrame("Frame", "ForeverNPCAbilitiesDungeonOpacitySlider", instancePanel, "MinimalSliderWithSteppersTemplate")
 dungeonOpacitySlider:SetPoint("TOPLEFT", dungeonOpacityLabel, "BOTTOMLEFT", 0, -12)
 dungeonOpacitySlider:SetSize(240, 24)
 dungeonOpacitySlider:Init(getDatabase().dungeonBackgroundOpacity, 0, 100, 100, {
@@ -1069,10 +1134,271 @@ dungeonOpacitySlider:HookScript("OnShow", function(self)
 end)
 dungeonOpacitySlider:RegisterCallback(MinimalSliderWithSteppersMixin.Event.OnValueChanged, function(_, value)
     getDatabase().dungeonBackgroundOpacity = math.floor(value + 0.5)
+    updateInstancePreview()
     if addon.UpdateDungeonWindowAppearance then
         addon.UpdateDungeonWindowAppearance()
     end
 end)
+
+local function createInstanceDisplayCheck(name, label, description, setting, anchor, inverted)
+    local check = CreateFrame("CheckButton", name, instancePanel, "InterfaceOptionsCheckButtonTemplate")
+    check:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -4)
+    check.Text:SetText(label)
+    check.Text:SetTextColor(1, 1, 1)
+    setOptionTooltip(check, label, description)
+    check:SetScript("OnShow", function(self)
+        self:SetChecked((not not getDatabase()[setting]) ~= (inverted == true))
+    end)
+    check:SetScript("OnClick", function(self)
+        getDatabase()[setting] = (not not self:GetChecked()) ~= (inverted == true)
+        updateInstancePreview(true)
+        if addon.UpdateDungeonWindowNpcRows then
+            addon.UpdateDungeonWindowNpcRows()
+        end
+        if addon.RefreshDungeonWindow then
+            addon.RefreshDungeonWindow()
+        end
+    end)
+    return check
+end
+
+local showInstancePortraitsCheck = createInstanceDisplayCheck(
+    "ForeverNPCAbilitiesShowInstanceNpcPortraitsCheck",
+    L["Show NPC portraits"],
+    L["Show available NPC portraits in the instance mob lists."],
+    "dungeonShowNpcPortraits",
+    dungeonOpacitySlider
+)
+showInstancePortraitsCheck:ClearAllPoints()
+showInstancePortraitsCheck:SetPoint("TOPLEFT", dungeonOpacitySlider, "BOTTOMLEFT", -4, -30)
+local showInstanceLevelsCheck = createInstanceDisplayCheck(
+    "ForeverNPCAbilitiesShowInstanceNpcLevelsCheck",
+    L["Show NPC levels"],
+    L["Show available levels and boss or elite icons in the instance mob lists."],
+    "dungeonShowNpcLevels",
+    showInstancePortraitsCheck
+)
+local hideInstanceNpcNameCheck = createInstanceDisplayCheck(
+    "ForeverNPCAbilitiesHideInstanceNpcNameCheck",
+    L["Show NPC names in tooltip"],
+    L["Show NPC names in tooltip above abilities in the instance window."],
+    "dungeonHideNpcName",
+    showInstanceLevelsCheck,
+    true
+)
+local hideInstanceKnownCheck = createInstanceDisplayCheck(
+    "ForeverNPCAbilitiesHideInstanceKnownAbilitiesCheck",
+    L["Show the \"Known abilities\" line"],
+    L["Show the heading above cataloged abilities in the instance window."],
+    "dungeonHideKnownAbilitiesLine",
+    hideInstanceNpcNameCheck,
+    true
+)
+
+local framelessAbilitiesCheck = CreateFrame("CheckButton", "ForeverNPCAbilitiesFramelessAbilitiesCheck", instancePanel, "InterfaceOptionsCheckButtonTemplate")
+framelessAbilitiesCheck:SetPoint("TOPLEFT", hideInstanceKnownCheck, "BOTTOMLEFT", 0, -4)
+framelessAbilitiesCheck.Text:SetText(L["Show abilities without a tooltip frame"])
+framelessAbilitiesCheck.Text:SetTextColor(1, 1, 1)
+setOptionTooltip(framelessAbilitiesCheck, L["Show abilities without a tooltip frame"],
+    L["Hide the ability tooltip border and background in the Single NPC selector and List and ability panel layouts."])
+framelessAbilitiesCheck:SetScript("OnShow", function(self)
+    self:SetChecked(getDatabase().dungeonFramelessAbilities)
+end)
+framelessAbilitiesCheck:SetScript("OnClick", function(self)
+    getDatabase().dungeonFramelessAbilities = not not self:GetChecked()
+    updateInstancePreview()
+    if addon.UpdateDungeonWindowAppearance then
+        addon.UpdateDungeonWindowAppearance()
+    end
+end)
+local instancePreviewLabel = instancePanel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+instancePreviewLabel:SetPoint("TOPLEFT", dungeonLayoutLabel, "TOPLEFT", 304, 0)
+instancePreviewLabel:SetText(L["Instance window preview"])
+
+local instancePreview = CreateFrame("Frame", "ForeverNPCAbilitiesInstancePreview", instancePanel, "SettingsFrameTemplate")
+instancePreview:SetPoint("TOPLEFT", instancePreviewLabel, "BOTTOMLEFT", 0, -12)
+instancePreview:SetSize(300, 240)
+instancePreview:EnableMouse(false)
+instancePreview.ClosePanelButton:EnableMouse(false)
+instancePreview.NineSlice.Text:Hide()
+
+local function previewText(parent, text, x, y, font)
+    local label = parent:CreateFontString(nil, "ARTWORK", font)
+    label:SetPoint("TOPLEFT", x, y)
+    label:SetText(text)
+    return label
+end
+
+local function previewChoice(dropdown, text)
+    dropdown:EnableMouse(false)
+    dropdown:SetupMenu(function(_, menu)
+        menu:CreateRadio(text, function() return true end, function() end)
+    end)
+    dropdown:GenerateMenu()
+end
+
+local function previewScroll(parent, x, y, width, height)
+    local scroll = CreateFrame("ScrollFrame", nil, parent, "UIPanelScrollFrameTemplate")
+    scroll:SetPoint("TOPLEFT", x, y)
+    scroll:SetSize(width, height)
+    scroll:EnableMouse(false)
+    scroll.ScrollBar:EnableMouse(false)
+    scroll.ScrollBar:ClearAllPoints()
+    scroll.ScrollBar:SetPoint("TOPLEFT", scroll, "TOPRIGHT", 6, -16)
+    scroll.ScrollBar:SetPoint("BOTTOMLEFT", scroll, "BOTTOMRIGHT", 6, 36)
+    return scroll
+end
+
+local function previewAbilityPanel(parent, x, y, width, name)
+    local scroll = previewScroll(parent, x, y, width, 140)
+    local tooltip = CreateFrame("GameTooltip", name, scroll, "GameTooltipTemplate")
+    scroll:SetScrollChild(tooltip)
+    tooltip:SetWidth(width)
+    return scroll, tooltip
+end
+
+local previewRows = {}
+local function previewMobs(parent, width, selected, expanded)
+    local scroll = previewScroll(parent, 14, -62, width, 140)
+    local content = CreateFrame("Frame", nil, scroll)
+    content:SetSize(width, 160)
+    scroll:SetScrollChild(content)
+    previewText(content, L["Bosses"], 0, 0, "GameFontHighlight")
+    local function previewMob(npc, isBoss, y)
+        local row = addon.CreateInstanceNpcRow(content)
+        row:SetPoint("TOPLEFT", 0, y)
+        row:SetWidth(width)
+        row:EnableMouse(false)
+        previewRows[#previewRows + 1] = {row = row, npc = npc, isBoss = isBoss}
+        return row
+    end
+    local row = previewMob({id = 11517, name = "Oggleflint"}, true, -22)
+    if selected then row:LockHighlight() end
+    local nextMob = previewMob({id = 11519, name = "Bazzalan"}, true, -44)
+    local trashHeading = previewText(content, L["Trash mobs"], 0, -82, "GameFontHighlight")
+    local trashMob = previewMob({id = 11318, name = "Ragefire Trogg"}, false, -104)
+    if not expanded then return scroll end
+    local tooltip = CreateFrame("GameTooltip", "ForeverNPCAbilitiesInstancePreviewSelectTooltip", content, "GameTooltipTemplate")
+    tooltip:EnableMouse(false)
+    tooltip:SetClampedToScreen(false)
+    tooltip:SetWidth(width - 8)
+    local function reposition()
+        local offset = tooltip:GetHeight() + 4
+        nextMob:ClearAllPoints()
+        nextMob:SetPoint("TOPLEFT", 0, -44 - offset)
+        trashHeading:ClearAllPoints()
+        trashHeading:SetPoint("TOPLEFT", 0, -82 - offset)
+        trashMob:ClearAllPoints()
+        trashMob:SetPoint("TOPLEFT", 0, -104 - offset)
+        content:SetHeight(math.max(160, 126 + offset))
+    end
+    return scroll, tooltip, reposition
+end
+
+local previewTitle = instancePreview:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+previewTitle:SetPoint("TOP", 0, -5)
+previewTitle:SetText(L["Instance Abilities"])
+local instanceChoice = CreateFrame("DropdownButton", nil, instancePreview, "WowStyle2DropdownTemplate")
+instanceChoice:SetPoint("TOPLEFT", 14, -30)
+instanceChoice:SetSize(240, 25)
+previewChoice(instanceChoice, L["Ragefire Chasm"] .. " (13 - 18)")
+
+instancePreview.classic = CreateFrame("Frame", nil, instancePreview)
+instancePreview.classic:SetAllPoints()
+local npcChoice = CreateFrame("Frame", nil, instancePreview.classic, "SettingsDropdownWithButtonsTemplate")
+npcChoice:SetPoint("TOPLEFT", 14, -62)
+npcChoice:SetSize(240, 25)
+npcChoice.Dropdown:SetWidth(179)
+function npcChoice:SetSteppersEnabled()
+    self.DecrementButton:Enable()
+    self.IncrementButton:Enable()
+end
+npcChoice.DecrementButton:EnableMouse(false)
+npcChoice.IncrementButton:EnableMouse(false)
+previewChoice(npcChoice.Dropdown, "Oggleflint")
+local classicScroll, classicTooltip = previewAbilityPanel(
+    instancePreview.classic, 14, -96, 250, "ForeverNPCAbilitiesInstancePreviewClassicTooltip")
+
+instancePreview.listPanel = CreateFrame("Frame", nil, instancePreview)
+instancePreview.listPanel:SetAllPoints()
+local panelMobScroll = previewMobs(instancePreview.listPanel, 110, true)
+local panelScroll, panelTooltip = previewAbilityPanel(
+    instancePreview.listPanel, 150, -62, 120, "ForeverNPCAbilitiesInstancePreviewPanelTooltip")
+
+instancePreview.listTooltip = CreateFrame("Frame", nil, instancePreview)
+instancePreview.listTooltip:SetAllPoints()
+local tooltipMobScroll = previewMobs(instancePreview.listTooltip, 250)
+
+instancePreview.listSelect = CreateFrame("Frame", nil, instancePreview)
+instancePreview.listSelect:SetAllPoints()
+local selectMobScroll, selectTooltip, repositionSelectPreview = previewMobs(instancePreview.listSelect, 250, false, true)
+
+local previewRenderQueued = false
+local function queueInstancePreviewRender()
+    if previewRenderQueued or not instancePanel:IsVisible() or getDatabase().dungeonLayout == "LIST_TOOLTIP" then
+        return
+    end
+    previewRenderQueued = true
+    C_Timer.After(0, function()
+        previewRenderQueued = false
+        if not instancePanel:IsVisible() then
+            return
+        end
+        local layout = getDatabase().dungeonLayout
+        if layout == "LIST_TOOLTIP" then
+            return
+        end
+        local tooltip, scroll
+        if layout == "LIST_PANEL" then
+            scroll, tooltip = panelScroll, panelTooltip
+        elseif layout == "LIST_SELECT" then
+            scroll, tooltip = selectMobScroll, selectTooltip
+        else
+            scroll, tooltip = classicScroll, classicTooltip
+        end
+        tooltip:SetOwner(layout == "LIST_SELECT" and scroll:GetScrollChild() or instancePreview, "ANCHOR_NONE")
+        tooltip:SetFrameStrata(scroll:GetFrameStrata())
+        tooltip:SetFrameLevel(scroll:GetFrameLevel() + 1)
+        tooltip:ClearAllPoints()
+        if layout == "LIST_SELECT" then
+            tooltip:SetPoint("TOPLEFT", scroll:GetScrollChild(), "TOPLEFT", 4, -44)
+        else
+            tooltip:SetPoint("TOPLEFT", scroll, "TOPLEFT")
+        end
+        addon.RenderInstanceNpc(tooltip, {id = 11517, name = "Oggleflint"})
+        if layout == "LIST_SELECT" then repositionSelectPreview() end
+    end)
+end
+addon.RefreshInstancePreview = queueInstancePreviewRender
+
+updateInstancePreview = function(renderContents)
+    local database = getDatabase()
+    for _, preview in ipairs(previewRows) do
+        addon.UpdateInstanceNpcRow(preview.row, preview.npc, preview.isBoss, database)
+    end
+    if database.dungeonLayout == "CLASSIC" then instancePreview.classic:Show() else instancePreview.classic:Hide() end
+    if database.dungeonLayout == "LIST_PANEL" then instancePreview.listPanel:Show() else instancePreview.listPanel:Hide() end
+    if database.dungeonLayout == "LIST_TOOLTIP" then instancePreview.listTooltip:Show() else instancePreview.listTooltip:Hide() end
+    if database.dungeonLayout == "LIST_SELECT" then instancePreview.listSelect:Show() else instancePreview.listSelect:Hide() end
+    local opacity = database.dungeonBackgroundOpacity / 100
+    instancePreview.Bg:SetAlpha(opacity)
+    instancePreview.NineSlice:SetAlpha(opacity)
+    instancePreview.ClosePanelButton:SetAlpha(opacity)
+    for _, scroll in ipairs({classicScroll, panelScroll, panelMobScroll, tooltipMobScroll, selectMobScroll}) do
+        scroll.ScrollBar:SetAlpha(opacity)
+    end
+    local abilityFrameAlpha = database.dungeonFramelessAbilities and 0 or 1
+    classicTooltip.NineSlice:SetAlpha(abilityFrameAlpha)
+    panelTooltip.NineSlice:SetAlpha(abilityFrameAlpha)
+    if renderContents then
+        queueInstancePreviewRender()
+    end
+end
+instancePanel:SetScript("OnShow", function()
+    instanceUnderline:SetWidth(math.max(1, instancePanel:GetWidth() - 44))
+    updateInstancePreview(true)
+end)
+updateInstancePreview()
 
 optionsPanel:SetScript("OnShow", function()
     setContentWidth(optionsScrollFrame:GetWidth())
@@ -1085,12 +1411,26 @@ if Settings and type(Settings.RegisterCanvasLayoutCategory) == "function"
     and type(Settings.RegisterAddOnCategory) == "function"
 then
     category = Settings.RegisterCanvasLayoutCategory(optionsPanel, optionsPanel.name)
-    Settings.RegisterAddOnCategory(category)
+    if type(Settings.RegisterCanvasLayoutSubcategory) == "function" then
+        Settings.RegisterCanvasLayoutSubcategory(category, instancePanel, instancePanel.name)
+        Settings.RegisterAddOnCategory(category)
+    elseif type(InterfaceOptions_AddCategory) == "function" then
+        Settings.RegisterAddOnCategory(category)
+        instancePanel.parent = optionsPanel.name
+        InterfaceOptions_AddCategory(instancePanel)
+    else
+        Settings.RegisterAddOnCategory(category)
+        local instanceCategory = Settings.RegisterCanvasLayoutCategory(instancePanel, instancePanel.name)
+        Settings.RegisterAddOnCategory(instanceCategory)
+    end
 elseif type(InterfaceOptions_AddCategory) == "function" then
     InterfaceOptions_AddCategory(optionsPanel)
+    instancePanel.parent = optionsPanel.name
+    InterfaceOptions_AddCategory(instancePanel)
 end
 
 addon.OptionsPanel = optionsPanel
+addon.InstanceOptionsPanel = instancePanel
 addon.OptionsCategory = category
 function addon.OpenOptions()
     if Settings and type(Settings.OpenToCategory) == "function" and addon.OptionsCategory then

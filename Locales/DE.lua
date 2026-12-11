@@ -66,6 +66,29 @@ L["No NPCs available"] = "Keine NSC verfügbar"
 L["No NPCs have been added for this instance yet."] = "Für diese Instanz wurden noch keine NSC hinzugefügt."
 L["Select an NPC to view its abilities."] = "Wähle einen NSC, um seine Fähigkeiten anzuzeigen."
 L["No abilities are available for this NPC."] = "Für diesen NSC sind keine Fähigkeiten verfügbar."
+L["Instance window"] = "Instanzfenster"
+L["Instance window layout"] = "Layout des Instanzfensters"
+L["Single NPC selector"] = "Einzel-NSC-Auswahl"
+L["List and ability panel"] = "Liste und Fähigkeitsbereich"
+L["List and hover tooltip"] = "Liste und Mouseover-Tooltip"
+L["List and select"] = "Liste mit Auswahl"
+L["Show NPC portraits"] = "NSC-Porträts anzeigen"
+L["Show available NPC portraits in the instance mob lists."] =
+    "Zeigt verfügbare NSC-Porträts in den Gegnerlisten des Instanzfensters an."
+L["Show NPC levels"] = "NSC-Stufen anzeigen"
+L["Show available levels and boss or elite icons in the instance mob lists."] =
+    "Zeigt verfügbare Stufen und Boss- oder Elite-Symbole in den Gegnerlisten des Instanzfensters an."
+L["Instance window preview"] = "Vorschau des Instanzfensters"
+L["Show NPC names in tooltip"] = "NSC-Namen im Tooltip anzeigen"
+L["Show NPC names in tooltip above abilities in the instance window."] =
+    "Zeigt den NSC-Namen über den Fähigkeiten im Instanzfenster an."
+L["Show the heading above cataloged abilities in the instance window."] =
+    "Zeigt die Überschrift über bekannten Fähigkeiten im Instanzfenster an."
+L["Show abilities without a tooltip frame"] = "Fähigkeiten ohne Tooltip-Rahmen anzeigen"
+L["Hide the ability tooltip border and background in the Single NPC selector and List and ability panel layouts."] =
+    "Blendet Rahmen und Hintergrund des Fähigkeiten-Tooltips in den Layouts Einzel-NSC-Auswahl und Liste mit Fähigkeitsbereich aus."
+L["Choose how mobs and their abilities are displayed in the instance window."] =
+    "Wähle, wie Gegner und ihre Fähigkeiten im Instanzfenster angezeigt werden."
 L["Instance window frame opacity"] = "Deckkraft des Instanzfensters"
 L["Set the opacity of the background, border, close button, and scrollbar. Zero hides them."] =
     "Legt die Deckkraft von Hintergrund, Rahmen, Schließen-Schaltfläche und Bildlaufleiste fest. Null blendet sie aus."
@@ -99,11 +122,11 @@ L["Forever NPC Abilities: could not assign that key."] = "Forever NPC Abilities:
 L["Always show ability descriptions"] = "Fähigkeitsbeschreibungen immer anzeigen"
 L["Show available ability descriptions without holding the description key."] =
     "Zeigt vorhandene Fähigkeitsbeschreibungen, ohne dass die Beschreibungstaste gedrückt werden muss."
-L["Hide minimap button"] = "Minikartenschaltfläche ausblenden"
-L["Hide the addon button on the minimap."] = "Blendet die Addon-Schaltfläche auf der Minikarte aus."
-L["Hide ability icons"] = "Fähigkeitssymbole ausblenden"
-L["Hide spell icons shown beside abilities in NPC tooltips."] =
-    "Blendet die Fähigkeitssymbole neben Fähigkeiten in NSC-Tooltips aus."
+L["Show minimap button"] = "Minikartenschaltfläche anzeigen"
+L["Show the addon button on the minimap."] = "Zeigt die Addon-Schaltfläche auf der Minikarte an."
+L["Show ability icons"] = "Fähigkeitssymbole anzeigen"
+L["Show spell icons beside abilities in NPC tooltips."] =
+    "Zeigt die Fähigkeitssymbole neben Fähigkeiten in NSC-Tooltips an."
 L["Show abilities for"] = "Fähigkeiten anzeigen für"
 L["Enemy units"] = "Feindliche Einheiten"
 L["Show known abilities for hostile NPCs."] = "Zeigt bekannte Fähigkeiten feindlicher NPCs."
@@ -158,9 +181,9 @@ L["Include the ability's spell school in its tooltip when spell-school details a
     "Zeigt die Zauberschule der Fähigkeit im Tooltip, wenn Zauberschuldetails aktiviert sind."
 L["Include the ability's dispel type, such as Magic, Poison, Curse, or Disease."] =
     "Zeigt die Bannart der Fähigkeit, z. B. Magie, Gift, Fluch oder Krankheit."
-L["Hide the \"Known abilities\" line"] = "Zeile „Bekannte Fähigkeiten“ ausblenden"
-L["Hide the heading above cataloged abilities in unit tooltips."] =
-    "Blendet die Überschrift über den bekannten Fähigkeiten im Einheiten-Tooltip aus."
+L["Show the \"Known abilities\" line"] = "Zeile „Bekannte Fähigkeiten“ anzeigen"
+L["Show the heading above cataloged abilities in unit tooltips."] =
+    "Zeigt die Überschrift über den bekannten Fähigkeiten im Einheiten-Tooltip an."
 L["Color ability names by dispel type"] = "Fähigkeitsnamen nach Bannart einfärben"
 L["Use the poison, curse, disease, magic, and bleed colors for ability names."] =
     "Färbt Fähigkeitsnamen in den Farben für Gift, Fluch, Krankheit, Magie und Blutung."

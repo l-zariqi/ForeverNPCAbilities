@@ -3052,7 +3052,7 @@ _G['ForeverNPCAbilitiesNpcData'] = {
 [10432] = {sod_spell_ids = {}, classic_spell_ids = {13376, 16046, 18399}},
 [10433] = {sod_spell_ids = {}, classic_spell_ids = {12040, 15754, 17228, 17695, 17697}},
 [10435] = {sod_spell_ids = {}, classic_spell_ids = {10887, 14099, 16791, 16793}},
-[10436] = {sod_spell_ids = {}, classic_spell_ids = {118, 865, 5116, 5246, 6548, 7321, 8050, 8053, 8629, 10893, 11354, 11556, 11574, 11597, 13810, 14308, 15258, 16565, 16867, 17244, 17407, 18327, 19675, 19755, 19971, 20232, 20253, 20511, 20615, 25771, 412609, 440667, 1278965, 1280353, 1293696, 1314281}},
+[10436] = {sod_spell_ids = {}, classic_spell_ids = {16867, 16868, 17244, 18327}, only_listed_spells = true},
 [10437] = {sod_spell_ids = {}, classic_spell_ids = {4962, 6016, 16795, 17235}},
 [10438] = {sod_spell_ids = {}, classic_spell_ids = {6136, 16869, 17238, 17243, 17503}},
 [10439] = {sod_spell_ids = {}, classic_spell_ids = {5568, 17307, 17687}},

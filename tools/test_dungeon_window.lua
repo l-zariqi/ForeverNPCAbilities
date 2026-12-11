@@ -1,4 +1,11 @@
 local frames = {}
+local timers = {}
+C_Timer = {After = function(_, callback) timers[#timers + 1] = callback end}
+local function runTimers()
+    local pending = timers
+    timers = {}
+    for _, callback in ipairs(pending) do callback() end
+end
 local methods = {}
 local meta = {__index = methods}
 function CreateFrame(kind, name, parent, template)
@@ -28,7 +35,9 @@ function methods:SetResizable(value) self.resizable = value end
 function methods:SetClampedToScreen(value) self.clamped = value end
 function methods:SetResizeBounds(...) self.bounds = {...} end
 function methods:GetWidth() return self.width or 330 end
-function methods:GetHeight() return self.height or 400 end
+function methods:GetHeight()
+    return self.height or (self.template == "GameTooltipTemplate" and (20 + #self.lines * 12)) or 400
+end
 function methods:GetCenter() return self.centerX, self.centerY end
 function methods:GetFrameStrata()
     return self.strata or (self.parent and self.parent:GetFrameStrata()) or "MEDIUM"
@@ -43,16 +52,32 @@ function methods:SetHighlightTexture() end
 function methods:SetPushedTexture() end
 function methods:StartSizing(point) self.sizing = point end
 function methods:SetPoint(...) self.point = {...} end
-function methods:ClearAllPoints() self.point = nil end
+function methods:ClearAllPoints()
+    self.point = nil
+    if self.sizeChangeOnClear and self.scripts.OnSizeChanged then
+        self.scripts.OnSizeChanged(self, 0, self:GetHeight())
+    end
+end
 function methods:SetMovable() end
 function methods:EnableMouse() end
+function methods:EnableMouseWheel() end
+function methods:SetJustifyH() end
+function methods:SetTextColor(...) self.textColor = {...} end
 function methods:RegisterForDrag() end
 function methods:RegisterUnitEvent(event, unit) self.registeredEvent, self.registeredUnit = event, unit end
+function methods:RegisterEvent(event) self.events = self.events or {}; self.events[event] = true end
+function methods:UnregisterAllEvents() self.events = {} end
 function methods:StartMoving() end
 function methods:StopMovingOrSizing() end
 function methods:SetScript(event, callback) self.scripts[event] = callback end
 function methods:SetText(text) self.text = text; self.lines = {text} end
 function methods:CreateFontString() return setmetatable({lines = {}}, meta) end
+function methods:CreateTexture() return setmetatable({shown = true}, meta) end
+function methods:SetMask(mask) self.mask = mask end
+function methods:SetTexture(texture) self.texture = texture end
+function methods:SetAtlas(atlas) self.atlas = atlas end
+function methods:SetTexCoord(...) self.texCoord = {...} end
+function SetPortraitTextureFromCreatureDisplayID(texture, id) texture.displayID = id end
 function methods:SetScrollChild(child) self.scrollChild = child end
 function methods:SetOwner(owner)
     self.owner = owner
@@ -86,6 +111,8 @@ function methods:GenerateMenu()
     self.text = self.defaultText
 end
 function methods:SetVerticalScroll(value) self.scroll = value end
+function methods:GetVerticalScroll() return self.scroll or 0 end
+function methods:GetVerticalScrollRange() return 100 end
 function methods:ClearLines() self.lines = {} end
 function methods:AddLine(text) self.lines[#self.lines + 1] = text end
 function methods:LockHighlight() self.highlighted = true end
@@ -97,6 +124,7 @@ function methods:Show()
 end
 function methods:Hide()
     self.shown = false
+    if self.scripts and self.scripts.OnHide then self.scripts.OnHide(self) end
     for _, frame in ipairs(frames) do
         if frame.owner == self then
             frame.owner = nil
@@ -120,33 +148,89 @@ function GetQuestDifficultyColor(level)
     return {r = 0.5, g = 0.5, b = 0.5}
 end
 local renders = {}
+local lastHideKnownAbilitiesLine
 local addon = {
     L = setmetatable({}, {__index = function(_, key) return key end}),
-    RenderNpcAbilities = function(tooltip, id)
+    RenderNpcAbilities = function(tooltip, id, hideKnownAbilitiesLine)
         renders[#renders + 1] = id
+        lastHideKnownAbilitiesLine = hideKnownAbilitiesLine
         if id == 11320 or id == 3586 then return false end
         tooltip:AddLine("Ability")
         tooltip:Show()
         return true
     end,
 }
+local savedMetadata = {}
+assert(loadfile("Database/runtime/instance_npc_metadata.lua"))("ForeverNPCAbilities", savedMetadata)
+assert(savedMetadata.InstanceNpcMetadata[11517][1] == 11611)
+assert(savedMetadata.InstanceNpcMetadata[10184][1] == 8570)
+assert(savedMetadata.InstanceNpcMetadata[213334][1] == nil and savedMetadata.InstanceNpcMetadata[213334][2] == 9999)
+addon.InstanceNpcMetadata = {
+    [11517] = {11611, 16, 16, 1},
+    [11318] = {11609, 13, 15, 1},
+}
+assert(loadfile("InstanceNpcDisplay.lua"))("ForeverNPCAbilities", addon)
+
+local function fireLogin()
+    for _, frame in ipairs(frames) do
+        if frame.events and frame.events.PLAYER_LOGIN then
+            frame.scripts.OnEvent(frame, "PLAYER_LOGIN")
+            return
+        end
+    end
+    error("PLAYER_LOGIN handler not found")
+end
 
 assert(loadfile("DungeonWindow.lua"))("ForeverNPCAbilities", addon)
+fireLogin()
+assert(ForeverNPCAbilitiesDB.dungeonWindowOpen == nil)
+for _, frame in ipairs(frames) do
+    assert(frame.name ~= "ForeverNPCAbilitiesDungeonWindow")
+end
 addon.ToggleDungeonWindow()
-local window, tooltip, selector, instanceDropdown, scroll
+runTimers()
+local window, tooltip, selector, instanceDropdown, mobList
 for _, frame in ipairs(frames) do
     if frame.name == "ForeverNPCAbilitiesDungeonWindow" then window = frame end
     if frame.name == "ForeverNPCAbilitiesDungeonTooltip" then tooltip = frame end
     if frame.name == "ForeverNPCAbilitiesDungeonSelector" then selector = frame end
     if frame.name == "ForeverNPCAbilitiesInstanceDropdown" then instanceDropdown = frame end
-    if frame.kind == "ScrollFrame" then scroll = frame end
+    if frame.name == "ForeverNPCAbilitiesMobList" then mobList = frame end
 end
-assert(window and window:IsShown() and #UISpecialFrames == 0)
+local scroll = tooltip and tooltip.parent
+assert(window and mobList and window:IsShown() and #UISpecialFrames == 0)
+assert(mobList.shown and not selector.shown and not scroll.shown)
+local defaultRow, defaultTooltip
+for _, frame in ipairs(frames) do
+    if frame.kind == "Button" and frame.parent == mobList.scrollChild and frame.npcIndex == 1 then
+        defaultRow = frame
+    elseif frame.name == "ForeverNPCAbilitiesMobTooltip" then
+        defaultTooltip = frame
+    end
+end
+assert(defaultRow and defaultRow.label.text == "Oggleflint" and defaultTooltip)
+defaultRow.scripts.OnEnter(defaultRow)
+assert(defaultTooltip.shown and defaultTooltip.lines[1] == "Oggleflint" and renders[#renders] == 11517)
+defaultRow.scripts.OnLeave(defaultRow)
+ForeverNPCAbilitiesDB.dungeonLayout = "CLASSIC"
+addon.UpdateDungeonWindowLayout()
+runTimers()
+assert(selector.shown and scroll.shown and not mobList.shown)
+assert(ForeverNPCAbilitiesDB.dungeonWindowOpen == true)
+window:Hide()
+assert(ForeverNPCAbilitiesDB.dungeonWindowOpen == true)
+window:Show()
 assert(window.template == "SettingsFrameTemplate" and not window.NineSlice.Text:IsShown())
 assert(window.TitleText.text == "Instance Abilities")
 assert(window.resizable and window.width == 400 and window.height == 480)
 assert(window.clamped and window.point[1] == "CENTER" and window.point[2] == nil)
-assert(window.bounds[1] == 280 and window.bounds[2] == 200)
+assert(window.bounds[1] == 200 and window.bounds[2] == 200)
+window.width = 200
+window.scripts.OnSizeChanged(window, 200)
+assert(instanceDropdown.width == 160 and selector.width == 160 and selector.Dropdown.width == 99)
+window.width = 400
+window.scripts.OnSizeChanged(window, 400)
+assert(instanceDropdown.width == 240 and selector.Dropdown.width == 179)
 assert(scroll.point[1] == "BOTTOMRIGHT" and scroll.point[2] == -30 and scroll.point[3] == 8)
 assert(scroll.ScrollBar.point[1] == "BOTTOMLEFT" and scroll.ScrollBar.point[2] == scroll
     and scroll.ScrollBar.point[3] == "BOTTOMRIGHT" and scroll.ScrollBar.point[4] == 6 and scroll.ScrollBar.point[5] == 36)
@@ -161,6 +245,20 @@ ForeverNPCAbilitiesDB.dungeonBackgroundOpacity = 50
 addon.UpdateDungeonWindowAppearance()
 assert(window.Bg.alpha == 0.5 and window.NineSlice.alpha == 0.5 and tooltip.NineSlice.alpha == 1)
 assert(window.ClosePanelButton.alpha == 0.5 and scroll.ScrollBar.alpha == 0.5)
+ForeverNPCAbilitiesDB.dungeonHideNpcName = true
+ForeverNPCAbilitiesDB.dungeonHideKnownAbilitiesLine = true
+addon.RefreshDungeonWindow()
+assert(tooltip.lines[1] == "Ability" and #tooltip.lines == 1 and lastHideKnownAbilitiesLine == true)
+ForeverNPCAbilitiesDB.dungeonHideNpcName = false
+ForeverNPCAbilitiesDB.dungeonHideKnownAbilitiesLine = false
+addon.RefreshDungeonWindow()
+assert(tooltip.lines[1] == "Oggleflint" and lastHideKnownAbilitiesLine == false)
+ForeverNPCAbilitiesDB.dungeonFramelessAbilities = true
+addon.UpdateDungeonWindowAppearance()
+assert(tooltip.NineSlice.alpha == 0 and tooltip.lines[2] == "Ability")
+ForeverNPCAbilitiesDB.dungeonFramelessAbilities = false
+addon.UpdateDungeonWindowAppearance()
+assert(tooltip.NineSlice.alpha == 1)
 assert(selector.Dropdown.text == "Oggleflint" and renders[#renders] == 11517)
 local ragefireLabel = "|cffffffffRagefire Chasm (|r|cffffff0013|r|cffffffff-|r|cffff800018|r|cffffffff)|r"
 assert(instanceDropdown.text == ragefireLabel and instanceDropdown.entries[1].text == ragefireLabel)
@@ -208,9 +306,9 @@ assert(tooltip.owner == window and tooltip.point[2] == scroll)
 assert(tooltip:GetFrameStrata() == scroll:GetFrameStrata())
 assert(tooltip.NineSlice.alpha == 1)
 window.ClosePanelButton.scripts.OnClick()
-assert(not window:IsShown())
+assert(not window:IsShown() and ForeverNPCAbilitiesDB.dungeonWindowOpen == false)
 addon.ToggleDungeonWindow()
-assert(window:IsShown())
+assert(window:IsShown() and ForeverNPCAbilitiesDB.dungeonWindowOpen == true)
 selector.IncrementButton.scripts.OnClick()
 assert(selector.Dropdown.text == "Earthborer" and tooltip.lines[2] == "No abilities are available for this NPC.")
 local deadmines = instanceDropdown.entries[5]
@@ -269,6 +367,13 @@ for _, case in ipairs({
     assert(renders[#renders] == case.first)
 end
 
+local onyxiasLair = instanceDropdown.entries[38]
+onyxiasLair.setSelected(onyxiasLair.value)
+assert(selector.Dropdown.text == "Onyxia" and renders[#renders] == 10184)
+assert(#selector.Dropdown.entries == 1 and selector.Dropdown.titles[1] == "Bosses")
+selector.IncrementButton.scripts.OnClick()
+assert(selector.Dropdown.text == "Onyxia" and renders[#renders] == 10184)
+
 local imported = {}
 assert(loadfile("Database/runtime/wowhead_npc_abilities.lua"))("ForeverNPCAbilities", imported)
 for npcID, spellID in pairs({[261306] = 13860, [263397] = 1294260, [250483] = 3358,
@@ -325,9 +430,11 @@ window.centerX, window.centerY = 1200, 410
 grip.scripts.OnMouseUp(grip)
 assert(ForeverNPCAbilitiesDB.dungeonWindowSize.width == 900 and ForeverNPCAbilitiesDB.dungeonWindowSize.height == 700)
 assert(ForeverNPCAbilitiesDB.dungeonWindowPosition.x == 240 and ForeverNPCAbilitiesDB.dungeonWindowPosition.y == -130)
+scroll.width = 500
 for _, frame in ipairs(frames) do
     if frame.scripts.OnSizeChanged then frame.scripts.OnSizeChanged(frame, 500, 400) end
 end
+runTimers()
 assert(tooltip.width == 500)
 addon.ToggleDungeonWindow()
 assert(not window:IsShown())
@@ -343,34 +450,232 @@ assert(tooltip.owner == window and tooltip.ownerWasShown and tooltip.shown)
 assert(tooltip.point[2] == scroll and tooltip.lines[2] == "No abilities are available for this NPC.")
 assert(tooltip.NineSlice.alpha == 1)
 
+ForeverNPCAbilitiesDB.dungeonLayout = "LIST_PANEL"
+scroll.width = 0
+scroll.sizeChangeOnClear = true
+local countBeforeLayout = #renders
+addon.UpdateDungeonWindowLayout()
+scroll.sizeChangeOnClear = false
+scroll.scripts.OnSizeChanged(scroll, 0, 400)
+assert(#renders == countBeforeLayout)
+runTimers()
+assert(#renders == countBeforeLayout)
+scroll.width = 160
+scroll.scripts.OnSizeChanged(scroll, 160, 400)
+assert(#renders == countBeforeLayout)
+runTimers()
+assert(#renders == countBeforeLayout + 1 and tooltip.width == 160)
+assert(mobList.shown and scroll.shown and not selector.shown)
+local rows = {}
+for _, frame in ipairs(frames) do
+    if frame.kind == "Button" and frame.parent == mobList.scrollChild then
+        rows[#rows + 1] = frame
+    end
+end
+assert(#rows >= 11 and rows[1].label.text == "Oggleflint")
+ForeverNPCAbilitiesDB.dungeonShowNpcPortraits = true
+ForeverNPCAbilitiesDB.dungeonShowNpcLevels = true
+addon.UpdateDungeonWindowNpcRows()
+assert(rows[1].portrait.shown and rows[1].portrait.displayID == 11611)
+assert(rows[1].level.text == "16" and rows[1].classification.texture == "Interface\\TargetingFrame\\UI-TargetingFrame-Skull")
+assert(rows[5].portrait.displayID == 11609 and rows[5].level.text == "13-15")
+assert(rows[5].classification.atlas == "nameplates-icon-elite-gold")
+playerLevel = 15
+addon.UpdateDungeonWindowNpcRows()
+assert(rows[1].level.textColor[1] == 1 and rows[1].level.textColor[2] == 1 and rows[1].level.textColor[3] == 0)
+assert(rows[5].level.textColor[2] == 1 and rows[5].level.textColor[3] == 0)
+playerLevel = 60
+addon.UpdateDungeonWindowNpcRows()
+assert(rows[5].level.textColor[1] == 0.5)
+assert(not rows[2].portrait.shown and not rows[2].level.shown)
+addon.InstanceNpcMetadata[11520] = {123, 9999, 9999, 3}
+addon.UpdateDungeonWindowNpcRows()
+assert(rows[2].level.text == "??" and rows[2].classification.shown and rows[2].level.textColor[2] == 0)
+addon.InstanceNpcMetadata[11318][4] = 2
+addon.UpdateDungeonWindowNpcRows()
+assert(rows[5].classification.atlas == "nameplates-icon-elite-silver")
+ForeverNPCAbilitiesDB.dungeonShowNpcPortraits = false
+ForeverNPCAbilitiesDB.dungeonShowNpcLevels = false
+addon.UpdateDungeonWindowNpcRows()
+assert(not rows[1].portrait.shown and not rows[1].level.shown and not rows[1].classification.shown)
+assert(tooltip.lines[1] == "Earthborer")
+rows[1].scripts.OnEnter(rows[1])
+assert(tooltip.lines[1] == "Oggleflint" and renders[#renders] == 11517)
+scroll.scroll = 100
+rows[1].scripts.OnLeave(rows[1])
+assert(tooltip.lines[1] == "Earthborer" and scroll.scroll == 0)
+rows[2].scripts.OnEnter(rows[2])
+rows[2].scripts.OnClick(rows[2])
+assert(rows[2].highlighted and tooltip.lines[1] == "Taragaman the Hungerer")
+rows[1].scripts.OnEnter(rows[1])
+assert(tooltip.lines[1] == "Oggleflint")
+rows[1].scripts.OnLeave(rows[1])
+assert(tooltip.lines[1] == "Taragaman the Hungerer")
+mobList.scroll = 50
+deadmines.setSelected(deadmines.value)
+assert(mobList.scroll == 0 and rows[1].label.text == "Rhahk'Zor")
+assert(tooltip.lines[1] == "Rhahk'Zor")
+placeholder.setSelected(placeholder.value)
+assert(not rows[1].shown and mobList.scrollChild.height >= 44)
+assert(tooltip.lines[1] == "No NPCs have been added for this instance yet.")
+
+ForeverNPCAbilitiesDB.dungeonLayout = "LIST_TOOLTIP"
+ForeverNPCAbilitiesDB.dungeonFramelessAbilities = true
+addon.UpdateDungeonWindowLayout()
+runTimers()
+assert(mobList.shown and not scroll.shown and not selector.shown)
+ragefire.setSelected(ragefire.value)
+local mobTooltip
+for _, frame in ipairs(frames) do
+    if frame.name == "ForeverNPCAbilitiesMobTooltip" then mobTooltip = frame end
+end
+rows[1].scripts.OnEnter(rows[1])
+assert(mobTooltip.shown and mobTooltip.owner == rows[1] and mobTooltip.lines[1] == "Oggleflint")
+assert(mobTooltip.NineSlice.alpha == 1 and tooltip.NineSlice.alpha == 0)
+ForeverNPCAbilitiesDB.dungeonHideNpcName = true
+ForeverNPCAbilitiesDB.dungeonHideKnownAbilitiesLine = true
+addon.RefreshDungeonWindow()
+assert(mobTooltip.lines[1] == "Ability" and lastHideKnownAbilitiesLine == true)
+ForeverNPCAbilitiesDB.dungeonHideNpcName = false
+ForeverNPCAbilitiesDB.dungeonHideKnownAbilitiesLine = false
+rows[1].scripts.OnLeave(rows[1])
+assert(not mobTooltip.shown)
+ForeverNPCAbilitiesDB.dungeonHideNpcName = true
+ForeverNPCAbilitiesDB.dungeonHideKnownAbilitiesLine = true
+rows[7].scripts.OnEnter(rows[7])
+assert(#mobTooltip.lines == 1 and mobTooltip.lines[1] == "No abilities are available for this NPC.")
+assert(rows[1].label.text == "Oggleflint")
+ForeverNPCAbilitiesDB.dungeonHideNpcName = false
+ForeverNPCAbilitiesDB.dungeonHideKnownAbilitiesLine = false
+rows[7].scripts.OnLeave(rows[7])
+rows[2].scripts.OnEnter(rows[2])
+addon.ToggleDungeonWindow()
+assert(not mobTooltip.shown)
+addon.ToggleDungeonWindow()
+assert(not mobTooltip.shown)
+
+ForeverNPCAbilitiesDB.dungeonLayout = "LIST_SELECT"
+addon.UpdateDungeonWindowLayout()
+runTimers()
+assert(mobList.shown and not scroll.shown and not selector.shown)
+local collapsedHeight = mobList.scrollChild.height
+rows[1].scripts.OnEnter(rows[1])
+assert(not mobTooltip.shown)
+rows[1].scripts.OnClick(rows[1])
+runTimers()
+local firstInline = rows[1].abilityTooltip
+assert(firstInline and firstInline.shown and firstInline.lines[1] == "Oggleflint")
+assert(firstInline.name == "ForeverNPCAbilitiesDungeonListTooltip1" and firstInline.clamped == false)
+assert(firstInline.owner == mobList.scrollChild and firstInline.point[5] == -44)
+assert(rows[2].point[5] == -44 - firstInline:GetHeight() - 4)
+assert(mobList.scrollChild.height == collapsedHeight + firstInline:GetHeight() + 4)
+rows[2].scripts.OnClick(rows[2])
+runTimers()
+assert(firstInline.shown and rows[2].abilityTooltip.shown)
+assert(rows[2].abilityTooltip.lines[1] == "Taragaman the Hungerer")
+rows[1].scripts.OnClick(rows[1])
+runTimers()
+assert(not firstInline.shown and rows[2].abilityTooltip.shown and rows[2].point[5] == -44)
+ForeverNPCAbilitiesDB.dungeonHideNpcName = true
+addon.RefreshDungeonWindow()
+runTimers()
+assert(rows[2].abilityTooltip.lines[1] == "Ability")
+ForeverNPCAbilitiesDB.dungeonHideNpcName = false
+mobList.width = 200
+mobList.scripts.OnSizeChanged(mobList, 200)
+runTimers()
+assert(rows[2].abilityTooltip.width == 192 and rows[2].abilityTooltip.lines[1] == "Taragaman the Hungerer")
+rows[2].scripts.OnClick(rows[2])
+runTimers()
+assert(not rows[2].abilityTooltip.shown and mobList.scrollChild.height == collapsedHeight)
+deadmines.setSelected(deadmines.value)
+runTimers()
+assert(not rows[2].abilityTooltip.shown and rows[1].label.text == "Rhahk'Zor")
+rows[1].scripts.OnClick(rows[1])
+runTimers()
+assert(rows[1].abilityTooltip.shown and rows[1].abilityTooltip.lines[1] == "Rhahk'Zor")
+ragefire.setSelected(ragefire.value)
+runTimers()
+assert(not rows[1].abilityTooltip.shown)
+
+ForeverNPCAbilitiesDB.dungeonLayout = "CLASSIC"
+addon.UpdateDungeonWindowLayout()
+runTimers()
+assert(selector.shown and scroll.shown and not mobList.shown)
+assert(tooltip.lines[1] == "Oggleflint" and tooltip.NineSlice.alpha == 0)
+ForeverNPCAbilitiesDB.dungeonFramelessAbilities = false
+addon.UpdateDungeonWindowAppearance()
+
 frames = {}
 UISpecialFrames = {}
-ForeverNPCAbilitiesDB.dungeonWindowSize = {width = 290, height = 210}
+ForeverNPCAbilitiesDB.dungeonWindowSize = {width = 210, height = 210}
 ForeverNPCAbilitiesDB.dungeonBackgroundOpacity = 0
+ForeverNPCAbilitiesDB.dungeonLayout = "LIST_TOOLTIP"
 local restoredAddon = {L = addon.L, RenderNpcAbilities = addon.RenderNpcAbilities}
+assert(loadfile("InstanceNpcDisplay.lua"))("ForeverNPCAbilities", restoredAddon)
 assert(loadfile("DungeonWindow.lua"))("ForeverNPCAbilities", restoredAddon)
-restoredAddon.ToggleDungeonWindow()
+fireLogin()
+runTimers()
+local restoredWindow
 for _, frame in ipairs(frames) do
     if frame.name == "ForeverNPCAbilitiesDungeonWindow" then
-        assert(frame.width == 290 and frame.height == 210)
+        restoredWindow = frame
+        assert(frame:IsShown() and ForeverNPCAbilitiesDB.dungeonWindowOpen == true)
+        assert(frame.width == 210 and frame.height == 210)
         assert(frame.clamped and frame.point[1] == "CENTER" and frame.point[2] == UIParent
             and frame.point[3] == "CENTER" and frame.point[4] == 240 and frame.point[5] == -130)
         assert(frame.Bg.alpha == 0 and frame.NineSlice.alpha == 0)
         assert(frame.ClosePanelButton.alpha == 0)
     elseif frame.kind == "ScrollFrame" then
         assert(frame.ScrollBar.alpha == 0)
+        if frame.name == "ForeverNPCAbilitiesMobList" then assert(frame.shown) end
     elseif frame.name == "ForeverNPCAbilitiesDungeonTooltip" then
         assert(frame.NineSlice.alpha == 1)
+    elseif frame.name == "ForeverNPCAbilitiesDungeonSelector" then
+        assert(not frame.shown)
     end
 end
+assert(restoredWindow)
+restoredWindow.ClosePanelButton.scripts.OnClick()
+assert(not restoredWindow:IsShown() and ForeverNPCAbilitiesDB.dungeonWindowOpen == false)
+
+frames = {}
+local closedAddon = {L = addon.L, RenderNpcAbilities = addon.RenderNpcAbilities}
+assert(loadfile("InstanceNpcDisplay.lua"))("ForeverNPCAbilities", closedAddon)
+assert(loadfile("DungeonWindow.lua"))("ForeverNPCAbilities", closedAddon)
+fireLogin()
+for _, frame in ipairs(frames) do
+    assert(frame.name ~= "ForeverNPCAbilitiesDungeonWindow")
+end
+assert(ForeverNPCAbilitiesDB.dungeonWindowOpen == false)
+
+closedAddon.ToggleDungeonWindow()
+runTimers()
+assert(ForeverNPCAbilitiesDB.dungeonWindowOpen == true)
+frames = {}
+ForeverNPCAbilitiesDB.dungeonLayout = "CLASSIC"
+local classicRestoredAddon = {L = addon.L, RenderNpcAbilities = addon.RenderNpcAbilities}
+assert(loadfile("InstanceNpcDisplay.lua"))("ForeverNPCAbilities", classicRestoredAddon)
+assert(loadfile("DungeonWindow.lua"))("ForeverNPCAbilities", classicRestoredAddon)
+fireLogin()
+runTimers()
+local classicRestoredTooltip
+for _, frame in ipairs(frames) do
+    if frame.name == "ForeverNPCAbilitiesDungeonTooltip" then classicRestoredTooltip = frame end
+end
+assert(classicRestoredTooltip and classicRestoredTooltip.lines[1] == "Oggleflint")
 
 frames = {}
 ForeverNPCAbilitiesDB.dungeonWindowPosition = {x = 0 / 0, y = 10}
 local invalidPositionAddon = {L = addon.L, RenderNpcAbilities = addon.RenderNpcAbilities}
+assert(loadfile("InstanceNpcDisplay.lua"))("ForeverNPCAbilities", invalidPositionAddon)
 assert(loadfile("DungeonWindow.lua"))("ForeverNPCAbilities", invalidPositionAddon)
 invalidPositionAddon.ToggleDungeonWindow()
+runTimers()
+fireLogin()
 for _, frame in ipairs(frames) do
     if frame.name == "ForeverNPCAbilitiesDungeonWindow" then
+        assert(frame:IsShown() and ForeverNPCAbilitiesDB.dungeonWindowOpen == true)
         assert(frame.point[1] == "CENTER" and frame.point[2] == nil)
     end
 end
@@ -386,8 +691,55 @@ end
 SlashCmdList.FNA(" options ")
 assert(optionsOpened)
 SlashCmdList.FNA("dungeon")
-assert(not window:IsShown())
+assert(not window:IsShown() and ForeverNPCAbilitiesDB.dungeonWindowOpen == false)
 SlashCmdList.FNA("dungeon")
-assert(window:IsShown())
+assert(window:IsShown() and ForeverNPCAbilitiesDB.dungeonWindowOpen == true)
+
+do
+    local function reloadWindow(open)
+        frames = {}
+        ForeverNPCAbilitiesDB.dungeonWindowOpen = open
+        local reloaded = {L = addon.L, RenderNpcAbilities = addon.RenderNpcAbilities}
+        assert(loadfile("InstanceNpcDisplay.lua"))("ForeverNPCAbilities", reloaded)
+        assert(loadfile("DungeonWindow.lua"))("ForeverNPCAbilities", reloaded)
+        fireLogin()
+        if not open then reloaded.ToggleDungeonWindow() end
+        runTimers()
+        local dropdown, mobList
+        for _, frame in ipairs(frames) do
+            if frame.name == "ForeverNPCAbilitiesInstanceDropdown" then dropdown = frame end
+            if frame.name == "ForeverNPCAbilitiesMobList" then mobList = frame end
+        end
+        return reloaded, dropdown, mobList
+    end
+
+    ForeverNPCAbilitiesDB.dungeonLayout = "LIST_TOOLTIP"
+    local first, dropdown = reloadWindow(false)
+    local entry = dropdown.entries[5]
+    assert(entry.value.name == "The Deadmines")
+    entry.setSelected(entry.value)
+    assert(ForeverNPCAbilitiesDB.dungeonSelectedInstance == "The Deadmines")
+    first.ToggleDungeonWindow()
+
+    local _, closedDropdown, closedList = reloadWindow(false)
+    assert(closedDropdown.text == closedDropdown.entries[5].text)
+    local foundDeadmines = false
+    for _, frame in ipairs(frames) do
+        if frame.parent == closedList.scrollChild and frame.npcIndex == 1 then
+            foundDeadmines = frame.label.text == "Rhahk'Zor"
+        end
+    end
+    assert(foundDeadmines)
+
+    local _, openDropdown = reloadWindow(true)
+    assert(openDropdown.text == openDropdown.entries[5].text)
+    local raid = openDropdown.entries[38]
+    raid.setSelected(raid.value)
+    local _, raidDropdown = reloadWindow(true)
+    assert(raidDropdown.text == raidDropdown.entries[38].text)
+    ForeverNPCAbilitiesDB.dungeonSelectedInstance = "Missing instance"
+    local _, fallbackDropdown = reloadWindow(true)
+    assert(fallbackDropdown.text == fallbackDropdown.entries[1].text)
+end
 
 print("Dungeon window tests passed.")

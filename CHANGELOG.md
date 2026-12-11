@@ -1,3 +1,15 @@
+## Version 1.10.0
+- Added an Instance window options page with a preview and dedicated appearance settings.
+- Added three mob-list layouts: hover for abilities, a separate ability panel, and click-to-expand abilities. The original layout is now called Single NPC selector. List and hover tooltip is the default.
+- Added options to show NPC portraits and difficulty-coloured levels in mob lists, with boss and elite indicators where available.
+- Added instance-only options to show NPC names and the "Known abilities" heading, and to display abilities without a tooltip frame.
+- Made the instance window resizable to a narrower width and improved mob-list colours and spacing.
+- The instance window now remembers its open state and selected dungeon or raid after reloading the UI.
+- Added Onyxia to the Onyxia's Lair roster using existing ability data.
+- Corrected Baroness Anastari's abilities to exclude spells cast by mind-controlled players.
+- Changed "Hide" checkboxes to "Show" checkboxes while preserving existing settings.
+- Updated German translations and clarified the minimap button tooltip.
+
 ## Version 1.9.1
 - Added a Hide minimap button checkbox to the options panel.
 - Added the option to hide ability icons in NPC tooltips.

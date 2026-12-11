@@ -593,6 +593,9 @@ local function refreshGameTooltip()
     if addon.RefreshDungeonWindow then
         addon.RefreshDungeonWindow()
     end
+    if addon.RefreshInstancePreview then
+        addon.RefreshInstancePreview()
+    end
     if not GameTooltip:IsShown() then
         return
     end
@@ -700,9 +703,10 @@ local function appendAbilities(tooltip, tooltipData)
     renderNpcAbilities(tooltip, npcID)
 end
 
-renderNpcAbilities = function(tooltip, npcID)
+renderNpcAbilities = function(tooltip, npcID, hideKnownAbilitiesLine)
     local knownAbilities = {}
     local knownNames = {}
+    local npcData = ForeverNPCAbilitiesNpcData and ForeverNPCAbilitiesNpcData[npcID]
     local function addKnownAbility(name, spellID, description, metadata)
         if type(name) ~= "string" or name == "" or isExcludedAbility(name, spellID) then
             return
@@ -773,7 +777,7 @@ renderNpcAbilities = function(tooltip, npcID)
     end
 
     local manualAbilities = addon.Abilities[npcID]
-    if type(manualAbilities) == "table" then
+    if type(manualAbilities) == "table" and not (npcData and npcData.only_listed_spells) then
         for _, ability in ipairs(manualAbilities) do
             if type(ability) == "table" then
                 addKnownAbility(ability.name, ability.spellID, ability.description, ability)
@@ -783,7 +787,6 @@ renderNpcAbilities = function(tooltip, npcID)
         end
     end
 
-    local npcData = ForeverNPCAbilitiesNpcData and ForeverNPCAbilitiesNpcData[npcID]
     local englishSpells = ForeverNPCAbilitiesSpellData and ForeverNPCAbilitiesSpellData.en
     if npcData and type(npcData.classic_spell_ids) == "table" and type(englishSpells) == "table" then
         for _, spellID in ipairs(npcData.classic_spell_ids) do
@@ -845,7 +848,7 @@ renderNpcAbilities = function(tooltip, npcID)
     local hasKnownAbilities = #knownAbilities > 0
 
     if hasKnownAbilities then
-        if not database.hideKnownAbilitiesLine then
+        if not database.hideKnownAbilitiesLine and not hideKnownAbilitiesLine then
             local detailsR, detailsG, detailsB = getAbilityColor("details")
             tooltip:AddLine(L["Known abilities:"], detailsR, detailsG, detailsB, true)
         end
@@ -856,7 +859,7 @@ renderNpcAbilities = function(tooltip, npcID)
     end
 
     local newObservedSpells = {}
-    if type(observedSpells) == "table" then
+    if type(observedSpells) == "table" and not (npcData and npcData.only_listed_spells) then
         for spellID, spellName in pairs(observedSpells) do
             local normalizedName = type(spellName) == "string" and string.lower(spellName)
             if normalizedName and spellName ~= ""
@@ -931,9 +934,9 @@ renderNpcAbilities = function(tooltip, npcID)
     return hasAbilities
 end
 
-function addon.RenderNpcAbilities(tooltip, npcID)
+function addon.RenderNpcAbilities(tooltip, npcID, hideKnownAbilitiesLine)
     hideAbilityIconBorders(tooltip)
-    return renderNpcAbilities(tooltip, npcID)
+    return renderNpcAbilities(tooltip, npcID, hideKnownAbilitiesLine)
 end
 
 if type(GameTooltip.GetPrimaryTooltipData) == "function"

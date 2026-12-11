@@ -2,7 +2,7 @@
 ## Title: Forever NPC Abilities
 ## Notes: Adds known NPC abilities to in-game tooltips.
 ## Notes-deDE: Fügt bekannte NSC-Fähigkeiten zu den Tooltips im Spiel hinzu.
-## Version: 1.9.1
+## Version: 1.10.0
 ## SavedVariables: ForeverNPCAbilitiesDB
 ## IconTexture: Interface\AddOns\ForeverNPCAbilities\icon.tga
 
@@ -16,8 +16,10 @@ Database/runtime/wago_extra_details.lua
 Database/runtime/EN_spell_descriptions.lua
 Database/runtime/DE_spell_descriptions.lua
 Database/runtime/npc_spells.lua
+Database/runtime/instance_npc_metadata.lua
 Commands.lua
 Core.lua
+InstanceNpcDisplay.lua
 Options.lua
 DungeonWindow.lua
 MinimapButton.lua

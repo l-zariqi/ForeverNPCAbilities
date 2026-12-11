@@ -40,7 +40,7 @@ Regenerate metadata with `python tools\build_localized_spell_metadata.py`; use `
 
 - `/fna status` reports whether the core and tooltip hook loaded.
 - `/fna debug` adds the hovered NPC ID and catalog counts to its tooltip. The setting is saved between sessions.
-- `/fna dungeon` opens or closes the standalone instance ability browser.
+- `/fna dungeon` opens or closes the standalone instance ability browser. Its open state and selected instance are restored after reloading the UI.
 - `/fna options` opens the addon settings.
 - If unit visibility is restricted, debug mode reports this and the addon skips its ability list for that tooltip.
 
