@@ -1,3 +1,8 @@
+## Version 1.9.1
+- Added a Hide minimap button checkbox to the options panel.
+- Added the option to hide ability icons in NPC tooltips.
+- Added the `/fna options` command.
+
 ## Version 1.9.0
 - Added a standalone "Instance Abilities" browser with a compact NPC roster and abilities for every Dungeon and Raid.
 - Added a minimap button: left-click opens the Instance Abilities window, right-click opens the options.

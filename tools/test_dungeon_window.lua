@@ -378,6 +378,13 @@ end
 SlashCmdList = {}
 DEFAULT_CHAT_FRAME = {AddMessage = function() end}
 assert(loadfile("Commands.lua"))("ForeverNPCAbilities", addon)
+local optionsOpened = false
+addon.OpenOptions = function()
+    optionsOpened = true
+    return true
+end
+SlashCmdList.FNA(" options ")
+assert(optionsOpened)
 SlashCmdList.FNA("dungeon")
 assert(not window:IsShown())
 SlashCmdList.FNA("dungeon")

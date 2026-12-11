@@ -330,6 +330,14 @@ hooks.OnTooltipSetUnit(GameTooltip)
 assert(hasLine("Imported description"))
 assert(hasLine("|TInterface\\Icons\\spell_fire_fire:16:16:0:0:64:64:4:60:4:60|t Imported"))
 assert(hasLine("Spell school: Fire/Nature"))
+ForeverNPCAbilitiesDB.hideAbilityIcons = true
+lines = {}
+assert(addon.RenderNpcAbilities(GameTooltip, 262397))
+assert(hasAbility("Imported"))
+for _, line in ipairs(lines) do
+    assert(not line:find("|T", 1, true), "ability icons should be hidden")
+end
+ForeverNPCAbilitiesDB.hideAbilityIcons = false
 ForeverNPCAbilitiesDB.details.spellSchool = false
 
 lines = {}

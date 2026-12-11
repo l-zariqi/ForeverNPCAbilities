@@ -249,6 +249,7 @@ YES, NO = "Yes", "No"
 
 local addonHotkeyMode
 local previewCalls = {}
+local minimapVisibilityUpdates = 0
 local addon = {
     AbilityIconBorderStyles = {
         NONE = {label = "None"},
@@ -256,6 +257,7 @@ local addon = {
     },
     AbilityIconBorderStyleOrder = {"NONE", "QUICKSLOT"},
     SetHotkeyMode = function(mode) addonHotkeyMode = mode end,
+    UpdateMinimapButtonVisibility = function() minimapVisibilityUpdates = minimapVisibilityUpdates + 1 end,
     RenderTooltipPreview = function(tooltip, keyActive, spell)
         previewCalls[#previewCalls + 1] = {tooltip = tooltip, keyActive = keyActive, spell = spell}
     end,
@@ -336,6 +338,8 @@ local friendly = findByText("Friendly units")
 local range = findByText("Show Range")
 local hideKnown = findByText('Hide the "Known abilities" line')
 local alwaysShowDescriptions = findByText("Always show ability descriptions")
+local hideMinimapButton = findByText("Hide minimap button")
+local hideAbilityIcons = findByText("Hide ability icons")
 local colorNames = findByText("Color ability names by dispel type")
 local previewKey = findByText("Preview description")
 local tooltipPreview = ForeverNPCAbilitiesOptionsPreview
@@ -349,8 +353,10 @@ assert(previewDropdown.Dropdown.entries[1].text == "Normal" and previewDropdown.
 for _, frame in ipairs(frames) do
     assert(not frame.Text or frame.Text.text ~= "Enable NPC ability tooltips")
 end
-assert(alwaysShowDescriptions.point[2] == hideKnown and alwaysShowDescriptions.point[3] == "BOTTOMLEFT")
 assert(colorNames.point[2] == alwaysShowDescriptions and colorNames.point[3] == "BOTTOMLEFT")
+assert(hideKnown.point[2] == colorNames and hideKnown.point[3] == "BOTTOMLEFT")
+assert(hideMinimapButton.point[2] == hideKnown and hideMinimapButton.point[3] == "BOTTOMLEFT")
+assert(hideAbilityIcons.point[2] == hideMinimapButton and hideAbilityIcons.point[3] == "BOTTOMLEFT")
 local slider = ForeverNPCAbilitiesIconSizeSlider
 local dungeonOpacitySlider = ForeverNPCAbilitiesDungeonOpacitySlider
 assert(dungeonOpacitySlider.minimum == 0 and dungeonOpacitySlider.maximum == 100)
@@ -562,6 +568,14 @@ local scrollFrame = titleUnderline.parent.parent
 scrollFrame.scripts.OnSizeChanged(scrollFrame, scrollFrame:GetWidth() + 100)
 assert(titleUnderline.width == initialUnderlineWidth + 100)
 assert(enemy.checked == true and friendly.checked == false and alwaysShowDescriptions.checked == false)
+assert(hideAbilityIcons.checked == false and ForeverNPCAbilitiesDB.hideAbilityIcons == false)
+assert(hideMinimapButton.checked == false and ForeverNPCAbilitiesDB.hideMinimapButton == false)
+hideMinimapButton:SetChecked(true)
+hideMinimapButton.scripts.OnClick(hideMinimapButton)
+assert(ForeverNPCAbilitiesDB.hideMinimapButton == true and minimapVisibilityUpdates == 1)
+hideMinimapButton:SetChecked(false)
+hideMinimapButton.scripts.OnClick(hideMinimapButton)
+assert(ForeverNPCAbilitiesDB.hideMinimapButton == false and minimapVisibilityUpdates == 2)
 local refreshedUnit
 GameTooltip.IsShown = function() return true end
 GameTooltip.GetUnit = function() return "Test NPC", "target" end
@@ -573,6 +587,13 @@ alwaysShowDescriptions.scripts.OnClick(alwaysShowDescriptions)
 assert(ForeverNPCAbilitiesDB.alwaysShowDescriptions == true)
 assert(refreshedUnit == "target")
 assert(#previewCalls > previousPreviewCount)
+refreshedUnit = nil
+hideAbilityIcons:SetChecked(true)
+hideAbilityIcons.scripts.OnClick(hideAbilityIcons)
+assert(ForeverNPCAbilitiesDB.hideAbilityIcons == true and refreshedUnit == "target")
+hideAbilityIcons:SetChecked(false)
+hideAbilityIcons.scripts.OnClick(hideAbilityIcons)
+assert(ForeverNPCAbilitiesDB.hideAbilityIcons == false)
 refreshedUnit = nil
 sortDropdown.NextButton.scripts.OnClick()
 assert(ForeverNPCAbilitiesDB.abilitySortOrder == "ALPHABETICAL" and refreshedUnit == "target")

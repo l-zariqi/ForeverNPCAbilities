@@ -1,6 +1,7 @@
 # Forever NPC Abilities
 
 Adds known NPC abilities to in-game tooltips, including icons and available details such as range, cast time, spell school, and dispel type.
+Ability icons can be hidden in the addon options.
 
 ![Tooltip abilities](https://media.forgecdn.net/attachments/2179/310/screenshot-2026-11-09-230918-png.png) ![Instance Abilities window](https://media.forgecdn.net/attachments/2373/674/screenshot-2026-12-10-190810-png.png)
 
@@ -40,6 +41,7 @@ Regenerate metadata with `python tools\build_localized_spell_metadata.py`; use `
 - `/fna status` reports whether the core and tooltip hook loaded.
 - `/fna debug` adds the hovered NPC ID and catalog counts to its tooltip. The setting is saved between sessions.
 - `/fna dungeon` opens or closes the standalone instance ability browser.
+- `/fna options` opens the addon settings.
 - If unit visibility is restricted, debug mode reports this and the addon skips its ability list for that tooltip.
 
 ## Contributors

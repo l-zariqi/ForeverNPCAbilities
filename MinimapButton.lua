@@ -21,6 +21,19 @@ local function updatePosition()
     button:SetPoint("CENTER", Minimap, "CENTER", math.cos(angle) * radius, math.sin(angle) * radius)
 end
 
+local function updateVisibility()
+    if not button then
+        return
+    end
+    if type(ForeverNPCAbilitiesDB) == "table" and ForeverNPCAbilitiesDB.hideMinimapButton == true then
+        button:Hide()
+    else
+        button:Show()
+    end
+end
+
+addon.UpdateMinimapButtonVisibility = updateVisibility
+
 local function updateAngleFromCursor()
     local scale = Minimap:GetEffectiveScale()
     local cursorX, cursorY = GetCursorPosition()
@@ -33,12 +46,8 @@ local function updateAngleFromCursor()
 end
 
 local function openOptions()
-    if Settings and type(Settings.OpenToCategory) == "function" and addon.OptionsCategory then
-        local id = addon.OptionsCategory.GetID and addon.OptionsCategory:GetID() or addon.OptionsCategory
-        Settings.OpenToCategory(id)
-    elseif type(InterfaceOptionsFrame_OpenToCategory) == "function" and addon.OptionsPanel then
-        InterfaceOptionsFrame_OpenToCategory(addon.OptionsPanel)
-        InterfaceOptionsFrame_OpenToCategory(addon.OptionsPanel)
+    if addon.OpenOptions then
+        addon.OpenOptions()
     end
 end
 
@@ -98,6 +107,7 @@ local function createButton()
     end)
 
     updatePosition()
+    updateVisibility()
 end
 
 local loader = CreateFrame("Frame")

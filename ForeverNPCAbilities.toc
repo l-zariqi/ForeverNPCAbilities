@@ -2,7 +2,7 @@
 ## Title: Forever NPC Abilities
 ## Notes: Adds known NPC abilities to in-game tooltips.
 ## Notes-deDE: Fügt bekannte NSC-Fähigkeiten zu den Tooltips im Spiel hinzu.
-## Version: 1.9.0
+## Version: 1.9.1
 ## SavedVariables: ForeverNPCAbilitiesDB
 ## IconTexture: Interface\AddOns\ForeverNPCAbilities\icon.tga
 

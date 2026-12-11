@@ -49,8 +49,9 @@ L["Forever NPC Abilities disabled."] = "Forever NPC Abilities deaktiviert."
 L["Forever NPC Abilities tooltip debug enabled; hover an NPC."] =
     "Forever NPC Abilities: Tooltip-Debug aktiviert; fahre mit der Maus über einen NPC."
 L["Forever NPC Abilities tooltip debug disabled."] = "Forever NPC Abilities: Tooltip-Debug deaktiviert."
-L["Forever NPC Abilities: use /fna status, /fna debug, /fna on, /fna off, /fna toggle, or /fna dungeon. Set the description key in the addon options."] =
-    "Forever NPC Abilities: /fna status, /fna debug, /fna on, /fna off, /fna toggle oder /fna dungeon. Die Beschreibungstaste legst du in den Addon-Optionen fest."
+L["Forever NPC Abilities: use /fna status, /fna debug, /fna on, /fna off, /fna toggle, /fna dungeon, or /fna options. Set the description key in the addon options."] =
+    "Forever NPC Abilities: /fna status, /fna debug, /fna on, /fna off, /fna toggle, /fna dungeon oder /fna options. Die Beschreibungstaste legst du in den Addon-Optionen fest."
+L["Forever NPC Abilities options could not be opened."] = "Die Optionen von Forever NPC Abilities konnten nicht geöffnet werden."
 
 -- Dungeon browser
 L["Instance Abilities"] = "Instanz-Fähigkeiten"
@@ -98,6 +99,11 @@ L["Forever NPC Abilities: could not assign that key."] = "Forever NPC Abilities:
 L["Always show ability descriptions"] = "Fähigkeitsbeschreibungen immer anzeigen"
 L["Show available ability descriptions without holding the description key."] =
     "Zeigt vorhandene Fähigkeitsbeschreibungen, ohne dass die Beschreibungstaste gedrückt werden muss."
+L["Hide minimap button"] = "Minikartenschaltfläche ausblenden"
+L["Hide the addon button on the minimap."] = "Blendet die Addon-Schaltfläche auf der Minikarte aus."
+L["Hide ability icons"] = "Fähigkeitssymbole ausblenden"
+L["Hide spell icons shown beside abilities in NPC tooltips."] =
+    "Blendet die Fähigkeitssymbole neben Fähigkeiten in NSC-Tooltips aus."
 L["Show abilities for"] = "Fähigkeiten anzeigen für"
 L["Enemy units"] = "Feindliche Einheiten"
 L["Show known abilities for hostile NPCs."] = "Zeigt bekannte Fähigkeiten feindlicher NPCs."

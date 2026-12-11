@@ -63,6 +63,12 @@ local function getDatabase()
     if type(ForeverNPCAbilitiesDB.alwaysShowDescriptions) ~= "boolean" then
         ForeverNPCAbilitiesDB.alwaysShowDescriptions = false
     end
+    if type(ForeverNPCAbilitiesDB.hideMinimapButton) ~= "boolean" then
+        ForeverNPCAbilitiesDB.hideMinimapButton = false
+    end
+    if type(ForeverNPCAbilitiesDB.hideAbilityIcons) ~= "boolean" then
+        ForeverNPCAbilitiesDB.hideAbilityIcons = false
+    end
     if type(ForeverNPCAbilitiesDB.showEnemyUnits) ~= "boolean" then
         ForeverNPCAbilitiesDB.showEnemyUnits = true
     end
@@ -693,21 +699,8 @@ for index, option in ipairs(detailOptions) do
     end)
 end
 
-local hideKnownAbilitiesLineCheck = CreateFrame("CheckButton", nil, contentPanel, "InterfaceOptionsCheckButtonTemplate")
-hideKnownAbilitiesLineCheck:SetPoint("TOPLEFT", detailLayoutDropdown, "BOTTOMLEFT", -8, -4 - #detailOptions * 28)
-hideKnownAbilitiesLineCheck.Text:SetText(L["Hide the \"Known abilities\" line"])
-hideKnownAbilitiesLineCheck.Text:SetTextColor(1, 1, 1)
-setOptionTooltip(hideKnownAbilitiesLineCheck, L["Hide the \"Known abilities\" line"], L["Hide the heading above cataloged abilities in unit tooltips."])
-hideKnownAbilitiesLineCheck:SetScript("OnShow", function(self)
-    self:SetChecked(getDatabase().hideKnownAbilitiesLine)
-end)
-hideKnownAbilitiesLineCheck:SetScript("OnClick", function(self)
-    getDatabase().hideKnownAbilitiesLine = self:GetChecked()
-    refreshCurrentTooltip()
-end)
-
 local alwaysShowDescriptionsCheck = CreateFrame("CheckButton", nil, contentPanel, "InterfaceOptionsCheckButtonTemplate")
-alwaysShowDescriptionsCheck:SetPoint("TOPLEFT", hideKnownAbilitiesLineCheck, "BOTTOMLEFT", 0, -4)
+alwaysShowDescriptionsCheck:SetPoint("TOPLEFT", detailLayoutDropdown, "BOTTOMLEFT", -8, -4 - #detailOptions * 28)
 alwaysShowDescriptionsCheck.Text:SetText(L["Always show ability descriptions"])
 alwaysShowDescriptionsCheck.Text:SetTextColor(1, 1, 1)
 setOptionTooltip(alwaysShowDescriptionsCheck, L["Always show ability descriptions"], L["Show available ability descriptions without holding the description key."])
@@ -744,6 +737,48 @@ for index, option in ipairs(appearanceOptions) do
     end)
     lastAppearanceCheck = checkbox
 end
+
+local hideKnownAbilitiesLineCheck = CreateFrame("CheckButton", nil, contentPanel, "InterfaceOptionsCheckButtonTemplate")
+hideKnownAbilitiesLineCheck:SetPoint("TOPLEFT", lastAppearanceCheck, "BOTTOMLEFT", 0, -4)
+hideKnownAbilitiesLineCheck.Text:SetText(L["Hide the \"Known abilities\" line"])
+hideKnownAbilitiesLineCheck.Text:SetTextColor(1, 1, 1)
+setOptionTooltip(hideKnownAbilitiesLineCheck, L["Hide the \"Known abilities\" line"], L["Hide the heading above cataloged abilities in unit tooltips."])
+hideKnownAbilitiesLineCheck:SetScript("OnShow", function(self)
+    self:SetChecked(getDatabase().hideKnownAbilitiesLine)
+end)
+hideKnownAbilitiesLineCheck:SetScript("OnClick", function(self)
+    getDatabase().hideKnownAbilitiesLine = self:GetChecked()
+    refreshCurrentTooltip()
+end)
+
+local hideMinimapButtonCheck = CreateFrame("CheckButton", nil, contentPanel, "InterfaceOptionsCheckButtonTemplate")
+hideMinimapButtonCheck:SetPoint("TOPLEFT", hideKnownAbilitiesLineCheck, "BOTTOMLEFT", 0, -4)
+hideMinimapButtonCheck.Text:SetText(L["Hide minimap button"])
+hideMinimapButtonCheck.Text:SetTextColor(1, 1, 1)
+setOptionTooltip(hideMinimapButtonCheck, L["Hide minimap button"], L["Hide the addon button on the minimap."])
+hideMinimapButtonCheck:SetScript("OnShow", function(self)
+    self:SetChecked(getDatabase().hideMinimapButton)
+end)
+hideMinimapButtonCheck:SetScript("OnClick", function(self)
+    getDatabase().hideMinimapButton = self:GetChecked()
+    if addon.UpdateMinimapButtonVisibility then
+        addon.UpdateMinimapButtonVisibility()
+    end
+end)
+
+local hideAbilityIconsCheck = CreateFrame("CheckButton", nil, contentPanel, "InterfaceOptionsCheckButtonTemplate")
+hideAbilityIconsCheck:SetPoint("TOPLEFT", hideMinimapButtonCheck, "BOTTOMLEFT", 0, -4)
+hideAbilityIconsCheck.Text:SetText(L["Hide ability icons"])
+hideAbilityIconsCheck.Text:SetTextColor(1, 1, 1)
+setOptionTooltip(hideAbilityIconsCheck, L["Hide ability icons"], L["Hide spell icons shown beside abilities in NPC tooltips."])
+hideAbilityIconsCheck:SetScript("OnShow", function(self)
+    self:SetChecked(getDatabase().hideAbilityIcons)
+end)
+hideAbilityIconsCheck:SetScript("OnClick", function(self)
+    getDatabase().hideAbilityIcons = self:GetChecked()
+    refreshCurrentTooltip()
+end)
+lastAppearanceCheck = hideAbilityIconsCheck
 
 local borderStyleLabel = contentPanel:CreateFontString(nil, "ARTWORK", "GameFontNormal")
 borderStyleLabel:SetPoint("TOPLEFT", lastAppearanceCheck, "BOTTOMLEFT", 0, -sectionSpacing)
@@ -1057,4 +1092,16 @@ end
 
 addon.OptionsPanel = optionsPanel
 addon.OptionsCategory = category
+function addon.OpenOptions()
+    if Settings and type(Settings.OpenToCategory) == "function" and addon.OptionsCategory then
+        local id = addon.OptionsCategory.GetID and addon.OptionsCategory:GetID() or addon.OptionsCategory
+        Settings.OpenToCategory(id)
+        return true
+    elseif type(InterfaceOptionsFrame_OpenToCategory) == "function" and addon.OptionsPanel then
+        InterfaceOptionsFrame_OpenToCategory(addon.OptionsPanel)
+        InterfaceOptionsFrame_OpenToCategory(addon.OptionsPanel)
+        return true
+    end
+    return false
+end
 end

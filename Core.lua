@@ -453,7 +453,9 @@ local function addAbilityLine(tooltip, ability, keyActive)
     end
     local iconSize = database.spellIconSize or defaultSpellIconSize
     iconSize = math.max(minimumSpellIconSize, math.min(maximumSpellIconSize, iconSize))
-    local icon = ability.texture and ("|T" .. tostring(ability.texture) .. ":" .. iconSize .. ":" .. iconSize .. ":0:0:64:64:4:60:4:60|t ") or ""
+    local icon = database.hideAbilityIcons ~= true and ability.texture
+        and ("|T" .. tostring(ability.texture) .. ":" .. iconSize .. ":" .. iconSize .. ":0:0:64:64:4:60:4:60|t ")
+        or ""
     local details = database.details
     local showDetails = database.detailDisplayMode == "ALWAYS"
         or (database.detailDisplayMode == "KEY" and keyActive)
@@ -1090,6 +1092,9 @@ eventFrame:SetScript("OnEvent", function(_, _, loadedAddon)
     end
     if type(database.hideKnownAbilitiesLine) ~= "boolean" then
         database.hideKnownAbilitiesLine = false
+    end
+    if type(database.hideAbilityIcons) ~= "boolean" then
+        database.hideAbilityIcons = false
     end
     if database.abilitySortOrder ~= "ALPHABETICAL" and database.abilitySortOrder ~= "ID" then
         database.abilitySortOrder = "DEFAULT"
