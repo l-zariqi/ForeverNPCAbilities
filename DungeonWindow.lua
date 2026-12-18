@@ -711,6 +711,12 @@ local drownedCityRoster = {
     {
         heading = "Bosses",
         npcs = {
+            {id = 258905, name = "Zul'Alai"},
+            {id = 258924, name = "Var'Taka"},
+            {id = 263886, name = "Primeval Elemental"},
+            {id = 260042, name = "Captain Dreadrise"},
+            {id = 260202, name = "Deathless Marrow"},
+            {id = 260243, name = "Min'loth the Serpent"},
             {id = 260468, name = "\"Pyromancer\" Braxton"},
             {id = 264172, name = "Umbra"},
             {id = 264177, name = "Gill"},
@@ -724,12 +730,10 @@ local drownedCityRoster = {
             {id = 258799, name = "Brinescale Explorer"},
             {id = 260096, name = "Brinescale Priestess"},
             {id = 258804, name = "Brinescale Sorceress"},
-            {id = 260042, name = "Captain Dreadrise"},
             {id = 258797, name = "Champion of the Deep"},
             {id = 258818, name = "Chasm Crawler"},
             {id = 260213, name = "Deathless Guardian"},
             {id = 268478, name = "Deathless Guardian"},
-            {id = 260202, name = "Deathless Marrow"},
             {id = 260214, name = "Deathless Sorcerer"},
             {id = 268476, name = "Deathless Sorcerer"},
             {id = 260205, name = "Deathless Watcher"},
@@ -737,9 +741,7 @@ local drownedCityRoster = {
             {id = 263229, name = "Drowned Spirit"},
             {id = 258897, name = "Makrura Snapper"},
             {id = 268462, name = "Mana-Rich Frenzy"},
-            {id = 260243, name = "Min'loth the Serpent"},
             {id = 268300, name = "Mindless Gorger"},
-            {id = 263886, name = "Primeval Elemental"},
             {id = 263196, name = "Profane Necromancer"},
             {id = 258792, name = "Risen Sentry"},
             {id = 258849, name = "Saltscale Muckdweller"},
@@ -748,9 +750,7 @@ local drownedCityRoster = {
             {id = 259987, name = "Saltseer Manhunter"},
             {id = 259979, name = "Saltseer Murderer"},
             {id = 263899, name = "Undying Offering"},
-            {id = 258924, name = "Var'Taka"},
             {id = 263742, name = "Zin'aka"},
-            {id = 258905, name = "Zul'Alai"},
         },
     },
 }
@@ -811,31 +811,31 @@ local kroldokStrongholdRoster = {
         heading = "Bosses",
         npcs = {
             {id = 262716, name = "Kroog"},
+            {id = 258966, name = "Slavecrusher Grox"},
+            {id = 258972, name = "Twilight Commander Zarmok"},
+            {id = 259281, name = "War Handler Ashka"},
+            {id = 258964, name = "Nar'gurk"},
+            {id = 264773, name = "Bossman Toof"},
+            {id = 258968, name = "Overlord Mugg"},
         },
     },
     {
         heading = "Trash mobs",
         npcs = {
-            {id = 264773, name = "Bossman Toof"},
             {id = 258687, name = "Krol'dok Brute"},
             {id = 257885, name = "Krol'dok Centurion"},
             {id = 257888, name = "Krol'dok Shaman"},
-            {id = 258964, name = "Nar'gurk"},
-            {id = 258968, name = "Overlord Mugg"},
             {id = 262065, name = "Riding Wolf"},
             {id = 258038, name = "Shadowhide Bully"},
             {id = 258040, name = "Shadowhide Curseweaver"},
-            {id = 258966, name = "Slavecrusher Grox"},
             {id = 259283, name = "Snarlfang"},
             {id = 259285, name = "Terrorhowl"},
             {id = 259256, name = "Tunk"},
-            {id = 258972, name = "Twilight Commander Zarmok"},
             {id = 258042, name = "Twilight Grunt"},
             {id = 258104, name = "Twilight Lieutenant"},
             {id = 258102, name = "Twilight Outrider"},
             {id = 262067, name = "Twilight Peon"},
             {id = 258100, name = "Twilight Warlock"},
-            {id = 259281, name = "War Handler Ashka"},
             {id = 268423, name = "Zalfan Moonshadow"},
         },
     },
@@ -1017,28 +1017,33 @@ local maraudonRoster = {
 -- NPC IDs from the Forever Alcaz Prison zone page; bosses from rank (no journal entry; rare elites).
 local alcazPrisonRoster = {
     {
+        heading = "Bosses",
+        npcs = {
+            {id = 255391, name = "Overseer Wrex"},
+            {id = 256236, name = "The Questioner"},
+            {id = 255997, name = "Tidemistress Ca'zass"},
+            {id = 257016, name = "Katerina the Cleaner"},
+            {id = 255702, name = "Blazeroar"},
+        },
+    },
+    {
         heading = "Trash mobs",
         npcs = {
             {id = 255262, name = "Alcaz Chaplain"},
             {id = 255377, name = "Alcaz Jailer"},
             {id = 271784, name = "Alcaz Jailer"},
             {id = 255369, name = "Arcane Servitor"},
-            {id = 255702, name = "Blazeroar"},
             {id = 260386, name = "Commander Folkar"},
             {id = 255309, name = "Defias Bounty Hunter"},
             {id = 255276, name = "Defias Mercenary"},
             {id = 271780, name = "Defias Mercenary"},
             {id = 255271, name = "Defias Truthfinder"},
             {id = 255367, name = "Frozen Servitor"},
-            {id = 257016, name = "Katerina the Cleaner"},
             {id = 255366, name = "Molten Servitor"},
-            {id = 255391, name = "Overseer Wrex"},
             {id = 255364, name = "Renegade Conjurer"},
             {id = 255267, name = "Slavering Hound"},
             {id = 255373, name = "Strashaz Enchantress"},
             {id = 255995, name = "Strashaz Soldier"},
-            {id = 256236, name = "The Questioner"},
-            {id = 255997, name = "Tidemistress Ca'zass"},
         },
     },
 }
@@ -1853,7 +1858,17 @@ local shapersTerraceRoster = {
     {
         heading = "Bosses",
         npcs = {
-            {id = 261993, name = "King Op"},
+            {id = 253201, name = "Titanosaur"},
+            {id = 261813, name = "Venomridge"},
+            {id = 261812, name = "Thunderhoof"},
+            {id = 262127, name = "Direhorn Matriarch"},
+            {id = 261974, name = "Cinder"},
+            {id = 262081, name = "Bolt"},
+            {id = 262297, name = "Snowtalon"},
+            {id = 253218, name = "Izha'Rel"},
+            {id = 261811, name = "Tor'Rel"},
+            {id = 261809, name = "Nanaya"},
+            {id = 272561, name = "Vitrix"},
         },
     },
     {
@@ -1879,9 +1894,7 @@ local shapersTerraceRoster = {
             {id = 262168, name = "Emerald Harvester"},
             {id = 262166, name = "Emerald Overgrowth"},
             {id = 261786, name = "Ironhide Ravasaur"},
-            {id = 253218, name = "Izha'Rel"},
             {id = 272318, name = "Living Blaze"},
-            {id = 261809, name = "Nanaya"},
             {id = 272321, name = "Noxious Flayer"},
             {id = 261785, name = "Plated Stegodon"},
             {id = 272320, name = "Purified Horror"},
@@ -1905,13 +1918,8 @@ local shapersTerraceRoster = {
             {id = 261782, name = "Tar Hunter"},
             {id = 261773, name = "Tar Lurker"},
             {id = 261779, name = "Tar Walker"},
-            {id = 261812, name = "Thunderhoof"},
             {id = 261783, name = "Thunderstomp Stegodon"},
-            {id = 253201, name = "Titanosaur"},
-            {id = 261811, name = "Tor'Rel"},
             {id = 261750, name = "Tyranosaur"},
-            {id = 261813, name = "Venomridge"},
-            {id = 272561, name = "Vitrix"},
         },
     },
 }
@@ -2204,6 +2212,202 @@ local onyxiasLairRoster = {
     },
 }
 
+local hyjalSummitRoster = {
+    {
+        heading = "Bosses",
+        npcs = {
+            {id = 249787, name = "Anara Chillwind"},
+            {id = 249790, name = "Bandalar, Summit Guardian"},
+            {id = 263564, name = "Time-Lost Battalion"},
+            {id = 250070, name = "Old Gloomlurker"},
+            {id = 250074, name = "Tracker Stillwind"},
+            {id = 250076, name = "Ancient of Decay"},
+            {id = 250077, name = "Kathris the Haunted"},
+            {id = 250078, name = "Nythus the Dreambound"},
+            {id = 250079, name = "The Wild King"},
+            {id = 250082, name = "Council of Thorns"},
+            {id = 250075, name = "Gharalis the Abyssal"},
+            {id = 253861, name = "Elder Minderel"},
+            {id = 257638, name = "Sylvestris Dusksong"},
+        },
+    },
+    {
+        heading = "Trash mobs",
+        npcs = {
+            {id = 8776, name = "Emerald Dragon Whelp"},
+            {id = 8836, name = "Battle Chicken"},
+            {id = 10718, name = "Shahram"},
+            {id = 11200, name = "Summoned Skeleton"},
+            {id = 11859, name = "Doomguard"},
+            {id = 12257, name = "Mechanical Yeti"},
+            {id = 12426, name = "Masterwork Target Dummy"},
+            {id = 15214, name = "Invisible Stalker"},
+            {id = 249823, name = "Treant"},
+            {id = 250073, name = "Ala'ro"},
+            {id = 250079, name = "Valdrus Blackthorne"},
+            {id = 250080, name = "Basaltus"},
+            {id = 250081, name = "Vaelorian"},
+            {id = 250083, name = "Lady Starsong"},
+            {id = 250084, name = "Baelin Ashleaf"},
+            {id = 250085, name = "Mave Whisperwind"},
+            {id = 253745, name = "Steelbark Ancient"},
+            {id = 254160, name = "Huntress Aelandra"},
+            {id = 254161, name = "Huntress Sylandris"},
+            {id = 254472, name = "Kathris"},
+            {id = 256461, name = "Hydra"},
+            {id = 256470, name = "Ancient Protector"},
+            {id = 256477, name = "Druid of the Talon"},
+            {id = 256478, name = "Druid of the Claw"},
+            {id = 256479, name = "Snow Giant"},
+            {id = 256480, name = "Mountain Giant"},
+            {id = 256481, name = "Blackthorne Sentinel"},
+            {id = 256490, name = "Blackthorne Huntress"},
+            {id = 256500, name = "Elder Shardtooth"},
+            {id = 256502, name = "Frostsaber"},
+            {id = 256503, name = "Elder Nightsaber"},
+            {id = 256506, name = "Blackthorne Ranger"},
+            {id = 256654, name = "Wild Spirit"},
+            {id = 256819, name = "Fragmented Soul"},
+            {id = 257210, name = "Crushing Bramble"},
+            {id = 257495, name = "Mist-Forgotten Horror"},
+            {id = 260779, name = "Ancient Protector"},
+            {id = 260786, name = "Stone Giant"},
+            {id = 260787, name = "Elder Frostsaber"},
+            {id = 261790, name = "Astraea"},
+            {id = 262443, name = "Underdusk Frenzy"},
+            {id = 262445, name = "Ancient Crocolisk"},
+            {id = 263294, name = "Priestess of the Moon"},
+            {id = 263298, name = "Dryad"},
+            {id = 263338, name = "Rotting Keeper"},
+            {id = 263407, name = "Spectral Mauler"},
+            {id = 263450, name = "Mistborn Ravager"},
+            {id = 264006, name = "Arcane Bloom Stalker"},
+            {id = 264133, name = "Huntress"},
+            {id = 264134, name = "Dryad"},
+            {id = 264135, name = "Druid of the Claw"},
+            {id = 264137, name = "Archer"},
+            {id = 264138, name = "Treant Sapling"},
+            {id = 264192, name = "Ghoul"},
+            {id = 264193, name = "Banshee"},
+            {id = 264850, name = "Hawk"},
+            {id = 265016, name = "Seeping Wretch"},
+            {id = 265018, name = "Sunless Atrocity"},
+            {id = 265113, name = "Foglurker"},
+            {id = 265236, name = "Freezing Trap"},
+            {id = 265265, name = "Howling Matriarch"},
+            {id = 265271, name = "Blackthorne Sentinel"},
+            {id = 265272, name = "Blackthorne Ranger"},
+            {id = 265462, name = "Umbral Void"},
+            {id = 265464, name = "Anara Chillwind"},
+            {id = 266025, name = "Rat Familiar"},
+            {id = 268677, name = "Skeleton"},
+            {id = 268744, name = "Frog Familiar"},
+            {id = 269795, name = "Deception"},
+            {id = 269862, name = "Onyxia Whelpling"},
+            {id = 270731, name = "Blackthorne Sentinel"},
+            {id = 270764, name = "Druid of the Talon"},
+            {id = 270765, name = "Druid of the Claw"},
+            {id = 272012, name = "Cat Familiar"},
+            {id = 274411, name = "Fungus"},
+            {id = 275929, name = "Treant"},
+            {id = 276773, name = "Crypt Fiend"},
+            {id = 276774, name = "Crypt Scarab"},
+            {id = 276781, name = "Abomination"},
+            {id = 276806, name = "Giant Infernal"},
+            {id = 277865, name = "Wind"},
+            {id = 278025, name = "Jereman"},
+        },
+    },
+}
+
+local theBarrowDeepsRoster = {
+    {
+        heading = "Bosses",
+        npcs = {
+            {id = 259867, name = "Chillhowl"},
+            {id = 259902, name = "Khalith the Dreadspinner"},
+            {id = 259907, name = "Amethrax"},
+            {id = 259905, name = "Ravus"},
+            {id = 259906, name = "Darlissa"},
+            {id = 259904, name = "Elder Tangleclaw"},
+            {id = 259866, name = "Well of Sorrow"},
+            {id = 259911, name = "Del'lynar Songwood"},
+            {id = 259912, name = "Sonya Darkhallow"},
+        },
+    },
+    {
+        heading = "Trash mobs",
+        npcs = {
+            {id = 8776, name = "Emerald Dragon Whelp"},
+            {id = 8836, name = "Battle Chicken"},
+            {id = 11200, name = "Summoned Skeleton"},
+            {id = 12257, name = "Mechanical Yeti"},
+            {id = 260151, name = "Hoarfrost Revenant"},
+            {id = 260152, name = "Frost Elemental"},
+            {id = 260154, name = "Frost Giant"},
+            {id = 260433, name = "Fungal Abomination"},
+            {id = 260451, name = "Forlorn Sentinel"},
+            {id = 260452, name = "Phantom Druid"},
+            {id = 260455, name = "Doomed Naturalist"},
+            {id = 260456, name = "Spectral Wildkin"},
+            {id = 260574, name = "Deathvenom Spiderling"},
+            {id = 260575, name = "Deathvenom Spider"},
+            {id = 261108, name = "Avatar of Vengeance"},
+            {id = 264530, name = "Spirit of Vengeance"},
+            {id = 264850, name = "Hawk"},
+            {id = 264891, name = "Corrupted Tear"},
+            {id = 265648, name = "Blistering Carbuncle"},
+            {id = 265694, name = "Deathvenom Crawler"},
+            {id = 265713, name = "Fungal Brute"},
+            {id = 265728, name = "Arcane Image"},
+            {id = 266586, name = "Deepfrost Weaver"},
+            {id = 266590, name = "Deepscar Yeti"},
+            {id = 266592, name = "Deepscar Wendigo"},
+            {id = 266595, name = "Deepscar Seer"},
+            {id = 266598, name = "Deepscar Brute"},
+            {id = 266605, name = "Deepfrost Matriarch"},
+            {id = 266607, name = "Deepfrost Spiderling"},
+            {id = 266749, name = "Ice Elemental"},
+            {id = 267527, name = "Blackmaw Totemic"},
+            {id = 267528, name = "Blackmaw Avenger"},
+            {id = 267530, name = "Blackmaw Augur"},
+            {id = 267531, name = "Blackmaw Defender"},
+            {id = 267532, name = "Blackmaw Shaman"},
+            {id = 267533, name = "Blackmaw Warrior"},
+            {id = 267535, name = "Blackmaw Ursa"},
+            {id = 267629, name = "Raging Rumbler"},
+            {id = 267799, name = "Blackmaw Hunter"},
+            {id = 267834, name = "Crystal Revenant"},
+            {id = 267967, name = "Vor'danaar Huntress"},
+            {id = 267968, name = "Vor'danaar Sentinel"},
+            {id = 267969, name = "Vor'danaar Priestess"},
+            {id = 267979, name = "Vor'danaar Sentry"},
+            {id = 268017, name = "Vor'danaar Wildkin"},
+            {id = 268252, name = "Nightsaber"},
+            {id = 268677, name = "Skeleton"},
+            {id = 269090, name = "Hungering Felhound"},
+            {id = 269795, name = "Deception"},
+            {id = 271308, name = "Broodweaver Arrax"},
+            {id = 271356, name = "Stone Giant"},
+            {id = 271381, name = "Rime Elemental"},
+            {id = 271405, name = "Legashi Spiritcaller"},
+            {id = 271408, name = "Fel Pollutant"},
+            {id = 271411, name = "Legashi Warlock"},
+            {id = 271412, name = "Legashi Slayer"},
+            {id = 271413, name = "Enslaved Felhunter"},
+            {id = 271418, name = "Fel Imp"},
+            {id = 271419, name = "Blackmaw Screecher"},
+            {id = 271484, name = "Guardian Effigy"},
+            {id = 271494, name = "Vor'danaar Jailer"},
+            {id = 272552, name = "Guardian Effigy"},
+            {id = 272553, name = "Guardian Effigy"},
+            {id = 273463, name = "Amethyst Wall"},
+            {id = 277690, name = "Ze'flaera"},
+            {id = 277691, name = "Oghma"},
+        },
+    },
+}
+
 -- Instance order and level ranges follow the in-game instance list.
 local instances = {
     {heading = "Dungeons", entries = {
@@ -2244,9 +2448,9 @@ local instances = {
         {name = "Stratholme - Undead", levels = "58 - 60", roster = stratholmeUndeadRoster},
     }},
     {heading = "Raids", entries = {
-        {name = "Mount Hyjal"},
-        {name = "Barrow Deeps"},
-        {name = "Onyxia's Lair", roster = onyxiasLairRoster},
+        {name = "Hyjal Summit", levels = "60", roster = hyjalSummitRoster},
+        {name = "Barrow Deeps", levels = "60", roster = theBarrowDeepsRoster},
+        {name = "Onyxia's Lair", levels = "60", roster = onyxiasLairRoster},
     }},
 }
 
@@ -2264,19 +2468,94 @@ local renderQueued = false
 local queueMobListLayout
 local npcs = {}
 
+addon.RefreshDungeonWindowNpcList = function()
+    if addon._refreshDungeonWindowNpcList then
+        addon._refreshDungeonWindowNpcList()
+    else
+        addon._refreshDungeonWindowNpcListPending = true
+    end
+end
+
+local function shouldShowNpc(npc)
+    local database = type(ForeverNPCAbilitiesDB) == "table" and ForeverNPCAbilitiesDB
+    if not database or database.dungeonShowNpcsWithNoAbilities ~= false then
+        return true
+    end
+    if addon.NpcHasAbilities then
+        return addon.NpcHasAbilities(npc.id)
+    end
+
+    local excludedSpellIDs = {
+        [1604] = true,
+        [26683] = true,
+        [43958] = true,
+        [1229451] = true,
+        [1229741] = true,
+        [1326064] = true,
+        [1327082] = true,
+    }
+    local function isExcludedAbility(name, spellID)
+        return excludedSpellIDs[tonumber(spellID)]
+            or (type(name) == "string" and string.lower(name) == "dazed")
+    end
+    local npcData = ForeverNPCAbilitiesNpcData and ForeverNPCAbilitiesNpcData[npc.id]
+    if not (npcData and npcData.only_listed_spells)
+        and type(addon.Abilities) == "table"
+        and type(addon.Abilities[npc.id]) == "table"
+    then
+        for _, ability in ipairs(addon.Abilities[npc.id]) do
+            local name = type(ability) == "table" and ability.name or ability
+            local spellID = type(ability) == "table" and ability.spellID or nil
+            if type(name) == "string" and name ~= "" and not isExcludedAbility(name, spellID) then
+                return true
+            end
+        end
+    end
+    if type(npcData) == "table" then
+        if type(npcData.classic_spell_ids) == "table" then
+            for _, spellID in ipairs(npcData.classic_spell_ids) do
+                if not isExcludedAbility(nil, spellID) then return true end
+            end
+        end
+        if type(npcData.sod_spell_ids) == "table" then
+            for _, spellID in ipairs(npcData.sod_spell_ids) do
+                if not isExcludedAbility(nil, spellID) then return true end
+            end
+        end
+    end
+    local learned = type(database) == "table"
+        and type(database.learned) == "table"
+        and database.learned[npc.id]
+    if not (npcData and npcData.only_listed_spells) and type(learned) == "table" then
+        for spellID, spellName in pairs(learned) do
+            if type(spellName) == "string" and spellName ~= ""
+                and not isExcludedAbility(spellName, spellID)
+            then
+                return true
+            end
+        end
+    end
+    return false
+end
+
 local function currentLayout()
     local layout = type(ForeverNPCAbilitiesDB) == "table" and ForeverNPCAbilitiesDB.dungeonLayout
-    if layout == "CLASSIC" or layout == "LIST_PANEL" or layout == "LIST_SELECT" then
+    if layout == "LIST_TOOLTIP" or layout == "LIST_SELECT" then
+        return "LIST_COMBINED"
+    end
+    if layout == "CLASSIC" or layout == "LIST_PANEL" or layout == "LIST_COMBINED" then
         return layout
     end
-    return "LIST_TOOLTIP"
+    return "LIST_COMBINED"
 end
 
 local function loadNpcs()
     npcs = {}
     for _, group in ipairs(selectedInstance.roster or {}) do
         for _, npc in ipairs(group.npcs) do
-            npcs[#npcs + 1] = npc
+            if shouldShowNpc(npc) then
+                npcs[#npcs + 1] = npc
+            end
         end
     end
 end
@@ -2306,11 +2585,45 @@ function addon.UpdateDungeonWindowAppearance()
     window.NineSlice:SetAlpha(opacity)
     window.ClosePanelButton:SetAlpha(opacity)
     abilityScroll.ScrollBar:SetAlpha(opacity)
-    abilityTooltip.NineSlice:SetAlpha(
-        type(ForeverNPCAbilitiesDB) == "table" and ForeverNPCAbilitiesDB.dungeonFramelessAbilities and 0 or 1
-    )
+    local showAbilitiesTooltipFrame = true
+    if type(ForeverNPCAbilitiesDB) == "table" then
+        if type(ForeverNPCAbilitiesDB.dungeonShowAbilitiesTooltipFrame) == "boolean" then
+            showAbilitiesTooltipFrame = ForeverNPCAbilitiesDB.dungeonShowAbilitiesTooltipFrame
+        elseif type(ForeverNPCAbilitiesDB.dungeonFramelessAbilities) == "boolean" then
+            showAbilitiesTooltipFrame = not ForeverNPCAbilitiesDB.dungeonFramelessAbilities
+        end
+    end
+    local abilityFrameAlpha = showAbilitiesTooltipFrame and 1 or 0
+    if abilityTooltip and abilityTooltip.NineSlice then
+        abilityTooltip.NineSlice:SetAlpha(abilityFrameAlpha)
+    end
+    if mobTooltip and mobTooltip.NineSlice then
+        mobTooltip.NineSlice:SetAlpha(abilityFrameAlpha)
+    end
+    for _, row in ipairs(mobRows) do
+        if row.abilityTooltip and row.abilityTooltip.NineSlice then
+            row.abilityTooltip.NineSlice:SetAlpha(abilityFrameAlpha)
+        end
+    end
     if mobScroll then
-        mobScroll.ScrollBar:SetAlpha(opacity)
+        if currentLayout() == "LIST_COMBINED" and not addon._dungeonWindowHovered then
+            mobScroll.ScrollBar:SetAlpha(0)
+        elseif currentLayout() == "LIST_COMBINED" then
+            mobScroll.ScrollBar:SetAlpha(opacity)
+        else
+            mobScroll.ScrollBar:SetAlpha(opacity)
+        end
+    end
+    if window.ForeverResizeControls then
+        for _, resizeControl in ipairs(window.ForeverResizeControls) do
+            if resizeControl.SetAlpha then
+                if currentLayout() == "LIST_COMBINED" then
+                    resizeControl:SetAlpha(addon._dungeonWindowHovered and 1 or 0)
+                else
+                    resizeControl:SetAlpha(1)
+                end
+            end
+        end
     end
 end
 
@@ -2357,6 +2670,17 @@ local function restorePosition()
     end
 end
 
+local function normalizeInstanceTooltipTitleFont(tooltip)
+    local tooltipName = tooltip and tooltip:GetName()
+    local title = tooltipName and _G[tooltipName .. "TextLeft1"]
+    if title and title.SetFontObject and _G.GameTooltipHeaderText then
+        title:SetFontObject(_G.GameTooltipHeaderText)
+    elseif title and title.SetFont and _G.GameTooltipHeaderText and _G.GameTooltipHeaderText.GetFont then
+        local font, size, flags = _G.GameTooltipHeaderText:GetFont()
+        if font then title:SetFont(font, size, flags) end
+    end
+end
+
 function addon.RenderInstanceNpc(tooltip, npc)
     tooltip:ClearLines()
     if not npc then
@@ -2365,6 +2689,7 @@ function addon.RenderInstanceNpc(tooltip, npc)
         local database = type(ForeverNPCAbilitiesDB) == "table" and ForeverNPCAbilitiesDB
         if not (database and database.dungeonHideNpcName) then
             tooltip:SetText(npc.name, 1, 0.82, 0)
+            normalizeInstanceTooltipTitleFont(tooltip)
         end
         if not addon.RenderNpcAbilities(tooltip, npc.id, database and database.dungeonHideKnownAbilitiesLine) then
             tooltip:AddLine(L["No abilities are available for this NPC."], 1, 1, 1, true)
@@ -2377,14 +2702,17 @@ local function renderSelectedNpc()
     if not window or not window:IsShown() or renderQueued then
         return
     end
-    if queueMobListLayout and currentLayout() == "LIST_SELECT" then
+    if queueMobListLayout and currentLayout() == "LIST_COMBINED" then
         queueMobListLayout()
-        return
     end
-    if currentLayout() == "LIST_TOOLTIP" then
+    if currentLayout() == "LIST_COMBINED" then
         if hoveredIndex and mobRows[hoveredIndex] then
-            mobTooltip:SetOwner(mobRows[hoveredIndex], "ANCHOR_RIGHT")
-            addon.RenderInstanceNpc(mobTooltip, npcs[hoveredIndex])
+            if not mobRows[hoveredIndex].expanded then
+                mobTooltip:SetOwner(mobRows[hoveredIndex], "ANCHOR_RIGHT")
+                addon.RenderInstanceNpc(mobTooltip, npcs[hoveredIndex])
+            else
+                mobTooltip:Hide()
+            end
         end
         return
     end
@@ -2427,11 +2755,11 @@ local function createWindow()
         for _, instance in ipairs(category.entries) do
             if instance.name == savedInstance then
                 selectedInstance = instance
-                loadNpcs()
                 break
             end
         end
     end
+    loadNpcs()
     window = CreateFrame("Frame", "ForeverNPCAbilitiesDungeonWindow", UIParent, "SettingsFrameTemplate")
     window:SetSize(savedSize())
     restorePosition()
@@ -2440,6 +2768,57 @@ local function createWindow()
     window:SetClampedToScreen(true)
     window:SetResizeBounds(minWidth, minHeight, UIParent:GetWidth(), UIParent:GetHeight())
     window:EnableMouse(true)
+    local resizeControls = {}
+    local seenResizeControls = {}
+    local function addResizeControl(control)
+        if control and control.SetAlpha and not seenResizeControls[control] then
+            seenResizeControls[control] = true
+            resizeControls[#resizeControls + 1] = control
+        end
+    end
+    for _, key in ipairs({
+        "ResizeButton", "ResizeButtonFrame", "ResizeGrip", "ResizeHandle",
+    }) do
+        addResizeControl(window[key])
+        if window.NineSlice then
+            addResizeControl(window.NineSlice[key])
+        end
+    end
+    local function collectResizeControls(container, depth)
+        if not container or depth > 4 then return end
+        if container.GetRegions then
+            local regions = {container:GetRegions()}
+            for _, region in ipairs(regions) do
+                local name = type(region.GetName) == "function" and region:GetName()
+                local lowerName = type(name) == "string" and string.lower(name) or ""
+                if lowerName:find("resize") or lowerName:find("grabber") or lowerName:find("resizegrip") then
+                    if not lowerName:find("bottomrightcorner") then
+                        addResizeControl(region)
+                    end
+                end
+            end
+        end
+        if container.GetChildren then
+            local children = {container:GetChildren()}
+            for _, child in ipairs(children) do
+                local name = type(child.GetName) == "function" and child:GetName()
+                local lowerName = type(name) == "string" and string.lower(name) or ""
+                if lowerName:find("resize") or lowerName:find("grabber") or lowerName:find("resizegrip") then
+                    if not lowerName:find("bottomrightcorner") then
+                        addResizeControl(child)
+                    end
+                end
+                collectResizeControls(child, depth + 1)
+            end
+        end
+    end
+    collectResizeControls(window, 0)
+    window.ForeverResizeControls = resizeControls
+    if window.NineSlice and window.NineSlice.BottomRightCorner
+        and window.NineSlice.BottomRightCorner.SetAlpha
+    then
+        window.NineSlice.BottomRightCorner:SetAlpha(1)
+    end
     window:RegisterForDrag("LeftButton")
     window:SetScript("OnDragStart", window.StartMoving)
     window:SetScript("OnDragStop", function(self)
@@ -2509,11 +2888,118 @@ local function createWindow()
     mobScroll:SetScript("OnMouseWheel", function(self, delta)
         self:SetVerticalScroll(math.max(0, math.min(self:GetVerticalScrollRange(), self:GetVerticalScroll() - delta * 32)))
     end)
-    local mobContent = CreateFrame("Frame", nil, mobScroll)
+    local mobListHint = window:CreateFontString(
+        "ForeverNPCAbilitiesMobListHint",
+        "ARTWORK",
+        "GameFontDisableSmall"
+    )
+    mobListHint:SetPoint("BOTTOMLEFT", 20, 8)
+    mobListHint:SetPoint("BOTTOMRIGHT", -30, 8)
+    mobListHint:SetJustifyH("CENTER")
+    mobListHint:SetText(L["Right-click: show abilities"])
+    mobListHint:Hide()
+    local mobListHintDismissed = false
+    local windowHovered = false
+    local mobListHintTimerGeneration = 0
+    local mobContent
+    local function setHoverAffordancesVisible(visible)
+        if window.ForeverResizeControls then
+            for _, resizeControl in ipairs(window.ForeverResizeControls) do
+                if resizeControl.SetAlpha then
+                    resizeControl:SetAlpha(visible and 1 or 0)
+                end
+            end
+        end
+        if mobScroll and mobScroll.ScrollBar and mobScroll.ScrollBar.SetAlpha then
+            mobScroll.ScrollBar:SetAlpha(visible and (type(ForeverNPCAbilitiesDB) == "table" and ForeverNPCAbilitiesDB.dungeonBackgroundOpacity or 100) / 100 or 0)
+        end
+    end
+    local function reclaimMobListHintSpace()
+        mobListHint:Hide()
+        mobListHint:SetAlpha(1)
+        mobScroll:ClearAllPoints()
+        mobScroll:SetPoint("TOPLEFT", 20, -69)
+        mobScroll:SetPoint("BOTTOMRIGHT", -30, 8)
+    end
+    local dismissMobListHint
+    local fadeMobListHint
+    local function showMobListHint()
+        if mobListHintDismissed or currentLayout() ~= "LIST_COMBINED" then
+            return
+        end
+        mobListHint:SetAlpha(1)
+        mobListHint:Show()
+        mobScroll:ClearAllPoints()
+        mobScroll:SetPoint("TOPLEFT", 20, -69)
+        mobScroll:SetPoint("BOTTOMRIGHT", -30, 28)
+        mobListHintTimerGeneration = mobListHintTimerGeneration + 1
+        local generation = mobListHintTimerGeneration
+        C_Timer.After(5, function()
+            if generation == mobListHintTimerGeneration and currentLayout() == "LIST_COMBINED" then
+                fadeMobListHint(generation)
+            end
+        end)
+    end
+    dismissMobListHint = function()
+        mobListHintDismissed = true
+        reclaimMobListHintSpace()
+    end
+    fadeMobListHint = function(generation)
+        if generation ~= mobListHintTimerGeneration or currentLayout() ~= "LIST_COMBINED" then
+            return
+        end
+        local alpha = mobListHint:GetAlpha() or 1
+        alpha = math.max(0, alpha - 0.1)
+        mobListHint:SetAlpha(alpha)
+        if alpha > 0 then
+            C_Timer.After(0.05, function()
+                fadeMobListHint(generation)
+            end)
+        else
+            dismissMobListHint()
+        end
+    end
+    window:SetScript("OnEnter", function()
+        addon._dungeonWindowHovered = true
+        windowHovered = true
+        if currentLayout() == "LIST_COMBINED" then
+            showMobListHint()
+            setHoverAffordancesVisible(true)
+        end
+    end)
+    window:SetScript("OnLeave", function()
+        C_Timer.After(0, function()
+            if not window:IsMouseOver() then
+                addon._dungeonWindowHovered = false
+                windowHovered = false
+                setHoverAffordancesVisible(false)
+            end
+        end)
+    end)
+    mobScroll.ScrollBar:SetScript("OnEnter", function()
+        addon._dungeonWindowHovered = true
+        windowHovered = true
+        setHoverAffordancesVisible(true)
+    end)
+    mobScroll.ScrollBar:SetScript("OnLeave", function()
+        addon._dungeonWindowHovered = false
+        windowHovered = false
+        C_Timer.After(0, function()
+            if window:IsMouseOver() then
+                addon._dungeonWindowHovered = true
+                windowHovered = true
+                setHoverAffordancesVisible(true)
+            else
+                setHoverAffordancesVisible(false)
+            end
+        end)
+    end)
+    setHoverAffordancesVisible(false)
+    mobContent = CreateFrame("Frame", nil, mobScroll)
     mobScroll:SetScrollChild(mobContent)
     mobScroll:SetScript("OnSizeChanged", function(_, width)
         mobContent:SetWidth(width)
-        if queueMobListLayout and currentLayout() == "LIST_SELECT" then
+        if queueMobListLayout and currentLayout() == "LIST_COMBINED" then
             queueMobListLayout()
         end
     end)
@@ -2532,33 +3018,42 @@ local function createWindow()
         mobListLayoutQueued = true
         C_Timer.After(0, function()
             mobListLayoutQueued = false
-            if not window:IsShown() or currentLayout() ~= "LIST_SELECT" then return end
+            if not window:IsShown() or currentLayout() ~= "LIST_COMBINED" then return end
             local width = mobScroll:GetWidth()
             if not width or width <= 0 then return end
-            local index, offset = 0, 0
-            for groupIndex, group in ipairs(selectedInstance.roster or {}) do
-                local heading = mobHeadings[groupIndex]
-                if groupIndex > 1 then offset = offset + 12 end
-                heading:ClearAllPoints()
-                heading:SetPoint("TOPLEFT", 0, -offset)
-                offset = offset + 22
+            local index, headingIndex, offset = 0, 0, 0
+            for _, group in ipairs(selectedInstance.roster or {}) do
+                local visibleNpcs = {}
                 for _, npc in ipairs(group.npcs) do
-                    index = index + 1
-                    local row = mobRows[index]
-                    row:ClearAllPoints()
-                    row:SetPoint("TOPLEFT", mobContent, "TOPLEFT", 0, -offset)
-                    row:SetPoint("TOPRIGHT", mobContent, "TOPRIGHT", 0, -offset)
+                    if shouldShowNpc(npc) then
+                        visibleNpcs[#visibleNpcs + 1] = npc
+                    end
+                end
+                if #visibleNpcs > 0 then
+                    headingIndex = headingIndex + 1
+                    local heading = mobHeadings[headingIndex]
+                    if headingIndex > 1 then offset = offset + 12 end
+                    heading:ClearAllPoints()
+                    heading:SetPoint("TOPLEFT", 0, -offset)
                     offset = offset + 22
-                    if row.expanded then
-                        local tooltip = row.abilityTooltip
-                        tooltip:SetOwner(mobContent, "ANCHOR_NONE")
-                        tooltip:SetFrameStrata(mobScroll:GetFrameStrata())
-                        tooltip:SetFrameLevel(mobScroll:GetFrameLevel() + 1)
-                        tooltip:ClearAllPoints()
-                        tooltip:SetPoint("TOPLEFT", mobContent, "TOPLEFT", 4, -offset)
-                        tooltip:SetWidth(math.max(1, width - 8))
-                        addon.RenderInstanceNpc(tooltip, npc)
-                        offset = offset + tooltip:GetHeight() + 4
+                    for _, npc in ipairs(visibleNpcs) do
+                        index = index + 1
+                        local row = mobRows[index]
+                        row:ClearAllPoints()
+                        row:SetPoint("TOPLEFT", mobContent, "TOPLEFT", 0, -offset)
+                        row:SetPoint("TOPRIGHT", mobContent, "TOPRIGHT", 0, -offset)
+                        offset = offset + 22
+                        if row.expanded then
+                            local tooltip = row.abilityTooltip
+                            tooltip:SetOwner(mobContent, "ANCHOR_NONE")
+                            tooltip:SetFrameStrata(mobScroll:GetFrameStrata())
+                            tooltip:SetFrameLevel(mobScroll:GetFrameLevel() + 1)
+                            tooltip:ClearAllPoints()
+                            tooltip:SetPoint("TOPLEFT", mobContent, "TOPLEFT", 4, -offset)
+                            tooltip:SetWidth(math.max(1, width - 8))
+                            addon.RenderInstanceNpc(tooltip, npc)
+                            offset = offset + tooltip:GetHeight() + 4
+                        end
                     end
                 end
             end
@@ -2588,6 +3083,15 @@ local function createWindow()
         for _, heading in ipairs(mobHeadings) do heading:Hide() end
         local index, headingIndex, offset = 0, 0, 0
         for _, group in ipairs(selectedInstance.roster or {}) do
+            local visibleNpcs = {}
+            for _, npc in ipairs(group.npcs) do
+                if shouldShowNpc(npc) then
+                    visibleNpcs[#visibleNpcs + 1] = npc
+                end
+            end
+            if #visibleNpcs == 0 then
+                -- Do not show an empty heading for a filtered NPC group.
+            else
             headingIndex = headingIndex + 1
             local heading = mobHeadings[headingIndex]
             if headingIndex > 1 then offset = offset + 12 end
@@ -2600,13 +3104,21 @@ local function createWindow()
             heading:SetText(L[group.heading])
             heading:Show()
             offset = offset + 22
-            for _, npc in ipairs(group.npcs) do
+            for _, npc in ipairs(visibleNpcs) do
                 index = index + 1
                 local row = mobRows[index]
                 if not row then
                     row = addon.CreateInstanceNpcRow(mobContent)
                     row:SetScript("OnEnter", function(self)
-                        if currentLayout() == "LIST_SELECT" then return end
+                        if currentLayout() == "LIST_COMBINED" then
+                            hoveredIndex = self.npcIndex
+                            if self.expanded then
+                                mobTooltip:Hide()
+                                return
+                            end
+                            renderSelectedNpc()
+                            return
+                        end
                         hoveredIndex = self.npcIndex
                         if currentLayout() == "LIST_PANEL" then
                             abilityScroll:SetVerticalScroll(0)
@@ -2614,7 +3126,11 @@ local function createWindow()
                         renderSelectedNpc()
                     end)
                     row:SetScript("OnLeave", function()
-                        if currentLayout() == "LIST_SELECT" then return end
+                        if currentLayout() == "LIST_COMBINED" then
+                            hoveredIndex = nil
+                            mobTooltip:Hide()
+                            return
+                        end
                         hoveredIndex = nil
                         mobTooltip:Hide()
                         if currentLayout() == "LIST_PANEL" then
@@ -2622,8 +3138,11 @@ local function createWindow()
                         end
                         renderSelectedNpc()
                     end)
-                    row:SetScript("OnClick", function(self)
-                        if currentLayout() == "LIST_SELECT" then
+                    row:SetScript("OnClick", function(self, button)
+                        if currentLayout() == "LIST_COMBINED" then
+                            if button ~= "RightButton" then
+                                return
+                            end
                             self.expanded = not self.expanded
                             if self.expanded and not self.abilityTooltip then
                                 self.abilityTooltip = CreateFrame(
@@ -2634,6 +3153,11 @@ local function createWindow()
                                 self.abilityTooltip:Hide()
                             elseif not self.expanded then
                                 self.abilityTooltip:Hide()
+                            end
+                            if self.expanded then
+                                mobTooltip:Hide()
+                            elseif hoveredIndex == self.npcIndex then
+                                renderSelectedNpc()
                             end
                             queueMobListLayout()
                             return
@@ -2655,6 +3179,7 @@ local function createWindow()
                 row:Show()
                 offset = offset + 22
             end
+            end
         end
         if index == 0 then emptyList:Show() else emptyList:Hide() end
         mobContent:SetHeight(math.max(44, offset))
@@ -2670,6 +3195,15 @@ local function createWindow()
         end
     end
 
+    addon._refreshDungeonWindowNpcList = function()
+        loadNpcs()
+        populateMobList()
+        if selectedIndex > #npcs then
+            selectedIndex = math.max(1, #npcs)
+        end
+        selector.Dropdown:GenerateMenu()
+        addon.UpdateDungeonWindowLayout()
+    end
     function addon.UpdateDungeonWindowLayout()
         queueRenderSelectedNpc()
         local layout = currentLayout()
@@ -2687,12 +3221,25 @@ local function createWindow()
             selector:Hide()
             mobScroll:SetPoint("TOPLEFT", 20, -69)
             if layout == "LIST_PANEL" then
+                mobListHint:Hide()
                 mobScroll:SetPoint("BOTTOMRIGHT", window, "BOTTOM", -12, 8)
                 abilityScroll:SetPoint("TOPLEFT", mobScroll, "TOPRIGHT", 30, 0)
                 abilityScroll:SetPoint("BOTTOMRIGHT", -30, 8)
                 abilityScroll:Show()
             else
-                mobScroll:SetPoint("BOTTOMRIGHT", -30, 8)
+                if layout == "LIST_COMBINED" then
+                    mobListHintDismissed = false
+                    if windowHovered then
+                        showMobListHint()
+                        setHoverAffordancesVisible(true)
+                    else
+                        reclaimMobListHintSpace()
+                    end
+                else
+                    mobScroll:SetPoint("BOTTOMRIGHT", -30, 8)
+                    mobListHint:Hide()
+                    mobListHintDismissed = true
+                end
                 abilityScroll:Hide()
             end
             mobScroll:Show()
@@ -2714,12 +3261,18 @@ local function createWindow()
         menu:SetScrollMode(360)
         local index = 0
         for _, group in ipairs(selectedInstance.roster or {}) do
-            menu:CreateTitle(L[group.heading])
+            local visibleHeading = false
             for _, npc in ipairs(group.npcs) do
-                index = index + 1
-                menu:CreateRadio(npc.name, function(value)
-                    return selectedIndex == value
-                end, selectNpc, index)
+                if shouldShowNpc(npc) then
+                    if not visibleHeading then
+                        menu:CreateTitle(L[group.heading])
+                        visibleHeading = true
+                    end
+                    index = index + 1
+                    menu:CreateRadio(npc.name, function(value)
+                        return selectedIndex == value
+                    end, selectNpc, index)
+                end
             end
         end
     end)
@@ -2744,8 +3297,16 @@ local function createWindow()
                 local label = "|cffffffff" .. L[instance.name] .. "|r"
                 if instance.levels then
                     local minLevel, maxLevel = instance.levels:match("^(%d+)%s*%-%s*(%d+)$")
-                    label = string.format("|cffffffff%s (|r|cff%s%s|r|cffffffff-|r|cff%s%s|r|cffffffff)|r",
-                        L[instance.name], difficultyColor(minLevel), minLevel, difficultyColor(maxLevel), maxLevel)
+                    if minLevel and maxLevel then
+                        label = string.format("|cffffffff%s (|r|cff%s%s|r|cffffffff-|r|cff%s%s|r|cffffffff)|r",
+                            L[instance.name], difficultyColor(minLevel), minLevel, difficultyColor(maxLevel), maxLevel)
+                    else
+                        local level = instance.levels:match("^(%d+)$")
+                        if level then
+                            label = string.format("|cffffffff%s (|r|cff%s%s|r|cffffffff)|r",
+                                L[instance.name], difficultyColor(level), level)
+                        end
+                    end
                 end
                 menu:CreateRadio(label, function(value)
                     return selectedInstance == value
@@ -2768,6 +3329,10 @@ local function createWindow()
     end)
     instanceDropdown:GenerateMenu()
     addon.UpdateDungeonWindowLayout()
+    if addon._refreshDungeonWindowNpcListPending then
+        addon._refreshDungeonWindowNpcListPending = nil
+        addon._refreshDungeonWindowNpcList()
+    end
     window:RegisterUnitEvent("UNIT_LEVEL", "player")
     window:SetScript("OnEvent", function()
         instanceDropdown:GenerateMenu()

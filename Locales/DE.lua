@@ -66,12 +66,12 @@ L["No NPCs available"] = "Keine NSC verfügbar"
 L["No NPCs have been added for this instance yet."] = "Für diese Instanz wurden noch keine NSC hinzugefügt."
 L["Select an NPC to view its abilities."] = "Wähle einen NSC, um seine Fähigkeiten anzuzeigen."
 L["No abilities are available for this NPC."] = "Für diesen NSC sind keine Fähigkeiten verfügbar."
+L["Right-click: show abilities"] = "Rechtsklick: Fähigkeiten anzeigen"
 L["Instance window"] = "Instanzfenster"
 L["Instance window layout"] = "Layout des Instanzfensters"
 L["Single NPC selector"] = "Einzel-NSC-Auswahl"
 L["List and ability panel"] = "Liste und Fähigkeitsbereich"
-L["List and hover tooltip"] = "Liste und Mouseover-Tooltip"
-L["List and select"] = "Liste mit Auswahl"
+L["List"] = "Liste"
 L["Show NPC portraits"] = "NSC-Porträts anzeigen"
 L["Show available NPC portraits in the instance mob lists."] =
     "Zeigt verfügbare NSC-Porträts in den Gegnerlisten des Instanzfensters an."
@@ -84,7 +84,7 @@ L["Show NPC names in tooltip above abilities in the instance window."] =
     "Zeigt den NSC-Namen über den Fähigkeiten im Instanzfenster an."
 L["Show the heading above cataloged abilities in the instance window."] =
     "Zeigt die Überschrift über bekannten Fähigkeiten im Instanzfenster an."
-L["Show abilities without a tooltip frame"] = "Fähigkeiten ohne Tooltip-Rahmen anzeigen"
+L["Show abilities tooltip frame"] = "Tooltip-Rahmen für Fähigkeiten anzeigen"
 L["Hide the ability tooltip border and background in the Single NPC selector and List and ability panel layouts."] =
     "Blendet Rahmen und Hintergrund des Fähigkeiten-Tooltips in den Layouts Einzel-NSC-Auswahl und Liste mit Fähigkeitsbereich aus."
 L["Choose how mobs and their abilities are displayed in the instance window."] =

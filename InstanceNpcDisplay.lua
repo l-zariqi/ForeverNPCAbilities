@@ -3,6 +3,7 @@ local _, addon = ...
 function addon.CreateInstanceNpcRow(parent)
     local row = CreateFrame("Button", nil, parent)
     row:SetHeight(22)
+    row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
     row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight")
 
     row.portrait = row:CreateTexture(nil, "ARTWORK")

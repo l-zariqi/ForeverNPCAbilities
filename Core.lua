@@ -179,8 +179,24 @@ local function addAbilityIconBorder(tooltip, lineIndex, iconSize, r, g, b, dispe
         border.texture:SetVertexColor(1, 1, 1)
     end
     border:ClearAllPoints()
-    border:SetPoint("TOPLEFT", line, "TOPLEFT")
+    border:SetPoint("TOPLEFT", line, "TOPLEFT", 0, 0)
     border:Show()
+end
+
+local function normalizeTooltipLineFont(tooltip, lineIndex)
+    local tooltipName = tooltip:GetName()
+    local line = tooltipName and _G[tooltipName .. "TextLeft" .. lineIndex]
+    if not line then
+        return
+    end
+    if line.SetFontObject and _G.GameTooltipText then
+        line:SetFontObject(_G.GameTooltipText)
+    elseif line.SetFont and _G.GameTooltipText and _G.GameTooltipText.GetFont then
+        local font, size, flags = _G.GameTooltipText:GetFont()
+        if font then
+            line:SetFont(font, size, flags)
+        end
+    end
 end
 
 if GameTooltip:HasScript("OnHide") then
@@ -520,6 +536,7 @@ local function addAbilityLine(tooltip, ability, keyActive)
             )
     end
     tooltip:AddLine(nameText, nameR, nameG, nameB, true)
+    normalizeTooltipLineFont(tooltip, tooltip:NumLines())
     if icon ~= "" and database.abilityIconBorderStyle ~= "NONE" then
         addAbilityIconBorder(
             tooltip,
@@ -533,6 +550,7 @@ local function addAbilityLine(tooltip, ability, keyActive)
     end
     for _, detail in ipairs(underneathDetails) do
         tooltip:AddLine(detail, detailR, detailG, detailB, true)
+        normalizeTooltipLineFont(tooltip, tooltip:NumLines())
     end
     local descriptionR, descriptionG, descriptionB = getAbilityColor("description")
     if (database.alwaysShowDescriptions or keyActive)
@@ -540,6 +558,7 @@ local function addAbilityLine(tooltip, ability, keyActive)
         and ability.description ~= ""
     then
         tooltip:AddLine(ability.description, descriptionR, descriptionG, descriptionB, true)
+        normalizeTooltipLineFont(tooltip, tooltip:NumLines())
     end
 end
 
@@ -552,6 +571,7 @@ local function addDescriptionKeyHint(tooltip, keyActive)
         and not keyActive and getDescriptionKeyLabel()
     if descriptionKey then
         tooltip:AddLine(string.format(L["(%s for details)"], descriptionKey), 0.8, 0.8, 0.8, true)
+        normalizeTooltipLineFont(tooltip, tooltip:NumLines())
     end
 end
 
@@ -704,6 +724,11 @@ local function appendAbilities(tooltip, tooltipData)
 end
 
 renderNpcAbilities = function(tooltip, npcID, hideKnownAbilitiesLine)
+    database = type(database) == "table" and database
+        or (type(ForeverNPCAbilitiesDB) == "table" and ForeverNPCAbilitiesDB)
+    if type(database) ~= "table" then
+        database = {}
+    end
     local knownAbilities = {}
     local knownNames = {}
     local npcData = ForeverNPCAbilitiesNpcData and ForeverNPCAbilitiesNpcData[npcID]
@@ -851,6 +876,7 @@ renderNpcAbilities = function(tooltip, npcID, hideKnownAbilitiesLine)
         if not database.hideKnownAbilitiesLine and not hideKnownAbilitiesLine then
             local detailsR, detailsG, detailsB = getAbilityColor("details")
             tooltip:AddLine(L["Known abilities:"], detailsR, detailsG, detailsB, true)
+            normalizeTooltipLineFont(tooltip, tooltip:NumLines())
         end
         for _, ability in ipairs(knownAbilities) do
             addAbilityLine(tooltip, ability)
@@ -918,6 +944,7 @@ renderNpcAbilities = function(tooltip, npcID, hideKnownAbilitiesLine)
             end)
         end
         tooltip:AddLine(L["Observed in combat"], 1, 0.82, 0)
+        normalizeTooltipLineFont(tooltip, tooltip:NumLines())
         for _, ability in ipairs(newObservedSpells) do
             addAbilityLine(tooltip, ability)
         end
@@ -937,6 +964,53 @@ end
 function addon.RenderNpcAbilities(tooltip, npcID, hideKnownAbilitiesLine)
     hideAbilityIconBorders(tooltip)
     return renderNpcAbilities(tooltip, npcID, hideKnownAbilitiesLine)
+end
+
+function addon.NpcHasAbilities(npcID)
+    local npcData = ForeverNPCAbilitiesNpcData and ForeverNPCAbilitiesNpcData[npcID]
+    if not (npcData and npcData.only_listed_spells)
+        and type(addon.Abilities) == "table"
+        and type(addon.Abilities[npcID]) == "table"
+    then
+        for _, ability in ipairs(addon.Abilities[npcID]) do
+            local name = type(ability) == "table" and ability.name or ability
+            local spellID = type(ability) == "table" and ability.spellID or nil
+            if type(name) == "string" and name ~= "" and not isExcludedAbility(name, spellID) then
+                return true
+            end
+        end
+    end
+
+    if type(npcData) == "table" then
+        if type(npcData.classic_spell_ids) == "table" then
+            for _, spellID in ipairs(npcData.classic_spell_ids) do
+                if not isExcludedAbility(nil, spellID) then
+                    return true
+                end
+            end
+        end
+        if type(npcData.sod_spell_ids) == "table" then
+            for _, spellID in ipairs(npcData.sod_spell_ids) do
+                if not isExcludedAbility(nil, spellID) then
+                    return true
+                end
+            end
+        end
+    end
+
+    local learned = type(ForeverNPCAbilitiesDB) == "table"
+        and type(ForeverNPCAbilitiesDB.learned) == "table"
+        and ForeverNPCAbilitiesDB.learned[npcID]
+    if not (npcData and npcData.only_listed_spells) and type(learned) == "table" then
+        for spellID, spellName in pairs(learned) do
+            if type(spellName) == "string" and spellName ~= ""
+                and not isExcludedAbility(spellName, spellID)
+            then
+                return true
+            end
+        end
+    end
+    return false
 end
 
 if type(GameTooltip.GetPrimaryTooltipData) == "function"

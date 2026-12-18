@@ -490,6 +490,7 @@ hooks.OnTooltipSetUnit(GameTooltip)
 assert(not hasLine("Known abilities:"))
 assert(not hasLine("Observed in combat"))
 assert(not hasLine("Dazed"))
+assert(not addon.NpcHasAbilities(42))
 
 local preview = {lines = {}}
 function preview:ClearLines() self.lines = {} end

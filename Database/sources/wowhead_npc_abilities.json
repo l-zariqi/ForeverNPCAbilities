@@ -33454,6 +33454,10 @@
     {
       "name": "Target Dummy Spawn Effect",
       "spellID": 4507
+    },
+    {
+      "name": "Lunar Guidance",
+      "spellID": 1289135
     }
   ],
   "11197": [
@@ -115762,6 +115766,3004 @@
     {
       "name": "Debilitate",
       "spellID": 1240750
+    }
+  ],
+  "273982": [
+    {
+      "name": "[DNT] Herb Event",
+      "spellID": 1314174
+    }
+  ],
+  "276781": [
+    {
+      "name": "Disease Cloud",
+      "spellID": 1321936
+    },
+    {
+      "name": "Disease Cloud",
+      "spellID": 1321937
+    },
+    {
+      "name": "Knockdown",
+      "spellID": 1321938
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "250073": [
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    }
+  ],
+  "249787": [
+    {
+      "name": "Lunar Fire",
+      "spellID": 1270650
+    },
+    {
+      "name": "Umbral Fire",
+      "spellID": 1270651
+    },
+    {
+      "name": "Lunar Expulsion",
+      "spellID": 1270830
+    },
+    {
+      "name": "Umbral Expulsion",
+      "spellID": 1271008
+    },
+    {
+      "name": "Umbral Venting",
+      "spellID": 1271047
+    },
+    {
+      "name": "Lunar Venting",
+      "spellID": 1271100
+    },
+    {
+      "name": "Lunar Mark",
+      "spellID": 1271351
+    },
+    {
+      "name": "Umbral Mark",
+      "spellID": 1271352
+    },
+    {
+      "name": "Astral Bulwark",
+      "spellID": 1271632
+    },
+    {
+      "name": "Starfall",
+      "spellID": 1286114
+    },
+    {
+      "name": "Lunar Cascade",
+      "spellID": 1288388
+    },
+    {
+      "name": "Singularity",
+      "spellID": 1293989
+    },
+    {
+      "name": "Singularity",
+      "spellID": 1293991
+    },
+    {
+      "name": "Starfall",
+      "spellID": 1294728
+    },
+    {
+      "name": "Lunar Cascade",
+      "spellID": 1294848
+    },
+    {
+      "name": "Gravity Well",
+      "spellID": 1294928
+    }
+  ],
+  "265464": [
+    {
+      "name": "Collapsing Star",
+      "spellID": 1271357
+    },
+    {
+      "name": "Collapsing Star",
+      "spellID": 1271414
+    }
+  ],
+  "262445": [
+    {
+      "name": "Tendon Rip",
+      "spellID": 3604
+    },
+    {
+      "name": "Rend",
+      "spellID": 13445
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "250076": [
+    {
+      "name": "Putrid Strike",
+      "spellID": 1258277
+    },
+    {
+      "name": "Rotting Breath",
+      "spellID": 1258572
+    },
+    {
+      "name": "Mycosis",
+      "spellID": 1258747
+    },
+    {
+      "name": "Putrefaction",
+      "spellID": 1258974
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317271
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317272
+    }
+  ],
+  "256470": [
+    {
+      "name": "War Stomp",
+      "spellID": 45
+    },
+    {
+      "name": "Entangling Roots",
+      "spellID": 11922
+    }
+  ],
+  "260779": [
+    {
+      "name": "Cleave",
+      "spellID": 19632
+    },
+    {
+      "name": "Sweeping Slam",
+      "spellID": 25322
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 1323209
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    },
+    {
+      "name": "Deep Wound",
+      "spellID": 412613
+    }
+  ],
+  "264006": [
+    {
+      "name": "Arcane Bloom",
+      "spellID": 1291145
+    }
+  ],
+  "264137": [
+    {
+      "name": "Time-Lost Arrow",
+      "spellID": 1294122
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317272
+    }
+  ],
+  "261790": [
+    {
+      "name": "Arcane Bloom",
+      "spellID": 1291143
+    },
+    {
+      "name": "Phasic Rend",
+      "spellID": 1291146
+    },
+    {
+      "name": "Prismatic Aegis",
+      "spellID": 1291148
+    },
+    {
+      "name": "Prismatic Aegis",
+      "spellID": 1291149
+    },
+    {
+      "name": "Prismatic Aegis",
+      "spellID": 1291152
+    },
+    {
+      "name": "Arcane Bloom",
+      "spellID": 1313321
+    },
+    {
+      "name": "Arcane Bloom",
+      "spellID": 1313330
+    }
+  ],
+  "250084": [
+    {
+      "name": "Lunar Guidance",
+      "spellID": 1289135
+    },
+    {
+      "name": "Dire Cat Form",
+      "spellID": 1289136
+    },
+    {
+      "name": "Dire Bear Form",
+      "spellID": 1289137
+    },
+    {
+      "name": "Savage Guidance",
+      "spellID": 1289138
+    },
+    {
+      "name": "Rake",
+      "spellID": 1289140
+    },
+    {
+      "name": "Rip",
+      "spellID": 1289141
+    },
+    {
+      "name": "Ferocious Bite",
+      "spellID": 1289142
+    },
+    {
+      "name": "Stun",
+      "spellID": 1289143
+    },
+    {
+      "name": "Maul",
+      "spellID": 1289144
+    },
+    {
+      "name": "Empowering Roar",
+      "spellID": 1289145
+    },
+    {
+      "name": "Tiger's Fury",
+      "spellID": 1289238
+    }
+  ],
+  "249790": [
+    {
+      "name": "Force of Nature",
+      "spellID": 1250316
+    },
+    {
+      "name": "Force of Nature",
+      "spellID": 1250320
+    },
+    {
+      "name": "Entangling Roots",
+      "spellID": 1250381
+    },
+    {
+      "name": "Heaven's Wrath",
+      "spellID": 1250387
+    },
+    {
+      "name": "Heaven's Wrath",
+      "spellID": 1250396
+    },
+    {
+      "name": "Wild Slash",
+      "spellID": 1250494
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317271
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317272
+    },
+    {
+      "name": "Thorns Aura",
+      "spellID": 1330887
+    },
+    {
+      "name": "Summon Player",
+      "spellID": 25104
+    }
+  ],
+  "264193": [
+    {
+      "name": "Banshee Curse",
+      "spellID": 1321914
+    },
+    {
+      "name": "Anti-Magic Shell",
+      "spellID": 1321919
+    },
+    {
+      "name": "Banshee Wail",
+      "spellID": 1321922
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "250080": [
+    {
+      "name": "Boulder Toss",
+      "spellID": 1291080
+    },
+    {
+      "name": "Boulder Toss",
+      "spellID": 1291082
+    },
+    {
+      "name": "Boulder Toss",
+      "spellID": 1291084
+    },
+    {
+      "name": "Avalanche Wave",
+      "spellID": 1291107
+    },
+    {
+      "name": "Avalanche Wave",
+      "spellID": 1291138
+    },
+    {
+      "name": "Avalanche Wave",
+      "spellID": 1291139
+    },
+    {
+      "name": "Curse of the Mountain",
+      "spellID": 1313152
+    },
+    {
+      "name": "Curse of the Mountain",
+      "spellID": 1313153
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317271
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317272
+    }
+  ],
+  "8836": [
+    {
+      "name": "Chicken Fury",
+      "spellID": 13168
+    },
+    {
+      "name": "Battle Squawk",
+      "spellID": 23060
+    },
+    {
+      "name": "Lunar Guidance",
+      "spellID": 1289135
+    },
+    {
+      "name": "Savage Guidance",
+      "spellID": 1289139
+    },
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    }
+  ],
+  "256490": [
+    {
+      "name": "Deep Wound",
+      "spellID": 412613
+    },
+    {
+      "name": "Glaive",
+      "spellID": 1289449
+    },
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "256506": [
+    {
+      "name": "Multi-Shot",
+      "spellID": 21390
+    },
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    },
+    {
+      "name": "Rain of Arrows",
+      "spellID": 1323243
+    },
+    {
+      "name": "Shoot",
+      "spellID": 1323246
+    }
+  ],
+  "265272": [
+    {
+      "name": "Multi-Shot",
+      "spellID": 21390
+    },
+    {
+      "name": "Rain of Arrows",
+      "spellID": 1323243
+    },
+    {
+      "name": "Shoot",
+      "spellID": 1323246
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    },
+    {
+      "name": "Deep Wound",
+      "spellID": 412613
+    }
+  ],
+  "256481": [
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "265271": [
+    {
+      "name": "Shadowmeld",
+      "spellID": 1294462
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "270731": [
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    },
+    {
+      "name": "Crystallize",
+      "spellID": 1315286
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317271
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317272
+    }
+  ],
+  "272012": [
+    {
+      "name": "Lunar Guidance",
+      "spellID": 1289135
+    },
+    {
+      "name": "Savage Guidance",
+      "spellID": 1289139
+    },
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    }
+  ],
+  "257210": [
+    {
+      "name": "Crushing Embrace",
+      "spellID": 1331365
+    },
+    {
+      "name": "Crushing Embrace",
+      "spellID": 1334278
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317272
+    }
+  ],
+  "276773": [
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "276774": [
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "269795": [
+    {
+      "name": "Deceived",
+      "spellID": 1305422
+    }
+  ],
+  "11859": [
+    {
+      "name": "Cripple",
+      "spellID": 89
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 19474
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 19482
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 1282381
+    },
+    {
+      "name": "Cripple",
+      "spellID": 11443
+    },
+    {
+      "name": "Cripple",
+      "spellID": 12552
+    },
+    {
+      "name": "Cripple",
+      "spellID": 18381
+    },
+    {
+      "name": "Cripple",
+      "spellID": 20812
+    },
+    {
+      "name": "Cripple",
+      "spellID": 29212
+    },
+    {
+      "name": "Cripple",
+      "spellID": 402808
+    },
+    {
+      "name": "Cripple",
+      "spellID": 1238366
+    },
+    {
+      "name": "Cripple",
+      "spellID": 1239241
+    },
+    {
+      "name": "Cripple",
+      "spellID": 1250426
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 4629
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 5740
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 6219
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 11677
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 11678
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 11990
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 16005
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 19717
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 20754
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 24669
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 28794
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 365100
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 365128
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 365188
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 365196
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 369330
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 460692
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 460698
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 460699
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 460700
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 469990
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 1213451
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 1282380
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 1282383
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 1282384
+    },
+    {
+      "name": "Rain of Fire",
+      "spellID": 1282385
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 45
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 11876
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 15593
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 16727
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 16740
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 20549
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 24375
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 25188
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 27758
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 28125
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 28725
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 448707
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 470031
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 1222567
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 1223459
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 1283425
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 1300625
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 1323209
+    }
+  ],
+  "256478": [
+    {
+      "name": "Deep Wound",
+      "spellID": 412613
+    },
+    {
+      "name": "Bear Form",
+      "spellID": 1289546
+    },
+    {
+      "name": "Roar",
+      "spellID": 1289610
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317271
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317272
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "264135": [
+    {
+      "name": "Bear Form",
+      "spellID": 1294092
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "270765": [
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    },
+    {
+      "name": "Berserk",
+      "spellID": 1331089
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "256477": [
+    {
+      "name": "Faerie Fire",
+      "spellID": 1289452
+    },
+    {
+      "name": "Wrath",
+      "spellID": 1331071
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "270764": [
+    {
+      "name": "Faerie Fire",
+      "spellID": 1289452
+    },
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    },
+    {
+      "name": "Debilitate",
+      "spellID": 1307882
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "263298": [
+    {
+      "name": "Faerie Fire",
+      "spellID": 1289452
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317271
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317272
+    },
+    {
+      "name": "Wrath",
+      "spellID": 1331071
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "264134": [
+    {
+      "name": "Poison Spear",
+      "spellID": 1294189
+    },
+    {
+      "name": "Slow Poison",
+      "spellID": 1294208
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "260787": [
+    {
+      "name": "Thrash",
+      "spellID": 3391
+    },
+    {
+      "name": "Rend",
+      "spellID": 13445
+    },
+    {
+      "name": "Cleave",
+      "spellID": 19632
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "253861": [
+    {
+      "name": "Prismatic Affliction",
+      "spellID": 1286043
+    },
+    {
+      "name": "Debilitate",
+      "spellID": 1288447
+    },
+    {
+      "name": "Thorns Aura",
+      "spellID": 1288548
+    },
+    {
+      "name": "Enfeeble",
+      "spellID": 1288558
+    },
+    {
+      "name": "Bloom",
+      "spellID": 1288559
+    },
+    {
+      "name": "Wither",
+      "spellID": 1288560
+    },
+    {
+      "name": "Faerie Fire",
+      "spellID": 1288561
+    },
+    {
+      "name": "Cyclone",
+      "spellID": 1289916
+    },
+    {
+      "name": "Cyclonic Winds",
+      "spellID": 1289941
+    },
+    {
+      "name": "Enfeeble",
+      "spellID": 1290040
+    },
+    {
+      "name": "Debilitate",
+      "spellID": 1293874
+    },
+    {
+      "name": "Crystallize",
+      "spellID": 1293889
+    },
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317271
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317272
+    },
+    {
+      "name": "Moonfire",
+      "spellID": 1331079
+    }
+  ],
+  "256503": [
+    {
+      "name": "Exploit Weakness",
+      "spellID": 8355
+    },
+    {
+      "name": "Rake",
+      "spellID": 24332
+    },
+    {
+      "name": "Ravage",
+      "spellID": 24333
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "250082": [
+    {
+      "name": "Force of Nature",
+      "spellID": 1281765
+    },
+    {
+      "name": "Emerald Influence",
+      "spellID": 1289127
+    },
+    {
+      "name": "Barkskin",
+      "spellID": 1289128
+    },
+    {
+      "name": "Hurricane",
+      "spellID": 1289129
+    },
+    {
+      "name": "Hurricane",
+      "spellID": 1289130
+    },
+    {
+      "name": "Lunar Guidance",
+      "spellID": 1289135
+    },
+    {
+      "name": "Savage Guidance",
+      "spellID": 1289139
+    }
+  ],
+  "256500": [
+    {
+      "name": "Demoralizing Roar",
+      "spellID": 15971
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    },
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    }
+  ],
+  "8776": [
+    {
+      "name": "Acid Spit",
+      "spellID": 9591
+    },
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    }
+  ],
+  "256819": [
+    {
+      "name": "Birth",
+      "spellID": 26586
+    },
+    {
+      "name": "Malady",
+      "spellID": 1270427
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317272
+    }
+  ],
+  "265236": [
+    {
+      "name": "Freezing Trap",
+      "spellID": 1294353
+    },
+    {
+      "name": "Freezing Trap",
+      "spellID": 1294444
+    }
+  ],
+  "268744": [
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    }
+  ],
+  "256502": [
+    {
+      "name": "Rend",
+      "spellID": 13443
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "274411": [
+    {
+      "name": "Spore Explosion",
+      "spellID": 1315458
+    }
+  ],
+  "264192": [
+    {
+      "name": "Frenzy",
+      "spellID": 1321907
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317271
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317272
+    }
+  ],
+  "276806": [
+    {
+      "name": "Immolation",
+      "spellID": 1321999
+    },
+    {
+      "name": "Flame Buffet",
+      "spellID": 1322001
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    },
+    {
+      "name": "Deep Wound",
+      "spellID": 412613
+    }
+  ],
+  "264850": [
+    {
+      "name": "Lunar Guidance",
+      "spellID": 1289135
+    },
+    {
+      "name": "Savage Guidance",
+      "spellID": 1289139
+    },
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    },
+    {
+      "name": "Blooming Rot",
+      "spellID": 1289532
+    }
+  ],
+  "265265": [
+    {
+      "name": "Corrosive Breath",
+      "spellID": 1294601
+    }
+  ],
+  "264133": [
+    {
+      "name": "Glaive",
+      "spellID": 1289449
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "254160": [
+    {
+      "name": "Glaive",
+      "spellID": 1288471
+    },
+    {
+      "name": "Lucent Beam",
+      "spellID": 1288490
+    },
+    {
+      "name": "Lucent Beam",
+      "spellID": 1300821
+    },
+    {
+      "name": "Lunar Rage",
+      "spellID": 1306794
+    },
+    {
+      "name": "Lunar Rage",
+      "spellID": 1306811
+    },
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    },
+    {
+      "name": "Crystallize",
+      "spellID": 1315286
+    }
+  ],
+  "254161": [
+    {
+      "name": "Glaive",
+      "spellID": 1288471
+    },
+    {
+      "name": "Lucent Beam",
+      "spellID": 1288490
+    },
+    {
+      "name": "Lucent Beam",
+      "spellID": 1300821
+    },
+    {
+      "name": "Lunar Rage",
+      "spellID": 1306794
+    },
+    {
+      "name": "Lunar Rage",
+      "spellID": 1306811
+    },
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    },
+    {
+      "name": "Crystallize",
+      "spellID": 1315286
+    }
+  ],
+  "256461": [
+    {
+      "name": "Corrosive Acid Breath",
+      "spellID": 20667
+    }
+  ],
+  "15214": [
+    {
+      "name": "Lunar Guidance",
+      "spellID": 1289135
+    },
+    {
+      "name": "Savage Guidance",
+      "spellID": 1289139
+    },
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    }
+  ],
+  "278025": [
+    {
+      "name": "Lunar Guidance",
+      "spellID": 1289135
+    },
+    {
+      "name": "Savage Guidance",
+      "spellID": 1289139
+    }
+  ],
+  "250077": [
+    {
+      "name": "Challenging Shout",
+      "spellID": 1161
+    },
+    {
+      "name": "Flame Shock",
+      "spellID": 8050
+    },
+    {
+      "name": "Frost Trap",
+      "spellID": 13810
+    },
+    {
+      "name": "Hemorrhage",
+      "spellID": 16511
+    },
+    {
+      "name": "Deep Wound",
+      "spellID": 412609
+    },
+    {
+      "name": "Shrouding Bolt",
+      "spellID": 1269404
+    },
+    {
+      "name": "Shriek",
+      "spellID": 1269546
+    },
+    {
+      "name": "Haunt",
+      "spellID": 1269554
+    },
+    {
+      "name": "Soul Rip",
+      "spellID": 1269555
+    },
+    {
+      "name": "Haunt",
+      "spellID": 1269872
+    },
+    {
+      "name": "Soul Vigor",
+      "spellID": 1270187
+    },
+    {
+      "name": "Soul Tether",
+      "spellID": 1270498
+    },
+    {
+      "name": "Soul Rip",
+      "spellID": 1286298
+    },
+    {
+      "name": "Soul Rip",
+      "spellID": 1286299
+    },
+    {
+      "name": "Soul Siphon",
+      "spellID": 1286301
+    },
+    {
+      "name": "Shadow Vent",
+      "spellID": 1289433
+    },
+    {
+      "name": "Cause Insanity",
+      "spellID": 1289434
+    },
+    {
+      "name": "Tortured Mind",
+      "spellID": 1289435
+    },
+    {
+      "name": "Aura of Fear",
+      "spellID": 1294620
+    },
+    {
+      "name": "Fireball",
+      "spellID": 133
+    },
+    {
+      "name": "Faerie Fire",
+      "spellID": 770
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    },
+    {
+      "name": "Wing Clip",
+      "spellID": 2974
+    },
+    {
+      "name": "Scorpid Sting",
+      "spellID": 3043
+    },
+    {
+      "name": "Chilled",
+      "spellID": 7321
+    },
+    {
+      "name": "Psychic Scream",
+      "spellID": 8122
+    },
+    {
+      "name": "Deadly Poison IV",
+      "spellID": 11354
+    },
+    {
+      "name": "Rend",
+      "spellID": 11574
+    },
+    {
+      "name": "Thunder Clap",
+      "spellID": 11581
+    },
+    {
+      "name": "Brain Hacker",
+      "spellID": 17148
+    },
+    {
+      "name": "Seeping Willow",
+      "spellID": 17196
+    },
+    {
+      "name": "Death Coil",
+      "spellID": 17925
+    },
+    {
+      "name": "Fire Vulnerability",
+      "spellID": 22959
+    },
+    {
+      "name": "Consecration",
+      "spellID": 1280353
+    }
+  ],
+  "254472": [
+    {
+      "name": "Piercing Wail",
+      "spellID": 1287735
+    }
+  ],
+  "250083": [
+    {
+      "name": "Moonfire",
+      "spellID": 1280468
+    },
+    {
+      "name": "Arcane Wrath",
+      "spellID": 1280471
+    },
+    {
+      "name": "Starsurge",
+      "spellID": 1280472
+    },
+    {
+      "name": "Astral Influence",
+      "spellID": 1289132
+    },
+    {
+      "name": "Mass Insect Swarm",
+      "spellID": 1289133
+    },
+    {
+      "name": "Lunar Guidance",
+      "spellID": 1289135
+    },
+    {
+      "name": "Savage Guidance",
+      "spellID": 1289139
+    },
+    {
+      "name": "Arcane Weakness",
+      "spellID": 1335345
+    }
+  ],
+  "250085": [
+    {
+      "name": "Rejuvenation",
+      "spellID": 1280564
+    },
+    {
+      "name": "Tranquility",
+      "spellID": 1280634
+    },
+    {
+      "name": "Sunfire",
+      "spellID": 1280669
+    },
+    {
+      "name": "Lunar Guidance",
+      "spellID": 1289134
+    },
+    {
+      "name": "Savage Guidance",
+      "spellID": 1289139
+    }
+  ],
+  "12257": [
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    }
+  ],
+  "257495": [
+    {
+      "name": "Writhing Agony",
+      "spellID": 1271867
+    },
+    {
+      "name": "Writhing Agony",
+      "spellID": 1271868
+    }
+  ],
+  "263450": [
+    {
+      "name": "Mistrot",
+      "spellID": 1293928
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "256480": [
+    {
+      "name": "Enrage",
+      "spellID": 8599
+    }
+  ],
+  "250078": [
+    {
+      "name": "Rootbound Agony",
+      "spellID": 1270257
+    },
+    {
+      "name": "Rootbound Agony",
+      "spellID": 1270260
+    },
+    {
+      "name": "Emerald Lightning",
+      "spellID": 1270262
+    },
+    {
+      "name": "Unstable Dream",
+      "spellID": 1270643
+    },
+    {
+      "name": "Dreamless Waking",
+      "spellID": 1270648
+    },
+    {
+      "name": "Crushing Brambles",
+      "spellID": 1271000
+    },
+    {
+      "name": "Anguished Outburst",
+      "spellID": 1271091
+    },
+    {
+      "name": "Emerald Lightning",
+      "spellID": 1296416
+    },
+    {
+      "name": "Breath of Decay",
+      "spellID": 1315237
+    }
+  ],
+  "250070": [
+    {
+      "name": "Gruesome Wail",
+      "spellID": 1271848
+    },
+    {
+      "name": "Renewing Fog",
+      "spellID": 1289927
+    },
+    {
+      "name": "Mournful Blow",
+      "spellID": 1306438
+    },
+    {
+      "name": "Beseech the Mists",
+      "spellID": 1315307
+    }
+  ],
+  "269862": [
+    {
+      "name": "Lunar Guidance",
+      "spellID": 1289135
+    },
+    {
+      "name": "Savage Guidance",
+      "spellID": 1289139
+    },
+    {
+      "name": "Fireball",
+      "spellID": 1305748
+    },
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    }
+  ],
+  "263294": [
+    {
+      "name": "Renew",
+      "spellID": 1289450
+    },
+    {
+      "name": "Starfall",
+      "spellID": 1300354
+    },
+    {
+      "name": "Starfall",
+      "spellID": 1300361
+    },
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "266025": [
+    {
+      "name": "Camp Benefits",
+      "spellID": 1229741
+    },
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    }
+  ],
+  "263338": [
+    {
+      "name": "Wrath",
+      "spellID": 1289530
+    },
+    {
+      "name": "Blooming Rot",
+      "spellID": 1289531
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    },
+    {
+      "name": "Deep Wound",
+      "spellID": 412613
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317271
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317272
+    }
+  ],
+  "265016": [
+    {
+      "name": "Shadow Bolt Volley",
+      "spellID": 9081
+    },
+    {
+      "name": "Emanating Mist",
+      "spellID": 1293801
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    },
+    {
+      "name": "Deep Wound",
+      "spellID": 412613
+    }
+  ],
+  "10718": [
+    {
+      "name": "Flames of Shahram",
+      "spellID": 16596
+    },
+    {
+      "name": "Curse of Shahram",
+      "spellID": 16597
+    },
+    {
+      "name": "Will of Shahram",
+      "spellID": 16598
+    },
+    {
+      "name": "Blessing of Shahram",
+      "spellID": 16599
+    },
+    {
+      "name": "Might of Shahram",
+      "spellID": 16600
+    },
+    {
+      "name": "Fist of Shahram",
+      "spellID": 16601
+    }
+  ],
+  "268677": [
+    {
+      "name": "Lunar Guidance",
+      "spellID": 1289135
+    },
+    {
+      "name": "Savage Guidance",
+      "spellID": 1289139
+    },
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    }
+  ],
+  "256479": [
+    {
+      "name": "Frost Aura",
+      "spellID": 1284377
+    },
+    {
+      "name": "Frost Nova",
+      "spellID": 1289447
+    },
+    {
+      "name": "Frostbolt Volley",
+      "spellID": 1289448
+    },
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "263407": [
+    {
+      "name": "Terrifying Howl",
+      "spellID": 8715
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "253745": [
+    {
+      "name": "Steelbark Skin",
+      "spellID": 1286670
+    },
+    {
+      "name": "Smash",
+      "spellID": 1286702
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "260786": [
+    {
+      "name": "Heavy Stomp",
+      "spellID": 1284381
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    },
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    }
+  ],
+  "11200": [
+    {
+      "name": "Strength of the Moon",
+      "spellID": 1307848
+    },
+    {
+      "name": "Lunar Guidance",
+      "spellID": 1289135
+    }
+  ],
+  "265018": [
+    {
+      "name": "Ferocious Rush",
+      "spellID": 1293940
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "257638": [
+    {
+      "name": "Rain of Arrows",
+      "spellID": 1272606
+    },
+    {
+      "name": "Ricochet",
+      "spellID": 1272758
+    },
+    {
+      "name": "Charged Shot",
+      "spellID": 1272771
+    },
+    {
+      "name": "Elune's Grace",
+      "spellID": 1272794
+    },
+    {
+      "name": "Shoot",
+      "spellID": 1272941
+    }
+  ],
+  "250074": [
+    {
+      "name": "Howling Wind",
+      "spellID": 1285990
+    },
+    {
+      "name": "Serrated Barb",
+      "spellID": 1287976
+    },
+    {
+      "name": "Freezing Arrow",
+      "spellID": 1288847
+    },
+    {
+      "name": "Freezing Arrow",
+      "spellID": 1288850
+    },
+    {
+      "name": "Pierce Armor",
+      "spellID": 1288908
+    },
+    {
+      "name": "Multi-Shot",
+      "spellID": 1288961
+    },
+    {
+      "name": "Enrage",
+      "spellID": 1288972
+    },
+    {
+      "name": "Multi-Shot",
+      "spellID": 1289053
+    },
+    {
+      "name": "Berserk",
+      "spellID": 1289125
+    },
+    {
+      "name": "Biting Chill",
+      "spellID": 1289375
+    },
+    {
+      "name": "Multi-Shot",
+      "spellID": 1293958
+    },
+    {
+      "name": "Burning Blade",
+      "spellID": 1294269
+    },
+    {
+      "name": "Fiery Armaments",
+      "spellID": 1294270
+    },
+    {
+      "name": "Chilling Blade",
+      "spellID": 1294273
+    },
+    {
+      "name": "Frosted Armaments",
+      "spellID": 1294274
+    }
+  ],
+  "249823": [
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317271
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317272
+    }
+  ],
+  "275929": [
+    {
+      "name": "Lunar Guidance",
+      "spellID": 1289135
+    },
+    {
+      "name": "Savage Guidance",
+      "spellID": 1289139
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "264138": [
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317272
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317271
+    }
+  ],
+  "265462": [
+    {
+      "name": "Umbral Collapse",
+      "spellID": 1271567
+    },
+    {
+      "name": "Umbral Collapse",
+      "spellID": 1294914
+    },
+    {
+      "name": "Gravity Well",
+      "spellID": 1294928
+    }
+  ],
+  "262443": [
+    {
+      "name": "Pierce Armor",
+      "spellID": 1310195
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "250081": [
+    {
+      "name": "Fel Kindling",
+      "spellID": 1290729
+    },
+    {
+      "name": "Chaos Brand",
+      "spellID": 1290793
+    },
+    {
+      "name": "Metamorphosis",
+      "spellID": 1291019
+    },
+    {
+      "name": "Chaotic Attack",
+      "spellID": 1294592
+    },
+    {
+      "name": "Fel Fire",
+      "spellID": 1313148
+    }
+  ],
+  "250079": [
+    {
+      "name": "Dread Raven Form",
+      "spellID": 1268774
+    },
+    {
+      "name": "Spider Form",
+      "spellID": 1268815
+    },
+    {
+      "name": "Thunder Lizard Form",
+      "spellID": 1268826
+    },
+    {
+      "name": "Dreamfall",
+      "spellID": 1269045
+    },
+    {
+      "name": "Convoke the Spirits",
+      "spellID": 1269047
+    },
+    {
+      "name": "Assimilation",
+      "spellID": 1269048
+    },
+    {
+      "name": "Wild Form",
+      "spellID": 1269150
+    },
+    {
+      "name": "Dreamfall",
+      "spellID": 1269185
+    },
+    {
+      "name": "Dreadful Screech",
+      "spellID": 1269585
+    },
+    {
+      "name": "Dire Laceration",
+      "spellID": 1269603
+    },
+    {
+      "name": "Malignancy",
+      "spellID": 1269624
+    },
+    {
+      "name": "Savage Slam",
+      "spellID": 1269868
+    },
+    {
+      "name": "Savage Slam",
+      "spellID": 1269877
+    },
+    {
+      "name": "Chain Lightning",
+      "spellID": 1269904
+    },
+    {
+      "name": "Cosmic Wrath",
+      "spellID": 1270178
+    },
+    {
+      "name": "(DNT) Wild King Intro Theater",
+      "spellID": 1307072
+    },
+    {
+      "name": "Dreamfall",
+      "spellID": 1327341
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317272
+    }
+  ],
+  "256654": [
+    {
+      "name": "Detonate",
+      "spellID": 1269508
+    },
+    {
+      "name": "Fixate",
+      "spellID": 1327369
+    }
+  ],
+  "277865": [
+    {
+      "name": "[DNT] Gusting Wind",
+      "spellID": 1335354
+    }
+  ],
+  "259907": [
+    {
+      "name": "Amethyst Attunement",
+      "spellID": 1304518
+    },
+    {
+      "name": "Amethyst Expulsion",
+      "spellID": 1305127
+    },
+    {
+      "name": "Geode Pulse",
+      "spellID": 1305867
+    },
+    {
+      "name": "Crystal Breaker",
+      "spellID": 1322304
+    }
+  ],
+  "273463": [
+    {
+      "name": "Crystal Wall",
+      "spellID": 1313139
+    }
+  ],
+  "265728": [
+    {
+      "name": "Arcane Cascade",
+      "spellID": 1295636
+    },
+    {
+      "name": "Arcane Cascade",
+      "spellID": 1295641
+    },
+    {
+      "name": "Astral Presence",
+      "spellID": 1297871
+    },
+    {
+      "name": "Inexorable Advance",
+      "spellID": 1297898
+    }
+  ],
+  "267530": [
+    {
+      "name": "Curse of Weakness",
+      "spellID": 1299893
+    },
+    {
+      "name": "Shadow Bolt Volley",
+      "spellID": 1299896
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    },
+    {
+      "name": "Deep Wound",
+      "spellID": 412613
+    }
+  ],
+  "267528": [
+    {
+      "name": "Rage of the Blackmaw",
+      "spellID": 1299877
+    },
+    {
+      "name": "Charge",
+      "spellID": 1299880
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "267531": [
+    {
+      "name": "Strike",
+      "spellID": 11976
+    },
+    {
+      "name": "Rend",
+      "spellID": 11977
+    },
+    {
+      "name": "Rage of the Blackmaw",
+      "spellID": 1299877
+    },
+    {
+      "name": "Rend Flesh",
+      "spellID": 1334689
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    },
+    {
+      "name": "Deep Wound",
+      "spellID": 412613
+    }
+  ],
+  "267799": [
+    {
+      "name": "Shoot",
+      "spellID": 1299952
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "271419": [
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "267532": [
+    {
+      "name": "Bloodlust",
+      "spellID": 1299956
+    },
+    {
+      "name": "Healing Wave",
+      "spellID": 1299958
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "267527": [
+    {
+      "name": "Healing Ward",
+      "spellID": 1299898
+    },
+    {
+      "name": "Fire Nova Totem",
+      "spellID": 1299900
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "267535": [
+    {
+      "name": "Furious Swipes",
+      "spellID": 1299778
+    },
+    {
+      "name": "Rage of the Blackmaw",
+      "spellID": 1299877
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    },
+    {
+      "name": "Deep Wound",
+      "spellID": 412613
+    }
+  ],
+  "267533": [
+    {
+      "name": "Deep Wound",
+      "spellID": 412613
+    },
+    {
+      "name": "Mortal Wound",
+      "spellID": 1299876
+    },
+    {
+      "name": "Rage of the Blackmaw",
+      "spellID": 1299877
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "265648": [
+    {
+      "name": "Curative Spores",
+      "spellID": 1295366
+    }
+  ],
+  "271308": [
+    {
+      "name": "Berserk",
+      "spellID": 26662
+    },
+    {
+      "name": "Dreadful Pierce",
+      "spellID": 1292327
+    },
+    {
+      "name": "Ruinous Blight",
+      "spellID": 1292328
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317271
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317272
+    }
+  ],
+  "259867": [
+    {
+      "name": "Bitter Cold",
+      "spellID": 1302609
+    },
+    {
+      "name": "Rime Slam",
+      "spellID": 1302623
+    },
+    {
+      "name": "Snowlder Toss",
+      "spellID": 1302766
+    },
+    {
+      "name": "Snowlder Toss",
+      "spellID": 1302770
+    },
+    {
+      "name": "Snowlder Toss",
+      "spellID": 1302846
+    },
+    {
+      "name": "Frigid Squall",
+      "spellID": 1302882
+    },
+    {
+      "name": "Stalagmite Upheaval",
+      "spellID": 1302987
+    },
+    {
+      "name": "Stalagmite Upheaval",
+      "spellID": 1302989
+    },
+    {
+      "name": "Furious Smash",
+      "spellID": 1304936
+    },
+    {
+      "name": "Stalagmite Upheaval",
+      "spellID": 1305105
+    },
+    {
+      "name": "Snowdrift",
+      "spellID": 1305338
+    },
+    {
+      "name": "Blizzard",
+      "spellID": 1311628
+    }
+  ],
+  "264891": [
+    {
+      "name": "Fel Drenched",
+      "spellID": 1311670
+    }
+  ],
+  "267834": [
+    {
+      "name": "Shockwave",
+      "spellID": 1300403
+    },
+    {
+      "name": "Crystal Shock",
+      "spellID": 1300405
+    }
+  ],
+  "259906": [
+    {
+      "name": "Frost Trap",
+      "spellID": 13810
+    },
+    {
+      "name": "Freeze",
+      "spellID": 27868
+    },
+    {
+      "name": "Primal Attraction",
+      "spellID": 1292376
+    },
+    {
+      "name": "Out With a Bang",
+      "spellID": 1292406
+    },
+    {
+      "name": "Out With a Bang",
+      "spellID": 1292407
+    },
+    {
+      "name": "Wicked Discharge",
+      "spellID": 1292412
+    },
+    {
+      "name": "Ravish",
+      "spellID": 1292465
+    },
+    {
+      "name": "Passion Nova",
+      "spellID": 1293180
+    },
+    {
+      "name": "Love Crazed",
+      "spellID": 1309016
+    },
+    {
+      "name": "Faerie Fire",
+      "spellID": 770
+    },
+    {
+      "name": "Serpent Sting",
+      "spellID": 13553
+    },
+    {
+      "name": "Shadow Weaving",
+      "spellID": 15258
+    },
+    {
+      "name": "Touch of Weakness",
+      "spellID": 19254
+    }
+  ],
+  "265694": [
+    {
+      "name": "Poison Charge",
+      "spellID": 28431
+    },
+    {
+      "name": "Deep Wound",
+      "spellID": 412613
+    },
+    {
+      "name": "Poison Charge",
+      "spellID": 1336299
+    }
+  ],
+  "260575": [
+    {
+      "name": "Deep Wound",
+      "spellID": 412613
+    }
+  ],
+  "266605": [
+    {
+      "name": "Poison Charge",
+      "spellID": 1300429
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "266607": [
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "266586": [
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "266598": [
+    {
+      "name": "Execute",
+      "spellID": 1300599
+    },
+    {
+      "name": "War Stomp",
+      "spellID": 1300625
+    },
+    {
+      "name": "Cleave",
+      "spellID": 1300626
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "266595": [
+    {
+      "name": "Regrowth",
+      "spellID": 1300581
+    },
+    {
+      "name": "Fury of the Deep Scar",
+      "spellID": 1300595
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "266592": [
+    {
+      "name": "Deep Wound",
+      "spellID": 412613
+    },
+    {
+      "name": "Frost Breath",
+      "spellID": 1334651
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "266590": [
+    {
+      "name": "Smash",
+      "spellID": 18944
+    },
+    {
+      "name": "Knock Away",
+      "spellID": 18945
+    },
+    {
+      "name": "Deep Wound",
+      "spellID": 412613
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "259911": [
+    {
+      "name": "Runic Tempest",
+      "spellID": 1295651
+    },
+    {
+      "name": "Runic Tempest",
+      "spellID": 1295659
+    },
+    {
+      "name": "Arcane Orb",
+      "spellID": 1295752
+    },
+    {
+      "name": "Arcane Orb",
+      "spellID": 1295764
+    },
+    {
+      "name": "Runic Tempest",
+      "spellID": 1296873
+    },
+    {
+      "name": "Inexorable Advance",
+      "spellID": 1296945
+    },
+    {
+      "name": "Arcane Orb",
+      "spellID": 1297881
+    },
+    {
+      "name": "Inexorable Advance",
+      "spellID": 1297898
+    },
+    {
+      "name": "Overflowing Mana",
+      "spellID": 1297905
+    },
+    {
+      "name": "Time Stop",
+      "spellID": 1297966
+    },
+    {
+      "name": "Open Portal",
+      "spellID": 1297971
+    },
+    {
+      "name": "Arcane Vulnerability",
+      "spellID": 1298674
+    }
+  ],
+  "260455": [
+    {
+      "name": "Lunar Cascade",
+      "spellID": 1283843
+    },
+    {
+      "name": "Lunar Cascade",
+      "spellID": 1283850
+    }
+  ],
+  "259904": [
+    {
+      "name": "Summon Totem",
+      "spellID": 1298801
+    },
+    {
+      "name": "Furious Assault",
+      "spellID": 1299004
+    },
+    {
+      "name": "Chain Lightning",
+      "spellID": 1302131
+    },
+    {
+      "name": "Totemic Resurgence",
+      "spellID": 1302496
+    },
+    {
+      "name": "Berserk",
+      "spellID": 26662
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317271
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317272
+    }
+  ],
+  "271413": [
+    {
+      "name": "Mana Burn",
+      "spellID": 1308860
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "271418": [
+    {
+      "name": "Fireball",
+      "spellID": 9053
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "260152": [
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317271
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317272
+    }
+  ],
+  "260154": [
+    {
+      "name": "Frost Nova",
+      "spellID": 1300193
+    },
+    {
+      "name": "Frost Aura",
+      "spellID": 1300230
+    },
+    {
+      "name": "Frost Aura",
+      "spellID": 1334683
+    }
+  ],
+  "260433": [
+    {
+      "name": "Curative Spores",
+      "spellID": 1295371
+    },
+    {
+      "name": "Putrescent Aura",
+      "spellID": 1295487
+    },
+    {
+      "name": "Deep Wound",
+      "spellID": 412613
+    }
+  ],
+  "265713": [
+    {
+      "name": "Trample",
+      "spellID": 5568
+    },
+    {
+      "name": "Forceful Howl",
+      "spellID": 30121
+    },
+    {
+      "name": "Curative Spores",
+      "spellID": 1295371
+    }
+  ],
+  "271484": [
+    {
+      "name": "Mark of the Raven",
+      "spellID": 1308915
+    },
+    {
+      "name": "Mark of the Raven",
+      "spellID": 1310753
+    },
+    {
+      "name": "[DNT] Line of Sight tracker",
+      "spellID": 1335551
+    }
+  ],
+  "272552": [
+    {
+      "name": "Mark of the Raven",
+      "spellID": 1308915
+    },
+    {
+      "name": "Mark of the Raven",
+      "spellID": 1310753
+    },
+    {
+      "name": "[DNT] Line of Sight tracker",
+      "spellID": 1335551
+    }
+  ],
+  "272553": [
+    {
+      "name": "Mark of the Raven",
+      "spellID": 1308915
+    },
+    {
+      "name": "Mark of the Raven",
+      "spellID": 1310753
+    },
+    {
+      "name": "[DNT] Line of Sight tracker",
+      "spellID": 1335551
+    }
+  ],
+  "260151": [
+    {
+      "name": "Blizzard",
+      "spellID": 1300329
+    }
+  ],
+  "269090": [
+    {
+      "name": "Plague Mind",
+      "spellID": 1303209
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "259902": [
+    {
+      "name": "Coiled Gallows",
+      "spellID": 1308194
+    },
+    {
+      "name": "Fixate",
+      "spellID": 1308207
+    },
+    {
+      "name": "Enrage",
+      "spellID": 1311115
+    }
+  ],
+  "271412": [
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    },
+    {
+      "name": "Deep Wound",
+      "spellID": 412613
+    }
+  ],
+  "271405": [
+    {
+      "name": "Rage of the Blackmaw",
+      "spellID": 1299877
+    },
+    {
+      "name": "Banish",
+      "spellID": 1308855
+    },
+    {
+      "name": "Curse of Doom",
+      "spellID": 1308856
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "271411": [
+    {
+      "name": "Shadow Bolt",
+      "spellID": 1308667
+    },
+    {
+      "name": "Curse of Blood",
+      "spellID": 1308668
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    },
+    {
+      "name": "Deep Wound",
+      "spellID": 412613
+    }
+  ],
+  "277691": [
+    {
+      "name": "Hurricane",
+      "spellID": 1289129
+    },
+    {
+      "name": "Hurricane",
+      "spellID": 1289130
+    },
+    {
+      "name": "Tranquility",
+      "spellID": 1324542
+    }
+  ],
+  "267629": [
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317271
+    },
+    {
+      "name": "Righteous Indignation",
+      "spellID": 1317272
+    }
+  ],
+  "259905": [
+    {
+      "name": "Touch of Weakness",
+      "spellID": 19254
+    },
+    {
+      "name": "Primal Attraction",
+      "spellID": 1292375
+    },
+    {
+      "name": "Out With a Bang",
+      "spellID": 1292397
+    },
+    {
+      "name": "Out With a Bang",
+      "spellID": 1292406
+    },
+    {
+      "name": "Wicked Discharge",
+      "spellID": 1292412
+    },
+    {
+      "name": "Ravish",
+      "spellID": 1292465
+    },
+    {
+      "name": "Passion Nova",
+      "spellID": 1293180
+    },
+    {
+      "name": "Love Crazed",
+      "spellID": 1309016
+    },
+    {
+      "name": "Flame Shock",
+      "spellID": 8050
+    },
+    {
+      "name": "Moonfire",
+      "spellID": 8924
+    },
+    {
+      "name": "Gift of Arthas",
+      "spellID": 11374
+    },
+    {
+      "name": "Serpent Sting",
+      "spellID": 13553
+    },
+    {
+      "name": "Frost Trap",
+      "spellID": 13810
+    },
+    {
+      "name": "Shadow Weaving",
+      "spellID": 15258
+    },
+    {
+      "name": "Freeze",
+      "spellID": 27868
+    },
+    {
+      "name": "Rebuked",
+      "spellID": 1302715
+    }
+  ],
+  "271381": [
+    {
+      "name": "Deep Wound",
+      "spellID": 412613
+    }
+  ],
+  "259912": [
+    {
+      "name": "Avatar of Vengeance",
+      "spellID": 1285606
+    },
+    {
+      "name": "Avatar of Vengeance",
+      "spellID": 1285610
+    },
+    {
+      "name": "Shadow Strike",
+      "spellID": 1292387
+    },
+    {
+      "name": "Fan of Knives",
+      "spellID": 1292396
+    },
+    {
+      "name": "Blink",
+      "spellID": 1292467
+    },
+    {
+      "name": "Forceful Kick",
+      "spellID": 1292753
+    },
+    {
+      "name": "Avatar of Vengeance",
+      "spellID": 1292836
+    },
+    {
+      "name": "Enveloping Shadows",
+      "spellID": 1292989
+    },
+    {
+      "name": "Deepening Shadows",
+      "spellID": 1293002
+    },
+    {
+      "name": "Avatar of Vengeance",
+      "spellID": 1295565
+    },
+    {
+      "name": "Shadow Barrage",
+      "spellID": 1305053
+    },
+    {
+      "name": "Shadow Pool",
+      "spellID": 1305343
+    },
+    {
+      "name": "Traps of Night",
+      "spellID": 1295482
+    }
+  ],
+  "264530": [
+    {
+      "name": "Shadow Sphere",
+      "spellID": 1292604
+    }
+  ],
+  "271356": [
+    {
+      "name": "Smash",
+      "spellID": 1334648
+    },
+    {
+      "name": "Knock Away",
+      "spellID": 1334649
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "267967": [
+    {
+      "name": "Glaive",
+      "spellID": 1300342
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "271494": [
+    {
+      "name": "Mortal Strike",
+      "spellID": 1308857
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "267969": [
+    {
+      "name": "Renew",
+      "spellID": 1300352
+    },
+    {
+      "name": "Prayer of Healing",
+      "spellID": 1334652
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "267968": [
+    {
+      "name": "Poisoned Knife",
+      "spellID": 1300347
+    },
+    {
+      "name": "Dazed",
+      "spellID": 1604
+    }
+  ],
+  "267979": [
+    {
+      "name": "Shoot",
+      "spellID": 1300398
+    }
+  ],
+  "268017": [
+    {
+      "name": "Berserk",
+      "spellID": 1300380
+    },
+    {
+      "name": "Rend",
+      "spellID": 1300383
+    }
+  ],
+  "259866": [
+    {
+      "name": "Summon Tears",
+      "spellID": 1293400
+    },
+    {
+      "name": "Merciless Flood",
+      "spellID": 1293569
+    },
+    {
+      "name": "Hydraulic Press",
+      "spellID": 1293599
+    },
+    {
+      "name": "Violent Swell",
+      "spellID": 1293604
+    },
+    {
+      "name": "Power Overwhelming",
+      "spellID": 1311134
+    },
+    {
+      "name": "Berserk",
+      "spellID": 1335469
+    }
+  ],
+  "277690": [
+    {
+      "name": "Blink",
+      "spellID": 1324299
+    },
+    {
+      "name": "Arcane Jaunt",
+      "spellID": 1324306
+    },
+    {
+      "name": "Arcane Bolt",
+      "spellID": 1327506
     }
   ]
 }

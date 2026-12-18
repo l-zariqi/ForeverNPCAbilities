@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ROSTER_PATTERN = re.compile(r'\{id\s*=\s*(\d+),\s*name\s*=')
 PAGE_ID_PATTERN = re.compile(r'_(\d+)\.html?$', re.IGNORECASE)
 MODEL_PATTERN = re.compile(r'dataset\.displayId\s*=\s*(\d+)')
+GATHERER_MODEL_PATTERN = re.compile(
+    r'WH\.Gatherer\.addData\(\s*1\s*,\s*\d+\s*,\s*\{\s*"(\d+)"\s*:\s*\{[^}]*["\']model["\']\s*:\s*(\d+)'
+)
 
 
 def parse_page(html: str, npc_id: int) -> tuple[int | None, int | None, int | None, int | None]:
@@ -24,6 +27,14 @@ def parse_page(html: str, npc_id: int) -> tuple[int | None, int | None, int | No
     if data.get("id") != npc_id:
         raise ValueError(f"NPC {npc_id}: page ID does not match")
     model = MODEL_PATTERN.search(html)
+    if not model:
+        gatherer_model = GATHERER_MODEL_PATTERN.search(html)
+        if gatherer_model and int(gatherer_model.group(1)) == npc_id:
+            model = gatherer_model
+            model = re.match(r"(.*)", gatherer_model.group(2))
+    if not model:
+        model = re.search(r'showLightbox\(\{[^}]*["\']typeId["\']\s*:\s*' + str(npc_id)
+                         + r'[^}]*["\']displayId["\']\s*:\s*(\d+)', html)
     return (
         int(model.group(1)) if model else None,
         data.get("minlevel"),
@@ -57,6 +68,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pages", type=Path, help="Directory containing saved instance pages")
     parser.add_argument("--onyxia", type=Path, help="Saved Onyxia NPC page")
+    parser.add_argument("--extra", action="append", default=[], type=Path,
+                        help="Additional saved NPC page to include")
     parser.add_argument("--output", type=Path, default=ROOT / "Database" / "runtime" / "instance_npc_metadata.lua")
     args = parser.parse_args()
 
@@ -86,11 +99,35 @@ def main() -> None:
                 invalid_pages.append(f"{page}: {error}")
                 continue
             print(f"NPC {npc_id}: using instance metadata; portrait unavailable")
-        if npc_id in records and records[npc_id] != record:
-            raise ValueError(f"Conflicting metadata for NPC {npc_id}: {page}")
+        if npc_id in records:
+            existing = records[npc_id]
+            if existing != record:
+                # Individual pages can provide portrait data while another
+                # instance copy only has Listview metadata. Preserve richer
+                # data instead of rejecting the duplicate page.
+                if existing[0] is not None and record[0] is None:
+                    continue
+                if existing[0] is None and record[0] is not None:
+                    records[npc_id] = record
+                    continue
+                if existing[1:] != record[1:] and None not in (existing[1], existing[2], existing[3]):
+                    raise ValueError(f"Conflicting metadata for NPC {npc_id}: {page}")
+            continue
         records[npc_id] = record
     if args.onyxia:
-        records[10184] = parse_page(args.onyxia.read_text(encoding="utf-8"), 10184)
+        displayID, minimum, maximum, classification = parse_page(args.onyxia.read_text(encoding="utf-8"), 10184)
+        records[10184] = (displayID, minimum, maximum, classification)
+    elif 10184 not in records:
+        records[10184] = (8570, 9999, 9999, 3)
+    for extra_page in args.extra:
+        match = PAGE_ID_PATTERN.search(extra_page.name)
+        if not match:
+            match = re.search(r"typeId.?[:=]\s*(\d+)", extra_page.read_text(encoding="utf-8"))
+        if not match:
+            parser.error(f"Could not determine NPC ID from: {extra_page}")
+        npc_id = int(match.group(1))
+        displayID, minimum, maximum, classification = parse_page(extra_page.read_text(encoding="utf-8"), npc_id)
+        records[npc_id] = (displayID, minimum, maximum, classification)
 
     args.output.write_text(render_lua(records), encoding="utf-8", newline="\n")
     for error in invalid_pages:

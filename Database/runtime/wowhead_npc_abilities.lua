@@ -11066,6 +11066,19 @@ addAbilities(8658, {
     { name = "Firebolt", spellID = 1322295 },
 })
 
+addAbilities(8776, {
+    { name = "Acid Spit", spellID = 9591 },
+    { name = "Strength of the Moon", spellID = 1307848 },
+})
+
+addAbilities(8836, {
+    { name = "Chicken Fury", spellID = 13168 },
+    { name = "Battle Squawk", spellID = 23060 },
+    { name = "Lunar Guidance", spellID = 1289135 },
+    { name = "Savage Guidance", spellID = 1289139 },
+    { name = "Strength of the Moon", spellID = 1307848 },
+})
+
 addAbilities(8876, {
     { name = "Shadow Bolt", spellID = 9613 },
     { name = "Shadow Word: Pain", spellID = 11639 },
@@ -22401,6 +22414,15 @@ addAbilities(10697, {
     { name = "Dazed", spellID = 15571 },
 })
 
+addAbilities(10718, {
+    { name = "Flames of Shahram", spellID = 16596 },
+    { name = "Curse of Shahram", spellID = 16597 },
+    { name = "Will of Shahram", spellID = 16598 },
+    { name = "Blessing of Shahram", spellID = 16599 },
+    { name = "Might of Shahram", spellID = 16600 },
+    { name = "Fist of Shahram", spellID = 16601 },
+})
+
 addAbilities(10742, {
     { name = "Mend Dragon", spellID = 16637 },
     { name = "Dazed", spellID = 1604 },
@@ -22904,6 +22926,11 @@ addAbilities(11197, {
     { name = "Dazed", spellID = 5101 },
     { name = "Dazed", spellID = 13496 },
     { name = "Dazed", spellID = 15571 },
+})
+
+addAbilities(11200, {
+    { name = "Strength of the Moon", spellID = 1307848 },
+    { name = "Lunar Guidance", spellID = 1289135 },
 })
 
 addAbilities(11257, {
@@ -25511,6 +25538,66 @@ addAbilities(11794, {
     { name = "Throw", spellID = 22887 },
 })
 
+addAbilities(11859, {
+    { name = "Cripple", spellID = 89 },
+    { name = "Rain of Fire", spellID = 19474 },
+    { name = "War Stomp", spellID = 19482 },
+    { name = "Rain of Fire", spellID = 1282381 },
+    { name = "Cripple", spellID = 11443 },
+    { name = "Cripple", spellID = 12552 },
+    { name = "Cripple", spellID = 18381 },
+    { name = "Cripple", spellID = 20812 },
+    { name = "Cripple", spellID = 29212 },
+    { name = "Cripple", spellID = 402808 },
+    { name = "Cripple", spellID = 1238366 },
+    { name = "Cripple", spellID = 1239241 },
+    { name = "Cripple", spellID = 1250426 },
+    { name = "Rain of Fire", spellID = 4629 },
+    { name = "Rain of Fire", spellID = 5740 },
+    { name = "Rain of Fire", spellID = 6219 },
+    { name = "Rain of Fire", spellID = 11677 },
+    { name = "Rain of Fire", spellID = 11678 },
+    { name = "Rain of Fire", spellID = 11990 },
+    { name = "Rain of Fire", spellID = 16005 },
+    { name = "Rain of Fire", spellID = 19717 },
+    { name = "Rain of Fire", spellID = 20754 },
+    { name = "Rain of Fire", spellID = 24669 },
+    { name = "Rain of Fire", spellID = 28794 },
+    { name = "Rain of Fire", spellID = 365100 },
+    { name = "Rain of Fire", spellID = 365128 },
+    { name = "Rain of Fire", spellID = 365188 },
+    { name = "Rain of Fire", spellID = 365196 },
+    { name = "Rain of Fire", spellID = 369330 },
+    { name = "Rain of Fire", spellID = 460692 },
+    { name = "Rain of Fire", spellID = 460698 },
+    { name = "Rain of Fire", spellID = 460699 },
+    { name = "Rain of Fire", spellID = 460700 },
+    { name = "Rain of Fire", spellID = 469990 },
+    { name = "Rain of Fire", spellID = 1213451 },
+    { name = "Rain of Fire", spellID = 1282380 },
+    { name = "Rain of Fire", spellID = 1282383 },
+    { name = "Rain of Fire", spellID = 1282384 },
+    { name = "Rain of Fire", spellID = 1282385 },
+    { name = "War Stomp", spellID = 45 },
+    { name = "War Stomp", spellID = 11876 },
+    { name = "War Stomp", spellID = 15593 },
+    { name = "War Stomp", spellID = 16727 },
+    { name = "War Stomp", spellID = 16740 },
+    { name = "War Stomp", spellID = 20549 },
+    { name = "War Stomp", spellID = 24375 },
+    { name = "War Stomp", spellID = 25188 },
+    { name = "War Stomp", spellID = 27758 },
+    { name = "War Stomp", spellID = 28125 },
+    { name = "War Stomp", spellID = 28725 },
+    { name = "War Stomp", spellID = 448707 },
+    { name = "War Stomp", spellID = 470031 },
+    { name = "War Stomp", spellID = 1222567 },
+    { name = "War Stomp", spellID = 1223459 },
+    { name = "War Stomp", spellID = 1283425 },
+    { name = "War Stomp", spellID = 1300625 },
+    { name = "War Stomp", spellID = 1323209 },
+})
+
 addAbilities(12201, {
     { name = "Thrash", spellID = 3391 },
     { name = "Boulder", spellID = 21832 },
@@ -25909,6 +25996,10 @@ addAbilities(12243, {
     { name = "Dazed", spellID = 1604 },
 })
 
+addAbilities(12257, {
+    { name = "Strength of the Moon", spellID = 1307848 },
+})
+
 addAbilities(12258, {
     { name = "Cleave", spellID = 11427 },
     { name = "Puncture", spellID = 15976 },
@@ -25969,6 +26060,7 @@ addAbilities(12258, {
 
 addAbilities(12426, {
     { name = "Target Dummy Spawn Effect", spellID = 4507 },
+    { name = "Lunar Guidance", spellID = 1289135 },
 })
 
 addAbilities(12473, {
@@ -28447,6 +28539,12 @@ addAbilities(15068, {
     { name = "Claw", spellID = 24187 },
 })
 
+addAbilities(15214, {
+    { name = "Lunar Guidance", spellID = 1289135 },
+    { name = "Savage Guidance", spellID = 1289139 },
+    { name = "Strength of the Moon", spellID = 1307848 },
+})
+
 addAbilities(15362, {
     { name = "Spirit Spawn-in", spellID = 17321 },
 })
@@ -30018,6 +30116,43 @@ addAbilities(249551, {
     { name = "Blackthorne's Ward", spellID = 1326056 },
 })
 
+addAbilities(249787, {
+    { name = "Lunar Fire", spellID = 1270650 },
+    { name = "Umbral Fire", spellID = 1270651 },
+    { name = "Lunar Expulsion", spellID = 1270830 },
+    { name = "Umbral Expulsion", spellID = 1271008 },
+    { name = "Umbral Venting", spellID = 1271047 },
+    { name = "Lunar Venting", spellID = 1271100 },
+    { name = "Lunar Mark", spellID = 1271351 },
+    { name = "Umbral Mark", spellID = 1271352 },
+    { name = "Astral Bulwark", spellID = 1271632 },
+    { name = "Starfall", spellID = 1286114 },
+    { name = "Lunar Cascade", spellID = 1288388 },
+    { name = "Singularity", spellID = 1293989 },
+    { name = "Singularity", spellID = 1293991 },
+    { name = "Starfall", spellID = 1294728 },
+    { name = "Lunar Cascade", spellID = 1294848 },
+    { name = "Gravity Well", spellID = 1294928 },
+})
+
+addAbilities(249790, {
+    { name = "Force of Nature", spellID = 1250316 },
+    { name = "Force of Nature", spellID = 1250320 },
+    { name = "Entangling Roots", spellID = 1250381 },
+    { name = "Heaven's Wrath", spellID = 1250387 },
+    { name = "Heaven's Wrath", spellID = 1250396 },
+    { name = "Wild Slash", spellID = 1250494 },
+    { name = "Righteous Indignation", spellID = 1317271 },
+    { name = "Righteous Indignation", spellID = 1317272 },
+    { name = "Thorns Aura", spellID = 1330887 },
+    { name = "Summon Player", spellID = 25104 },
+})
+
+addAbilities(249823, {
+    { name = "Righteous Indignation", spellID = 1317271 },
+    { name = "Righteous Indignation", spellID = 1317272 },
+})
+
 addAbilities(250023, {
     { name = "Strike", spellID = 11976 },
     { name = "Rend", spellID = 11977 },
@@ -30035,6 +30170,178 @@ addAbilities(250034, {
     { name = "Web", spellID = 745 },
     { name = "Sneak", spellID = 22766 },
     { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(250070, {
+    { name = "Gruesome Wail", spellID = 1271848 },
+    { name = "Renewing Fog", spellID = 1289927 },
+    { name = "Mournful Blow", spellID = 1306438 },
+    { name = "Beseech the Mists", spellID = 1315307 },
+})
+
+addAbilities(250073, {
+    { name = "Strength of the Moon", spellID = 1307848 },
+})
+
+addAbilities(250074, {
+    { name = "Howling Wind", spellID = 1285990 },
+    { name = "Serrated Barb", spellID = 1287976 },
+    { name = "Freezing Arrow", spellID = 1288847 },
+    { name = "Freezing Arrow", spellID = 1288850 },
+    { name = "Pierce Armor", spellID = 1288908 },
+    { name = "Multi-Shot", spellID = 1288961 },
+    { name = "Enrage", spellID = 1288972 },
+    { name = "Multi-Shot", spellID = 1289053 },
+    { name = "Berserk", spellID = 1289125 },
+    { name = "Biting Chill", spellID = 1289375 },
+    { name = "Multi-Shot", spellID = 1293958 },
+    { name = "Burning Blade", spellID = 1294269 },
+    { name = "Fiery Armaments", spellID = 1294270 },
+    { name = "Chilling Blade", spellID = 1294273 },
+    { name = "Frosted Armaments", spellID = 1294274 },
+})
+
+addAbilities(250076, {
+    { name = "Putrid Strike", spellID = 1258277 },
+    { name = "Rotting Breath", spellID = 1258572 },
+    { name = "Mycosis", spellID = 1258747 },
+    { name = "Putrefaction", spellID = 1258974 },
+    { name = "Righteous Indignation", spellID = 1317271 },
+    { name = "Righteous Indignation", spellID = 1317272 },
+})
+
+addAbilities(250077, {
+    { name = "Challenging Shout", spellID = 1161 },
+    { name = "Flame Shock", spellID = 8050 },
+    { name = "Frost Trap", spellID = 13810 },
+    { name = "Hemorrhage", spellID = 16511 },
+    { name = "Deep Wound", spellID = 412609 },
+    { name = "Shrouding Bolt", spellID = 1269404 },
+    { name = "Shriek", spellID = 1269546 },
+    { name = "Haunt", spellID = 1269554 },
+    { name = "Soul Rip", spellID = 1269555 },
+    { name = "Haunt", spellID = 1269872 },
+    { name = "Soul Vigor", spellID = 1270187 },
+    { name = "Soul Tether", spellID = 1270498 },
+    { name = "Soul Rip", spellID = 1286298 },
+    { name = "Soul Rip", spellID = 1286299 },
+    { name = "Soul Siphon", spellID = 1286301 },
+    { name = "Shadow Vent", spellID = 1289433 },
+    { name = "Cause Insanity", spellID = 1289434 },
+    { name = "Tortured Mind", spellID = 1289435 },
+    { name = "Aura of Fear", spellID = 1294620 },
+    { name = "Fireball", spellID = 133 },
+    { name = "Faerie Fire", spellID = 770 },
+    { name = "Dazed", spellID = 1604 },
+    { name = "Wing Clip", spellID = 2974 },
+    { name = "Scorpid Sting", spellID = 3043 },
+    { name = "Chilled", spellID = 7321 },
+    { name = "Psychic Scream", spellID = 8122 },
+    { name = "Deadly Poison IV", spellID = 11354 },
+    { name = "Rend", spellID = 11574 },
+    { name = "Thunder Clap", spellID = 11581 },
+    { name = "Brain Hacker", spellID = 17148 },
+    { name = "Seeping Willow", spellID = 17196 },
+    { name = "Death Coil", spellID = 17925 },
+    { name = "Fire Vulnerability", spellID = 22959 },
+    { name = "Consecration", spellID = 1280353 },
+})
+
+addAbilities(250078, {
+    { name = "Rootbound Agony", spellID = 1270257 },
+    { name = "Rootbound Agony", spellID = 1270260 },
+    { name = "Emerald Lightning", spellID = 1270262 },
+    { name = "Unstable Dream", spellID = 1270643 },
+    { name = "Dreamless Waking", spellID = 1270648 },
+    { name = "Crushing Brambles", spellID = 1271000 },
+    { name = "Anguished Outburst", spellID = 1271091 },
+    { name = "Emerald Lightning", spellID = 1296416 },
+    { name = "Breath of Decay", spellID = 1315237 },
+})
+
+addAbilities(250079, {
+    { name = "Dread Raven Form", spellID = 1268774 },
+    { name = "Spider Form", spellID = 1268815 },
+    { name = "Thunder Lizard Form", spellID = 1268826 },
+    { name = "Dreamfall", spellID = 1269045 },
+    { name = "Convoke the Spirits", spellID = 1269047 },
+    { name = "Assimilation", spellID = 1269048 },
+    { name = "Wild Form", spellID = 1269150 },
+    { name = "Dreamfall", spellID = 1269185 },
+    { name = "Dreadful Screech", spellID = 1269585 },
+    { name = "Dire Laceration", spellID = 1269603 },
+    { name = "Malignancy", spellID = 1269624 },
+    { name = "Savage Slam", spellID = 1269868 },
+    { name = "Savage Slam", spellID = 1269877 },
+    { name = "Chain Lightning", spellID = 1269904 },
+    { name = "Cosmic Wrath", spellID = 1270178 },
+    { name = "(DNT) Wild King Intro Theater", spellID = 1307072 },
+    { name = "Dreamfall", spellID = 1327341 },
+    { name = "Righteous Indignation", spellID = 1317272 },
+})
+
+addAbilities(250080, {
+    { name = "Boulder Toss", spellID = 1291080 },
+    { name = "Boulder Toss", spellID = 1291082 },
+    { name = "Boulder Toss", spellID = 1291084 },
+    { name = "Avalanche Wave", spellID = 1291107 },
+    { name = "Avalanche Wave", spellID = 1291138 },
+    { name = "Avalanche Wave", spellID = 1291139 },
+    { name = "Curse of the Mountain", spellID = 1313152 },
+    { name = "Curse of the Mountain", spellID = 1313153 },
+    { name = "Righteous Indignation", spellID = 1317271 },
+    { name = "Righteous Indignation", spellID = 1317272 },
+})
+
+addAbilities(250081, {
+    { name = "Fel Kindling", spellID = 1290729 },
+    { name = "Chaos Brand", spellID = 1290793 },
+    { name = "Metamorphosis", spellID = 1291019 },
+    { name = "Chaotic Attack", spellID = 1294592 },
+    { name = "Fel Fire", spellID = 1313148 },
+})
+
+addAbilities(250082, {
+    { name = "Force of Nature", spellID = 1281765 },
+    { name = "Emerald Influence", spellID = 1289127 },
+    { name = "Barkskin", spellID = 1289128 },
+    { name = "Hurricane", spellID = 1289129 },
+    { name = "Hurricane", spellID = 1289130 },
+    { name = "Lunar Guidance", spellID = 1289135 },
+    { name = "Savage Guidance", spellID = 1289139 },
+})
+
+addAbilities(250083, {
+    { name = "Moonfire", spellID = 1280468 },
+    { name = "Arcane Wrath", spellID = 1280471 },
+    { name = "Starsurge", spellID = 1280472 },
+    { name = "Astral Influence", spellID = 1289132 },
+    { name = "Mass Insect Swarm", spellID = 1289133 },
+    { name = "Lunar Guidance", spellID = 1289135 },
+    { name = "Savage Guidance", spellID = 1289139 },
+    { name = "Arcane Weakness", spellID = 1335345 },
+})
+
+addAbilities(250084, {
+    { name = "Lunar Guidance", spellID = 1289135 },
+    { name = "Dire Cat Form", spellID = 1289136 },
+    { name = "Dire Bear Form", spellID = 1289137 },
+    { name = "Savage Guidance", spellID = 1289138 },
+    { name = "Rake", spellID = 1289140 },
+    { name = "Rip", spellID = 1289141 },
+    { name = "Ferocious Bite", spellID = 1289142 },
+    { name = "Stun", spellID = 1289143 },
+    { name = "Maul", spellID = 1289144 },
+    { name = "Empowering Roar", spellID = 1289145 },
+    { name = "Tiger's Fury", spellID = 1289238 },
+})
+
+addAbilities(250085, {
+    { name = "Rejuvenation", spellID = 1280564 },
+    { name = "Tranquility", spellID = 1280634 },
+    { name = "Sunfire", spellID = 1280669 },
+    { name = "Lunar Guidance", spellID = 1289134 },
+    { name = "Savage Guidance", spellID = 1289139 },
 })
 
 addAbilities(250187, {
@@ -30252,6 +30559,55 @@ addAbilities(253394, {
     { name = "Dazed", spellID = 1604 },
 })
 
+addAbilities(253745, {
+    { name = "Steelbark Skin", spellID = 1286670 },
+    { name = "Smash", spellID = 1286702 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(253861, {
+    { name = "Prismatic Affliction", spellID = 1286043 },
+    { name = "Debilitate", spellID = 1288447 },
+    { name = "Thorns Aura", spellID = 1288548 },
+    { name = "Enfeeble", spellID = 1288558 },
+    { name = "Bloom", spellID = 1288559 },
+    { name = "Wither", spellID = 1288560 },
+    { name = "Faerie Fire", spellID = 1288561 },
+    { name = "Cyclone", spellID = 1289916 },
+    { name = "Cyclonic Winds", spellID = 1289941 },
+    { name = "Enfeeble", spellID = 1290040 },
+    { name = "Debilitate", spellID = 1293874 },
+    { name = "Crystallize", spellID = 1293889 },
+    { name = "Strength of the Moon", spellID = 1307848 },
+    { name = "Righteous Indignation", spellID = 1317271 },
+    { name = "Righteous Indignation", spellID = 1317272 },
+    { name = "Moonfire", spellID = 1331079 },
+})
+
+addAbilities(254160, {
+    { name = "Glaive", spellID = 1288471 },
+    { name = "Lucent Beam", spellID = 1288490 },
+    { name = "Lucent Beam", spellID = 1300821 },
+    { name = "Lunar Rage", spellID = 1306794 },
+    { name = "Lunar Rage", spellID = 1306811 },
+    { name = "Strength of the Moon", spellID = 1307848 },
+    { name = "Crystallize", spellID = 1315286 },
+})
+
+addAbilities(254161, {
+    { name = "Glaive", spellID = 1288471 },
+    { name = "Lucent Beam", spellID = 1288490 },
+    { name = "Lucent Beam", spellID = 1300821 },
+    { name = "Lunar Rage", spellID = 1306794 },
+    { name = "Lunar Rage", spellID = 1306811 },
+    { name = "Strength of the Moon", spellID = 1307848 },
+    { name = "Crystallize", spellID = 1315286 },
+})
+
+addAbilities(254472, {
+    { name = "Piercing Wail", spellID = 1287735 },
+})
+
 addAbilities(255109, {
     { name = "Knock Away", spellID = 10101 },
     { name = "Dazed", spellID = 1604 },
@@ -30445,12 +30801,96 @@ addAbilities(256418, {
     { name = "Camp Benefits", spellID = 1229741, iconName = "inv_camelot_camping_campbenefits", schoolMask = 1 },
 })
 
+addAbilities(256461, {
+    { name = "Corrosive Acid Breath", spellID = 20667 },
+})
+
+addAbilities(256470, {
+    { name = "War Stomp", spellID = 45 },
+    { name = "Entangling Roots", spellID = 11922 },
+})
+
+addAbilities(256477, {
+    { name = "Faerie Fire", spellID = 1289452 },
+    { name = "Wrath", spellID = 1331071 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(256478, {
+    { name = "Deep Wound", spellID = 412613 },
+    { name = "Bear Form", spellID = 1289546 },
+    { name = "Roar", spellID = 1289610 },
+    { name = "Righteous Indignation", spellID = 1317271 },
+    { name = "Righteous Indignation", spellID = 1317272 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(256479, {
+    { name = "Frost Aura", spellID = 1284377 },
+    { name = "Frost Nova", spellID = 1289447 },
+    { name = "Frostbolt Volley", spellID = 1289448 },
+    { name = "Strength of the Moon", spellID = 1307848 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(256480, {
+    { name = "Enrage", spellID = 8599 },
+})
+
+addAbilities(256481, {
+    { name = "Strength of the Moon", spellID = 1307848 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(256490, {
+    { name = "Deep Wound", spellID = 412613 },
+    { name = "Glaive", spellID = 1289449 },
+    { name = "Strength of the Moon", spellID = 1307848 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(256500, {
+    { name = "Demoralizing Roar", spellID = 15971 },
+    { name = "Dazed", spellID = 1604 },
+    { name = "Strength of the Moon", spellID = 1307848 },
+})
+
+addAbilities(256502, {
+    { name = "Rend", spellID = 13443 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(256503, {
+    { name = "Exploit Weakness", spellID = 8355 },
+    { name = "Rake", spellID = 24332 },
+    { name = "Ravage", spellID = 24333 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(256506, {
+    { name = "Multi-Shot", spellID = 21390 },
+    { name = "Strength of the Moon", spellID = 1307848 },
+    { name = "Rain of Arrows", spellID = 1323243 },
+    { name = "Shoot", spellID = 1323246 },
+})
+
 addAbilities(256629, {
     { name = "Healing Wave", spellID = 11986, fallbackDescription = "Calls upon Nature magic to heal an ally.", iconName = "spell_nature_magicimmunity", schoolMask = 8 },
 })
 
+addAbilities(256654, {
+    { name = "Detonate", spellID = 1269508 },
+    { name = "Fixate", spellID = 1327369 },
+})
+
 addAbilities(256797, {
     { name = "Curse of Twilight", spellID = 1305819 },
+})
+
+addAbilities(256819, {
+    { name = "Birth", spellID = 26586 },
+    { name = "Malady", spellID = 1270427 },
+    { name = "Righteous Indignation", spellID = 1317272 },
 })
 
 addAbilities(256881, {
@@ -30485,8 +30925,27 @@ addAbilities(257034, {
     { name = "Shadow Bolt", spellID = 9613, fallbackDescription = "Hurls a bolt of dark magic at an enemy, inflicting Shadow damage.", iconName = "spell_shadow_shadowbolt", schoolMask = 32 },
 })
 
+addAbilities(257210, {
+    { name = "Crushing Embrace", spellID = 1331365 },
+    { name = "Crushing Embrace", spellID = 1334278 },
+    { name = "Righteous Indignation", spellID = 1317272 },
+})
+
 addAbilities(257250, {
     { name = "Kick", spellID = 11978, fallbackDescription = "Kicks an enemy for 2 damage, interrupting the spell being cast for 6 sec.", iconName = "ability_kick", schoolMask = 1 },
+})
+
+addAbilities(257495, {
+    { name = "Writhing Agony", spellID = 1271867 },
+    { name = "Writhing Agony", spellID = 1271868 },
+})
+
+addAbilities(257638, {
+    { name = "Rain of Arrows", spellID = 1272606 },
+    { name = "Ricochet", spellID = 1272758 },
+    { name = "Charged Shot", spellID = 1272771 },
+    { name = "Elune's Grace", spellID = 1272794 },
+    { name = "Shoot", spellID = 1272941 },
 })
 
 addAbilities(257861, {
@@ -30764,6 +31223,119 @@ addAbilities(259758, {
     { name = "War Stomp", spellID = 45, fallbackDescription = "Knocks nearby enemies back.", iconName = "ability_bullrush", schoolMask = 1 },
 })
 
+addAbilities(259866, {
+    { name = "Summon Tears", spellID = 1293400 },
+    { name = "Merciless Flood", spellID = 1293569 },
+    { name = "Hydraulic Press", spellID = 1293599 },
+    { name = "Violent Swell", spellID = 1293604 },
+    { name = "Power Overwhelming", spellID = 1311134 },
+    { name = "Berserk", spellID = 1335469 },
+})
+
+addAbilities(259867, {
+    { name = "Bitter Cold", spellID = 1302609 },
+    { name = "Rime Slam", spellID = 1302623 },
+    { name = "Snowlder Toss", spellID = 1302766 },
+    { name = "Snowlder Toss", spellID = 1302770 },
+    { name = "Snowlder Toss", spellID = 1302846 },
+    { name = "Frigid Squall", spellID = 1302882 },
+    { name = "Stalagmite Upheaval", spellID = 1302987 },
+    { name = "Stalagmite Upheaval", spellID = 1302989 },
+    { name = "Furious Smash", spellID = 1304936 },
+    { name = "Stalagmite Upheaval", spellID = 1305105 },
+    { name = "Snowdrift", spellID = 1305338 },
+    { name = "Blizzard", spellID = 1311628 },
+})
+
+addAbilities(259902, {
+    { name = "Coiled Gallows", spellID = 1308194 },
+    { name = "Fixate", spellID = 1308207 },
+    { name = "Enrage", spellID = 1311115 },
+})
+
+addAbilities(259904, {
+    { name = "Summon Totem", spellID = 1298801 },
+    { name = "Furious Assault", spellID = 1299004 },
+    { name = "Chain Lightning", spellID = 1302131 },
+    { name = "Totemic Resurgence", spellID = 1302496 },
+    { name = "Berserk", spellID = 26662 },
+    { name = "Righteous Indignation", spellID = 1317271 },
+    { name = "Righteous Indignation", spellID = 1317272 },
+})
+
+addAbilities(259905, {
+    { name = "Touch of Weakness", spellID = 19254 },
+    { name = "Primal Attraction", spellID = 1292375 },
+    { name = "Out With a Bang", spellID = 1292397 },
+    { name = "Out With a Bang", spellID = 1292406 },
+    { name = "Wicked Discharge", spellID = 1292412 },
+    { name = "Ravish", spellID = 1292465 },
+    { name = "Passion Nova", spellID = 1293180 },
+    { name = "Love Crazed", spellID = 1309016 },
+    { name = "Flame Shock", spellID = 8050 },
+    { name = "Moonfire", spellID = 8924 },
+    { name = "Gift of Arthas", spellID = 11374 },
+    { name = "Serpent Sting", spellID = 13553 },
+    { name = "Frost Trap", spellID = 13810 },
+    { name = "Shadow Weaving", spellID = 15258 },
+    { name = "Freeze", spellID = 27868 },
+    { name = "Rebuked", spellID = 1302715 },
+})
+
+addAbilities(259906, {
+    { name = "Frost Trap", spellID = 13810 },
+    { name = "Freeze", spellID = 27868 },
+    { name = "Primal Attraction", spellID = 1292376 },
+    { name = "Out With a Bang", spellID = 1292406 },
+    { name = "Out With a Bang", spellID = 1292407 },
+    { name = "Wicked Discharge", spellID = 1292412 },
+    { name = "Ravish", spellID = 1292465 },
+    { name = "Passion Nova", spellID = 1293180 },
+    { name = "Love Crazed", spellID = 1309016 },
+    { name = "Faerie Fire", spellID = 770 },
+    { name = "Serpent Sting", spellID = 13553 },
+    { name = "Shadow Weaving", spellID = 15258 },
+    { name = "Touch of Weakness", spellID = 19254 },
+})
+
+addAbilities(259907, {
+    { name = "Amethyst Attunement", spellID = 1304518 },
+    { name = "Amethyst Expulsion", spellID = 1305127 },
+    { name = "Geode Pulse", spellID = 1305867 },
+    { name = "Crystal Breaker", spellID = 1322304 },
+})
+
+addAbilities(259911, {
+    { name = "Runic Tempest", spellID = 1295651 },
+    { name = "Runic Tempest", spellID = 1295659 },
+    { name = "Arcane Orb", spellID = 1295752 },
+    { name = "Arcane Orb", spellID = 1295764 },
+    { name = "Runic Tempest", spellID = 1296873 },
+    { name = "Inexorable Advance", spellID = 1296945 },
+    { name = "Arcane Orb", spellID = 1297881 },
+    { name = "Inexorable Advance", spellID = 1297898 },
+    { name = "Overflowing Mana", spellID = 1297905 },
+    { name = "Time Stop", spellID = 1297966 },
+    { name = "Open Portal", spellID = 1297971 },
+    { name = "Arcane Vulnerability", spellID = 1298674 },
+})
+
+addAbilities(259912, {
+    { name = "Avatar of Vengeance", spellID = 1285606 },
+    { name = "Avatar of Vengeance", spellID = 1285610 },
+    { name = "Shadow Strike", spellID = 1292387 },
+    { name = "Fan of Knives", spellID = 1292396 },
+    { name = "Blink", spellID = 1292467 },
+    { name = "Forceful Kick", spellID = 1292753 },
+    { name = "Avatar of Vengeance", spellID = 1292836 },
+    { name = "Enveloping Shadows", spellID = 1292989 },
+    { name = "Deepening Shadows", spellID = 1293002 },
+    { name = "Avatar of Vengeance", spellID = 1295565 },
+    { name = "Shadow Barrage", spellID = 1305053 },
+    { name = "Shadow Pool", spellID = 1305343 },
+    { name = "Traps of Night", spellID = 1295482 },
+})
+
 addAbilities(259979, {
     { name = "Poisonous Stab", spellID = 7357 },
     { name = "Shadow Shell", spellID = 1283366 },
@@ -30794,6 +31366,21 @@ addAbilities(260096, {
     { name = "Frostbolt", spellID = 9672 },
     { name = "Healing Wave", spellID = 1282611 },
     { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(260151, {
+    { name = "Blizzard", spellID = 1300329 },
+})
+
+addAbilities(260152, {
+    { name = "Righteous Indignation", spellID = 1317271 },
+    { name = "Righteous Indignation", spellID = 1317272 },
+})
+
+addAbilities(260154, {
+    { name = "Frost Nova", spellID = 1300193 },
+    { name = "Frost Aura", spellID = 1300230 },
+    { name = "Frost Aura", spellID = 1334683 },
 })
 
 addAbilities(260202, {
@@ -30881,13 +31468,49 @@ addAbilities(260429, {
     { name = "Shoot", spellID = 6660, fallbackDescription = "Shoots at an enemy, inflicting Physical damage.", iconName = "ability_marksmanship", schoolMask = 1 },
 })
 
+addAbilities(260433, {
+    { name = "Curative Spores", spellID = 1295371 },
+    { name = "Putrescent Aura", spellID = 1295487 },
+    { name = "Deep Wound", spellID = 412613 },
+})
+
+addAbilities(260455, {
+    { name = "Lunar Cascade", spellID = 1283843 },
+    { name = "Lunar Cascade", spellID = 1283850 },
+})
+
 addAbilities(260468, {
     { name = "Head Smash", spellID = 1291712 },
     { name = "Dazed", spellID = 1604 },
 })
 
+addAbilities(260575, {
+    { name = "Deep Wound", spellID = 412613 },
+})
+
 addAbilities(260626, {
     { name = "Camp Benefits", spellID = 1229741, iconName = "inv_camelot_camping_campbenefits", schoolMask = 1 },
+})
+
+addAbilities(260779, {
+    { name = "Cleave", spellID = 19632 },
+    { name = "Sweeping Slam", spellID = 25322 },
+    { name = "War Stomp", spellID = 1323209 },
+    { name = "Dazed", spellID = 1604 },
+    { name = "Deep Wound", spellID = 412613 },
+})
+
+addAbilities(260786, {
+    { name = "Heavy Stomp", spellID = 1284381 },
+    { name = "Dazed", spellID = 1604 },
+    { name = "Strength of the Moon", spellID = 1307848 },
+})
+
+addAbilities(260787, {
+    { name = "Thrash", spellID = 3391 },
+    { name = "Rend", spellID = 13445 },
+    { name = "Cleave", spellID = 19632 },
+    { name = "Dazed", spellID = 1604 },
 })
 
 addAbilities(260796, {
@@ -31076,6 +31699,16 @@ addAbilities(261786, {
     { name = "Dazed", spellID = 1604 },
 })
 
+addAbilities(261790, {
+    { name = "Arcane Bloom", spellID = 1291143 },
+    { name = "Phasic Rend", spellID = 1291146 },
+    { name = "Prismatic Aegis", spellID = 1291148 },
+    { name = "Prismatic Aegis", spellID = 1291149 },
+    { name = "Prismatic Aegis", spellID = 1291152 },
+    { name = "Arcane Bloom", spellID = 1313321 },
+    { name = "Arcane Bloom", spellID = 1313330 },
+})
+
 addAbilities(261809, {
     { name = "Powerful Slam", spellID = 1290463, fallbackDescription = "Nanaya slams the ground, causing a powerful shockwave that stuns enemies within 15 yds for 2 sec.", iconName = "spell_frost_stun", schoolMask = 1 },
     { name = "Sonic Screech", spellID = 1290464, fallbackDescription = "A Sonic Shockwave that deals 35 Physical damage to all enemies in its path.", iconName = "ability_vehicle_sonicshockwave", schoolMask = 1 },
@@ -31239,6 +31872,17 @@ addAbilities(262397, {
     { name = "Rend", spellID = 6548 },
 })
 
+addAbilities(262443, {
+    { name = "Pierce Armor", spellID = 1310195 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(262445, {
+    { name = "Tendon Rip", spellID = 3604 },
+    { name = "Rend", spellID = 13445 },
+    { name = "Dazed", spellID = 1604 },
+})
+
 addAbilities(262682, {
     { name = "Poison Shock", spellID = 22595 },
     { name = "Dazed", spellID = 1604 },
@@ -31287,10 +31931,35 @@ addAbilities(263229, {
     { name = "Dazed", spellID = 1604 },
 })
 
+addAbilities(263294, {
+    { name = "Renew", spellID = 1289450 },
+    { name = "Starfall", spellID = 1300354 },
+    { name = "Starfall", spellID = 1300361 },
+    { name = "Strength of the Moon", spellID = 1307848 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(263298, {
+    { name = "Faerie Fire", spellID = 1289452 },
+    { name = "Righteous Indignation", spellID = 1317271 },
+    { name = "Righteous Indignation", spellID = 1317272 },
+    { name = "Wrath", spellID = 1331071 },
+    { name = "Dazed", spellID = 1604 },
+})
+
 addAbilities(263315, {
     { name = "Dazed", spellID = 1604 },
     { name = "Pierce Armor", spellID = 6016, fallbackDescription = "Reduces an enemy's armor by 50% for 20 sec.", iconName = "spell_shadow_vampiricaura", schoolMask = 1 },
     { name = "Rend Flesh", spellID = 3147, fallbackDescription = "Inflicts 1 damage to an enemy every 3 sec. for 12 sec.", iconName = "ability_ghoulfrenzy", schoolMask = 1 },
+})
+
+addAbilities(263338, {
+    { name = "Wrath", spellID = 1289530 },
+    { name = "Blooming Rot", spellID = 1289531 },
+    { name = "Dazed", spellID = 1604 },
+    { name = "Deep Wound", spellID = 412613 },
+    { name = "Righteous Indignation", spellID = 1317271 },
+    { name = "Righteous Indignation", spellID = 1317272 },
 })
 
 addAbilities(263380, {
@@ -31323,11 +31992,21 @@ addAbilities(263397, {
     { name = "You're Infected!", spellID = 43958 },
 })
 
+addAbilities(263407, {
+    { name = "Terrifying Howl", spellID = 8715 },
+    { name = "Dazed", spellID = 1604 },
+})
+
 addAbilities(263438, {
     { name = "Fireball", spellID = 20793 },
     { name = "Summon Fiery Assistant", spellID = 1291218 },
     { name = "Dazed", spellID = 1604 },
     { name = "You're Infected!", spellID = 43958 },
+})
+
+addAbilities(263450, {
+    { name = "Mistrot", spellID = 1293928 },
+    { name = "Dazed", spellID = 1604 },
 })
 
 addAbilities(263466, {
@@ -31373,10 +32052,41 @@ addAbilities(263935, {
     { name = "Rend", spellID = 13443, fallbackDescription = "Inflicts Physical damage to an enemy every 3 sec. for 15 sec.", iconName = "ability_gouge", schoolMask = 1 },
 })
 
+addAbilities(264006, {
+    { name = "Arcane Bloom", spellID = 1291145 },
+})
+
 addAbilities(264082, {
     { name = "Poison", spellID = 744, fallbackDescription = "Inflicts Nature damage to an enemy every 3 sec. for 30 sec.", iconName = "spell_nature_corrosivebreath", schoolMask = 8 },
     { name = "Web", spellID = 745, fallbackDescription = "Casts a web over an enemy, immobilizing it for 10 sec.", iconName = "ability_ensnare", schoolMask = 1 },
     { name = "Necrotic Poison", spellID = 1291932, iconName = "ability_creature_poison_03", schoolMask = 8 },
+})
+
+addAbilities(264133, {
+    { name = "Glaive", spellID = 1289449 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(264134, {
+    { name = "Poison Spear", spellID = 1294189 },
+    { name = "Slow Poison", spellID = 1294208 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(264135, {
+    { name = "Bear Form", spellID = 1294092 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(264137, {
+    { name = "Time-Lost Arrow", spellID = 1294122 },
+    { name = "Righteous Indignation", spellID = 1317272 },
+})
+
+addAbilities(264138, {
+    { name = "Righteous Indignation", spellID = 1317272 },
+    { name = "Dazed", spellID = 1604 },
+    { name = "Righteous Indignation", spellID = 1317271 },
 })
 
 addAbilities(264172, {
@@ -31389,12 +32099,30 @@ addAbilities(264177, {
     { name = "Dazed", spellID = 1604 },
 })
 
+addAbilities(264192, {
+    { name = "Frenzy", spellID = 1321907 },
+    { name = "Dazed", spellID = 1604 },
+    { name = "Righteous Indignation", spellID = 1317271 },
+    { name = "Righteous Indignation", spellID = 1317272 },
+})
+
+addAbilities(264193, {
+    { name = "Banshee Curse", spellID = 1321914 },
+    { name = "Anti-Magic Shell", spellID = 1321919 },
+    { name = "Banshee Wail", spellID = 1321922 },
+    { name = "Dazed", spellID = 1604 },
+})
+
 addAbilities(264508, {
     { name = "Blackthorne's Ward", spellID = 1326056, iconName = "ability_vehicle_shellshieldgenerator_green", schoolMask = 8 },
     { name = "Wrath", spellID = 9739, fallbackDescription = "Hurls a bolt of lightning at an enemy, inflicting Nature damage.", iconName = "spell_nature_lightning", schoolMask = 8 },
     { name = "Sleep", spellID = 20989, fallbackDescription = "Puts an enemy to sleep for up to 10 sec. Any damage caused will awaken the target. Only one target can be asleep at a time.", iconName = "spell_nature_sleep", schoolMask = 32 },
     { name = "Moonfire", spellID = 24957, fallbackDescription = "Burns the enemy for Arcane damage and inflicts additional damage over 12 sec.", iconName = "spell_nature_starfall", schoolMask = 64 },
     { name = "Vigilant", spellID = 1326064, iconName = "inv_torch_lit", schoolMask = 1 },
+})
+
+addAbilities(264530, {
+    { name = "Shadow Sphere", spellID = 1292604 },
 })
 
 addAbilities(264570, {
@@ -31408,14 +32136,137 @@ addAbilities(264773, {
     { name = "Dazed", spellID = 1604 },
 })
 
+addAbilities(264850, {
+    { name = "Lunar Guidance", spellID = 1289135 },
+    { name = "Savage Guidance", spellID = 1289139 },
+    { name = "Strength of the Moon", spellID = 1307848 },
+    { name = "Blooming Rot", spellID = 1289532 },
+})
+
+addAbilities(264891, {
+    { name = "Fel Drenched", spellID = 1311670 },
+})
+
+addAbilities(265016, {
+    { name = "Shadow Bolt Volley", spellID = 9081 },
+    { name = "Emanating Mist", spellID = 1293801 },
+    { name = "Dazed", spellID = 1604 },
+    { name = "Deep Wound", spellID = 412613 },
+})
+
+addAbilities(265018, {
+    { name = "Ferocious Rush", spellID = 1293940 },
+    { name = "Dazed", spellID = 1604 },
+})
+
 addAbilities(265155, {
     { name = "Lightning Bolt", spellID = 9532 },
     { name = "Healing Wave", spellID = 26097 },
 })
 
+addAbilities(265236, {
+    { name = "Freezing Trap", spellID = 1294353 },
+    { name = "Freezing Trap", spellID = 1294444 },
+})
+
+addAbilities(265265, {
+    { name = "Corrosive Breath", spellID = 1294601 },
+})
+
+addAbilities(265271, {
+    { name = "Shadowmeld", spellID = 1294462 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(265272, {
+    { name = "Multi-Shot", spellID = 21390 },
+    { name = "Rain of Arrows", spellID = 1323243 },
+    { name = "Shoot", spellID = 1323246 },
+    { name = "Dazed", spellID = 1604 },
+    { name = "Deep Wound", spellID = 412613 },
+})
+
+addAbilities(265462, {
+    { name = "Umbral Collapse", spellID = 1271567 },
+    { name = "Umbral Collapse", spellID = 1294914 },
+    { name = "Gravity Well", spellID = 1294928 },
+})
+
+addAbilities(265464, {
+    { name = "Collapsing Star", spellID = 1271357 },
+    { name = "Collapsing Star", spellID = 1271414 },
+})
+
+addAbilities(265648, {
+    { name = "Curative Spores", spellID = 1295366 },
+})
+
+addAbilities(265694, {
+    { name = "Poison Charge", spellID = 28431 },
+    { name = "Deep Wound", spellID = 412613 },
+    { name = "Poison Charge", spellID = 1336299 },
+})
+
 addAbilities(265701, {
     { name = "Hammer of Justice", spellID = 13005, fallbackDescription = "Stuns an enemy, rendering it unable to move or attack for 4 sec.", iconName = "spell_holy_sealofmight", schoolMask = 2 },
     { name = "Holy Strike", spellID = 1280354, fallbackDescription = "Consecrates the caster's weapon, inflicting 12 to 18 additional damage on its next attack. All damage inflicted is based on Holy magic.", iconName = "ability_thunderbolt", schoolMask = 2 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(265713, {
+    { name = "Trample", spellID = 5568 },
+    { name = "Forceful Howl", spellID = 30121 },
+    { name = "Curative Spores", spellID = 1295371 },
+})
+
+addAbilities(265728, {
+    { name = "Arcane Cascade", spellID = 1295636 },
+    { name = "Arcane Cascade", spellID = 1295641 },
+    { name = "Astral Presence", spellID = 1297871 },
+    { name = "Inexorable Advance", spellID = 1297898 },
+})
+
+addAbilities(266025, {
+    { name = "Camp Benefits", spellID = 1229741 },
+    { name = "Strength of the Moon", spellID = 1307848 },
+})
+
+addAbilities(266586, {
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(266590, {
+    { name = "Smash", spellID = 18944 },
+    { name = "Knock Away", spellID = 18945 },
+    { name = "Deep Wound", spellID = 412613 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(266592, {
+    { name = "Deep Wound", spellID = 412613 },
+    { name = "Frost Breath", spellID = 1334651 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(266595, {
+    { name = "Regrowth", spellID = 1300581 },
+    { name = "Fury of the Deep Scar", spellID = 1300595 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(266598, {
+    { name = "Execute", spellID = 1300599 },
+    { name = "War Stomp", spellID = 1300625 },
+    { name = "Cleave", spellID = 1300626 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(266605, {
+    { name = "Poison Charge", spellID = 1300429 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(266607, {
     { name = "Dazed", spellID = 1604 },
 })
 
@@ -31452,6 +32303,95 @@ addAbilities(267310, {
 addAbilities(267314, {
     { name = "Dazed", spellID = 1604 },
     { name = "Rend", spellID = 12054 },
+})
+
+addAbilities(267527, {
+    { name = "Healing Ward", spellID = 1299898 },
+    { name = "Fire Nova Totem", spellID = 1299900 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(267528, {
+    { name = "Rage of the Blackmaw", spellID = 1299877 },
+    { name = "Charge", spellID = 1299880 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(267530, {
+    { name = "Curse of Weakness", spellID = 1299893 },
+    { name = "Shadow Bolt Volley", spellID = 1299896 },
+    { name = "Dazed", spellID = 1604 },
+    { name = "Deep Wound", spellID = 412613 },
+})
+
+addAbilities(267531, {
+    { name = "Strike", spellID = 11976 },
+    { name = "Rend", spellID = 11977 },
+    { name = "Rage of the Blackmaw", spellID = 1299877 },
+    { name = "Rend Flesh", spellID = 1334689 },
+    { name = "Dazed", spellID = 1604 },
+    { name = "Deep Wound", spellID = 412613 },
+})
+
+addAbilities(267532, {
+    { name = "Bloodlust", spellID = 1299956 },
+    { name = "Healing Wave", spellID = 1299958 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(267533, {
+    { name = "Deep Wound", spellID = 412613 },
+    { name = "Mortal Wound", spellID = 1299876 },
+    { name = "Rage of the Blackmaw", spellID = 1299877 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(267535, {
+    { name = "Furious Swipes", spellID = 1299778 },
+    { name = "Rage of the Blackmaw", spellID = 1299877 },
+    { name = "Dazed", spellID = 1604 },
+    { name = "Deep Wound", spellID = 412613 },
+})
+
+addAbilities(267629, {
+    { name = "Dazed", spellID = 1604 },
+    { name = "Righteous Indignation", spellID = 1317271 },
+    { name = "Righteous Indignation", spellID = 1317272 },
+})
+
+addAbilities(267799, {
+    { name = "Shoot", spellID = 1299952 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(267834, {
+    { name = "Shockwave", spellID = 1300403 },
+    { name = "Crystal Shock", spellID = 1300405 },
+})
+
+addAbilities(267967, {
+    { name = "Glaive", spellID = 1300342 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(267968, {
+    { name = "Poisoned Knife", spellID = 1300347 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(267969, {
+    { name = "Renew", spellID = 1300352 },
+    { name = "Prayer of Healing", spellID = 1334652 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(267979, {
+    { name = "Shoot", spellID = 1300398 },
+})
+
+addAbilities(268017, {
+    { name = "Berserk", spellID = 1300380 },
+    { name = "Rend", spellID = 1300383 },
 })
 
 addAbilities(268231, {
@@ -31522,6 +32462,16 @@ addAbilities(268624, {
     { name = "Sinister Strike", spellID = 1757 },
 })
 
+addAbilities(268677, {
+    { name = "Lunar Guidance", spellID = 1289135 },
+    { name = "Savage Guidance", spellID = 1289139 },
+    { name = "Strength of the Moon", spellID = 1307848 },
+})
+
+addAbilities(268744, {
+    { name = "Strength of the Moon", spellID = 1307848 },
+})
+
 addAbilities(268834, {
     { name = "Pierce Armor", spellID = 1291730 },
     { name = "Dazed", spellID = 1604 },
@@ -31542,6 +32492,11 @@ addAbilities(268865, {
 addAbilities(268878, {
     { name = "Dying Throes", spellID = 1302787 },
     { name = "Maggot Slime", spellID = 1302838 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(269090, {
+    { name = "Plague Mind", spellID = 1303209 },
     { name = "Dazed", spellID = 1604 },
 })
 
@@ -31576,6 +32531,17 @@ addAbilities(269756, {
     { name = "Earth Shock", spellID = 25025, fallbackDescription = "Shocks an enemy with concussive force, inflicting Nature damage and interrupting the spell being cast for 2 sec.", iconName = "spell_nature_earthshock", schoolMask = 8 },
 })
 
+addAbilities(269795, {
+    { name = "Deceived", spellID = 1305422 },
+})
+
+addAbilities(269862, {
+    { name = "Lunar Guidance", spellID = 1289135 },
+    { name = "Savage Guidance", spellID = 1289139 },
+    { name = "Fireball", spellID = 1305748 },
+    { name = "Strength of the Moon", spellID = 1307848 },
+})
+
 addAbilities(270094, {
     { name = "Lizard Bolt", spellID = 5401, fallbackDescription = "Inflicts 8 to 12 Nature damage to an enemy.", iconName = "spell_nature_lightning", schoolMask = 8 },
     { name = "Head Butt", spellID = 6730, fallbackDescription = "Stuns an enemy, rendering it unable to move or attack for 2 sec.", iconName = "inv_gauntlets_05", schoolMask = 1 },
@@ -31603,9 +32569,38 @@ addAbilities(270667, {
     { name = "Renew", spellID = 8362, fallbackDescription = "Heals an ally for 5 damage every 3 sec. for 20 sec.", iconName = "spell_holy_renew", schoolMask = 2 },
 })
 
+addAbilities(270731, {
+    { name = "Strength of the Moon", spellID = 1307848 },
+    { name = "Crystallize", spellID = 1315286 },
+    { name = "Dazed", spellID = 1604 },
+    { name = "Righteous Indignation", spellID = 1317271 },
+    { name = "Righteous Indignation", spellID = 1317272 },
+})
+
+addAbilities(270764, {
+    { name = "Faerie Fire", spellID = 1289452 },
+    { name = "Strength of the Moon", spellID = 1307848 },
+    { name = "Debilitate", spellID = 1307882 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(270765, {
+    { name = "Strength of the Moon", spellID = 1307848 },
+    { name = "Berserk", spellID = 1331089 },
+    { name = "Dazed", spellID = 1604 },
+})
+
 addAbilities(270892, {
     { name = "Stone Skin", spellID = 5810, iconName = "ability_golemthunderclap", schoolMask = 1 },
     { name = "Lock Down", spellID = 9576, fallbackDescription = "Immobilizes the caster and increases the Physical damage it deals by 50 for 10 sec.", iconName = "inv_gizmo_01", schoolMask = 1 },
+})
+
+addAbilities(271308, {
+    { name = "Berserk", spellID = 26662 },
+    { name = "Dreadful Pierce", spellID = 1292327 },
+    { name = "Ruinous Blight", spellID = 1292328 },
+    { name = "Righteous Indignation", spellID = 1317271 },
+    { name = "Righteous Indignation", spellID = 1317272 },
 })
 
 addAbilities(271334, {
@@ -31614,6 +32609,60 @@ addAbilities(271334, {
 
 addAbilities(271336, {
     { name = "Lash", spellID = 6607, fallbackDescription = "Stuns an enemy for 2 sec. and has a chance to disarm.", iconName = "ability_criticalstrike", schoolMask = 1 },
+})
+
+addAbilities(271356, {
+    { name = "Smash", spellID = 1334648 },
+    { name = "Knock Away", spellID = 1334649 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(271381, {
+    { name = "Deep Wound", spellID = 412613 },
+})
+
+addAbilities(271405, {
+    { name = "Rage of the Blackmaw", spellID = 1299877 },
+    { name = "Banish", spellID = 1308855 },
+    { name = "Curse of Doom", spellID = 1308856 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(271411, {
+    { name = "Shadow Bolt", spellID = 1308667 },
+    { name = "Curse of Blood", spellID = 1308668 },
+    { name = "Dazed", spellID = 1604 },
+    { name = "Deep Wound", spellID = 412613 },
+})
+
+addAbilities(271412, {
+    { name = "Dazed", spellID = 1604 },
+    { name = "Deep Wound", spellID = 412613 },
+})
+
+addAbilities(271413, {
+    { name = "Mana Burn", spellID = 1308860 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(271418, {
+    { name = "Fireball", spellID = 9053 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(271419, {
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(271484, {
+    { name = "Mark of the Raven", spellID = 1308915 },
+    { name = "Mark of the Raven", spellID = 1310753 },
+    { name = "[DNT] Line of Sight tracker", spellID = 1335551 },
+})
+
+addAbilities(271494, {
+    { name = "Mortal Strike", spellID = 1308857 },
+    { name = "Dazed", spellID = 1604 },
 })
 
 addAbilities(271587, {
@@ -31655,6 +32704,12 @@ addAbilities(271784, {
 
 addAbilities(271866, {
     { name = "Camp Benefits", spellID = 1229741, iconName = "inv_camelot_camping_campbenefits", schoolMask = 1 },
+})
+
+addAbilities(272012, {
+    { name = "Lunar Guidance", spellID = 1289135 },
+    { name = "Savage Guidance", spellID = 1289139 },
+    { name = "Strength of the Moon", spellID = 1307848 },
 })
 
 addAbilities(272260, {
@@ -31706,9 +32761,33 @@ addAbilities(272401, {
     { name = "Sonic Burst", spellID = 8281, fallbackDescription = "Inflicts normal damage plus 3 on nearby enemies, preventing them from spellcasting for 10 sec.", iconName = "spell_shadow_teleport", schoolMask = 1 },
 })
 
+addAbilities(272552, {
+    { name = "Mark of the Raven", spellID = 1308915 },
+    { name = "Mark of the Raven", spellID = 1310753 },
+    { name = "[DNT] Line of Sight tracker", spellID = 1335551 },
+})
+
+addAbilities(272553, {
+    { name = "Mark of the Raven", spellID = 1308915 },
+    { name = "Mark of the Raven", spellID = 1310753 },
+    { name = "[DNT] Line of Sight tracker", spellID = 1335551 },
+})
+
 addAbilities(272561, {
     { name = "Leech Poison", spellID = 1312869 },
     { name = "Poison Shock", spellID = 1312870 },
+})
+
+addAbilities(273463, {
+    { name = "Crystal Wall", spellID = 1313139 },
+})
+
+addAbilities(273982, {
+    { name = "[DNT] Herb Event", spellID = 1314174 },
+})
+
+addAbilities(274411, {
+    { name = "Spore Explosion", spellID = 1315458 },
 })
 
 addAbilities(274715, {
@@ -31760,6 +32839,12 @@ addAbilities(275174, {
     { name = "Blackthorne's Ward", spellID = 1326056 },
 })
 
+addAbilities(275929, {
+    { name = "Lunar Guidance", spellID = 1289135 },
+    { name = "Savage Guidance", spellID = 1289139 },
+    { name = "Dazed", spellID = 1604 },
+})
+
 addAbilities(276101, {
     { name = "Deafening Screech", spellID = 3589, fallbackDescription = "Silences nearby enemies, preventing them from casting spells for 8 sec.", iconName = "spell_shadow_auraofdarkness", schoolMask = 32 },
 })
@@ -31768,12 +32853,55 @@ addAbilities(276246, {
     { name = "Blood Tap", spellID = 7122, fallbackDescription = "Drains 20 health from an enemy, healing the caster for up to twice that amount.", iconName = "ability_racial_cannibalize", schoolMask = 32 },
 })
 
+addAbilities(276773, {
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(276774, {
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(276781, {
+    { name = "Disease Cloud", spellID = 1321936 },
+    { name = "Disease Cloud", spellID = 1321937 },
+    { name = "Knockdown", spellID = 1321938 },
+    { name = "Dazed", spellID = 1604 },
+})
+
+addAbilities(276806, {
+    { name = "Immolation", spellID = 1321999 },
+    { name = "Flame Buffet", spellID = 1322001 },
+    { name = "Dazed", spellID = 1604 },
+    { name = "Deep Wound", spellID = 412613 },
+})
+
 addAbilities(277474, {
     { name = "Dazed", spellID = 1604 },
 })
 
 addAbilities(277645, {
     { name = "Infected Bite", spellID = 7367, fallbackDescription = "Inflicts 15 Nature damage to an enemy every 10 sec. and increases the Physical damage it takes by 5 for 3 min.", iconName = "spell_shadow_callofbone", schoolMask = 8 },
+})
+
+addAbilities(277690, {
+    { name = "Blink", spellID = 1324299 },
+    { name = "Arcane Jaunt", spellID = 1324306 },
+    { name = "Arcane Bolt", spellID = 1327506 },
+})
+
+addAbilities(277691, {
+    { name = "Hurricane", spellID = 1289129 },
+    { name = "Hurricane", spellID = 1289130 },
+    { name = "Tranquility", spellID = 1324542 },
+})
+
+addAbilities(277865, {
+    { name = "[DNT] Gusting Wind", spellID = 1335354 },
+})
+
+addAbilities(278025, {
+    { name = "Lunar Guidance", spellID = 1289135 },
+    { name = "Savage Guidance", spellID = 1289139 },
 })
 
 addAbilities(278305, {

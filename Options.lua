@@ -110,13 +110,16 @@ local function getDatabase()
     end
     if ForeverNPCAbilitiesDB.dungeonLayout ~= "CLASSIC"
         and ForeverNPCAbilitiesDB.dungeonLayout ~= "LIST_PANEL"
-        and ForeverNPCAbilitiesDB.dungeonLayout ~= "LIST_TOOLTIP"
-        and ForeverNPCAbilitiesDB.dungeonLayout ~= "LIST_SELECT"
+        and ForeverNPCAbilitiesDB.dungeonLayout ~= "LIST_COMBINED"
     then
-        ForeverNPCAbilitiesDB.dungeonLayout = "LIST_TOOLTIP"
+        ForeverNPCAbilitiesDB.dungeonLayout = "LIST_COMBINED"
     end
-    if type(ForeverNPCAbilitiesDB.dungeonFramelessAbilities) ~= "boolean" then
-        ForeverNPCAbilitiesDB.dungeonFramelessAbilities = false
+    if type(ForeverNPCAbilitiesDB.dungeonShowAbilitiesTooltipFrame) ~= "boolean" then
+        if type(ForeverNPCAbilitiesDB.dungeonFramelessAbilities) == "boolean" then
+            ForeverNPCAbilitiesDB.dungeonShowAbilitiesTooltipFrame = not ForeverNPCAbilitiesDB.dungeonFramelessAbilities
+        else
+            ForeverNPCAbilitiesDB.dungeonShowAbilitiesTooltipFrame = true
+        end
     end
     if type(ForeverNPCAbilitiesDB.dungeonHideNpcName) ~= "boolean" then
         ForeverNPCAbilitiesDB.dungeonHideNpcName = false
@@ -129,6 +132,9 @@ local function getDatabase()
     end
     if type(ForeverNPCAbilitiesDB.dungeonShowNpcLevels) ~= "boolean" then
         ForeverNPCAbilitiesDB.dungeonShowNpcLevels = false
+    end
+    if type(ForeverNPCAbilitiesDB.dungeonShowNpcsWithNoAbilities) ~= "boolean" then
+        ForeverNPCAbilitiesDB.dungeonShowNpcsWithNoAbilities = true
     end
     if ForeverNPCAbilitiesDB.hotkeyMode ~= "TOGGLE" then
         ForeverNPCAbilitiesDB.hotkeyMode = "HOLD"
@@ -1091,9 +1097,8 @@ local updateInstancePreview
 local dungeonLayoutDropdown = createCycleControl(
     "ForeverNPCAbilitiesDungeonLayoutDropdown",
     {
-        {value = "LIST_TOOLTIP", text = L["List and hover tooltip"]},
+        {value = "LIST_COMBINED", text = L["List"]},
         {value = "LIST_PANEL", text = L["List and ability panel"]},
-        {value = "LIST_SELECT", text = L["List and select"]},
         {value = "CLASSIC", text = L["Single NPC selector"]},
     },
     function() return getDatabase().dungeonLayout end,
@@ -1151,9 +1156,15 @@ local function createInstanceDisplayCheck(name, label, description, setting, anc
     end)
     check:SetScript("OnClick", function(self)
         getDatabase()[setting] = (not not self:GetChecked()) ~= (inverted == true)
+        if setting == "dungeonShowNpcsWithNoAbilities" then
+            getDatabase().dungeonShowNpcsWithNoAbilitiesUserChoice = true
+        end
         updateInstancePreview(true)
         if addon.UpdateDungeonWindowNpcRows then
             addon.UpdateDungeonWindowNpcRows()
+        end
+        if setting == "dungeonShowNpcsWithNoAbilities" and addon.RefreshDungeonWindowNpcList then
+            addon.RefreshDungeonWindowNpcList()
         end
         if addon.RefreshDungeonWindow then
             addon.RefreshDungeonWindow()
@@ -1195,17 +1206,25 @@ local hideInstanceKnownCheck = createInstanceDisplayCheck(
     true
 )
 
-local framelessAbilitiesCheck = CreateFrame("CheckButton", "ForeverNPCAbilitiesFramelessAbilitiesCheck", instancePanel, "InterfaceOptionsCheckButtonTemplate")
-framelessAbilitiesCheck:SetPoint("TOPLEFT", hideInstanceKnownCheck, "BOTTOMLEFT", 0, -4)
-framelessAbilitiesCheck.Text:SetText(L["Show abilities without a tooltip frame"])
-framelessAbilitiesCheck.Text:SetTextColor(1, 1, 1)
-setOptionTooltip(framelessAbilitiesCheck, L["Show abilities without a tooltip frame"],
-    L["Hide the ability tooltip border and background in the Single NPC selector and List and ability panel layouts."])
-framelessAbilitiesCheck:SetScript("OnShow", function(self)
-    self:SetChecked(getDatabase().dungeonFramelessAbilities)
+local showNpcsWithNoAbilitiesCheck = createInstanceDisplayCheck(
+    "ForeverNPCAbilitiesShowNpcsWithNoAbilitiesCheck",
+    L["Show NPCs with no abilities"],
+    L["Include NPCs for which no cataloged, listed, or learned abilities are available."],
+    "dungeonShowNpcsWithNoAbilities",
+    hideInstanceKnownCheck
+)
+
+local showAbilitiesTooltipFrameCheck = CreateFrame("CheckButton", "ForeverNPCAbilitiesFramelessAbilitiesCheck", instancePanel, "InterfaceOptionsCheckButtonTemplate")
+showAbilitiesTooltipFrameCheck:SetPoint("TOPLEFT", showNpcsWithNoAbilitiesCheck, "BOTTOMLEFT", 0, -4)
+showAbilitiesTooltipFrameCheck.Text:SetText(L["Show abilities tooltip frame"])
+showAbilitiesTooltipFrameCheck.Text:SetTextColor(1, 1, 1)
+setOptionTooltip(showAbilitiesTooltipFrameCheck, L["Show abilities tooltip frame"],
+    L["Show the ability tooltip border and background in instance window layouts."])
+showAbilitiesTooltipFrameCheck:SetScript("OnShow", function(self)
+    self:SetChecked(getDatabase().dungeonShowAbilitiesTooltipFrame)
 end)
-framelessAbilitiesCheck:SetScript("OnClick", function(self)
-    getDatabase().dungeonFramelessAbilities = not not self:GetChecked()
+showAbilitiesTooltipFrameCheck:SetScript("OnClick", function(self)
+    getDatabase().dungeonShowAbilitiesTooltipFrame = not not self:GetChecked()
     updateInstancePreview()
     if addon.UpdateDungeonWindowAppearance then
         addon.UpdateDungeonWindowAppearance()
@@ -1277,7 +1296,13 @@ local function previewMobs(parent, width, selected, expanded)
     local nextMob = previewMob({id = 11519, name = "Bazzalan"}, true, -44)
     local trashHeading = previewText(content, L["Trash mobs"], 0, -82, "GameFontHighlight")
     local trashMob = previewMob({id = 11318, name = "Ragefire Trogg"}, false, -104)
-    if not expanded then return scroll end
+    if not expanded then
+        local tooltip = CreateFrame("GameTooltip", "ForeverNPCAbilitiesInstancePreviewSelectTooltip", content, "GameTooltipTemplate")
+        tooltip:EnableMouse(false)
+        tooltip:SetClampedToScreen(false)
+        tooltip:Hide()
+        return scroll, tooltip, function() end
+    end
     local tooltip = CreateFrame("GameTooltip", "ForeverNPCAbilitiesInstancePreviewSelectTooltip", content, "GameTooltipTemplate")
     tooltip:EnableMouse(false)
     tooltip:SetClampedToScreen(false)
@@ -1331,11 +1356,17 @@ local tooltipMobScroll = previewMobs(instancePreview.listTooltip, 250)
 
 instancePreview.listSelect = CreateFrame("Frame", nil, instancePreview)
 instancePreview.listSelect:SetAllPoints()
-local selectMobScroll, selectTooltip, repositionSelectPreview = previewMobs(instancePreview.listSelect, 250, false, true)
+local selectMobScroll, selectTooltip, repositionSelectPreview = previewMobs(instancePreview.listSelect, 250, false, false)
+local combinedHint = instancePreview.listSelect:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
+combinedHint:SetPoint("BOTTOMLEFT", 14, 8)
+combinedHint:SetPoint("BOTTOMRIGHT", -16, 8)
+combinedHint:SetJustifyH("CENTER")
+combinedHint:SetText(L["Right-click: show abilities"])
+selectMobScroll:SetPoint("BOTTOMRIGHT", -16, 28)
 
 local previewRenderQueued = false
 local function queueInstancePreviewRender()
-    if previewRenderQueued or not instancePanel:IsVisible() or getDatabase().dungeonLayout == "LIST_TOOLTIP" then
+    if previewRenderQueued or not instancePanel:IsVisible() then
         return
     end
     previewRenderQueued = true
@@ -1345,28 +1376,21 @@ local function queueInstancePreviewRender()
             return
         end
         local layout = getDatabase().dungeonLayout
-        if layout == "LIST_TOOLTIP" then
+        if layout == "LIST_COMBINED" then
             return
         end
         local tooltip, scroll
         if layout == "LIST_PANEL" then
             scroll, tooltip = panelScroll, panelTooltip
-        elseif layout == "LIST_SELECT" then
-            scroll, tooltip = selectMobScroll, selectTooltip
         else
             scroll, tooltip = classicScroll, classicTooltip
         end
-        tooltip:SetOwner(layout == "LIST_SELECT" and scroll:GetScrollChild() or instancePreview, "ANCHOR_NONE")
+        tooltip:SetOwner(instancePreview, "ANCHOR_NONE")
         tooltip:SetFrameStrata(scroll:GetFrameStrata())
         tooltip:SetFrameLevel(scroll:GetFrameLevel() + 1)
         tooltip:ClearAllPoints()
-        if layout == "LIST_SELECT" then
-            tooltip:SetPoint("TOPLEFT", scroll:GetScrollChild(), "TOPLEFT", 4, -44)
-        else
-            tooltip:SetPoint("TOPLEFT", scroll, "TOPLEFT")
-        end
+        tooltip:SetPoint("TOPLEFT", scroll, "TOPLEFT")
         addon.RenderInstanceNpc(tooltip, {id = 11517, name = "Oggleflint"})
-        if layout == "LIST_SELECT" then repositionSelectPreview() end
     end)
 end
 addon.RefreshInstancePreview = queueInstancePreviewRender
@@ -1378,8 +1402,14 @@ updateInstancePreview = function(renderContents)
     end
     if database.dungeonLayout == "CLASSIC" then instancePreview.classic:Show() else instancePreview.classic:Hide() end
     if database.dungeonLayout == "LIST_PANEL" then instancePreview.listPanel:Show() else instancePreview.listPanel:Hide() end
-    if database.dungeonLayout == "LIST_TOOLTIP" then instancePreview.listTooltip:Show() else instancePreview.listTooltip:Hide() end
-    if database.dungeonLayout == "LIST_SELECT" then instancePreview.listSelect:Show() else instancePreview.listSelect:Hide() end
+    instancePreview.listTooltip:Hide()
+    if database.dungeonLayout == "LIST_COMBINED" then
+        instancePreview.listSelect:Show()
+        combinedHint:Show()
+    else
+        instancePreview.listSelect:Hide()
+        combinedHint:Hide()
+    end
     local opacity = database.dungeonBackgroundOpacity / 100
     instancePreview.Bg:SetAlpha(opacity)
     instancePreview.NineSlice:SetAlpha(opacity)
@@ -1387,9 +1417,12 @@ updateInstancePreview = function(renderContents)
     for _, scroll in ipairs({classicScroll, panelScroll, panelMobScroll, tooltipMobScroll, selectMobScroll}) do
         scroll.ScrollBar:SetAlpha(opacity)
     end
-    local abilityFrameAlpha = database.dungeonFramelessAbilities and 0 or 1
+    local abilityFrameAlpha = database.dungeonShowAbilitiesTooltipFrame ~= false and 1 or 0
     classicTooltip.NineSlice:SetAlpha(abilityFrameAlpha)
     panelTooltip.NineSlice:SetAlpha(abilityFrameAlpha)
+    if selectTooltip and selectTooltip.NineSlice then
+        selectTooltip.NineSlice:SetAlpha(abilityFrameAlpha)
+    end
     if renderContents then
         queueInstancePreviewRender()
     end

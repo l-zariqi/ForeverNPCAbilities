@@ -1,3 +1,10 @@
+## Version 1.10.1
+- Added NPC details for Hyjal Summit and Barrow Deeps in the instance window.
+- Fixed NPC portraits, ordering and details for several dungeons.
+- Consolidated the instance mob-list layouts into one List layout. The List layout supports hover previews and right-clicking to show abilities.
+- Added an option to include NPCs with no catalogued, listed, or learned abilities, and improved filtering for NPCs with available abilities.
+- Improved tooltip line font handling and minimap/localized interface text.
+
 ## Version 1.10.0
 - Added an Instance window options page with a preview and dedicated appearance settings.
 - Added three mob-list layouts: hover for abilities, a separate ability panel, and click-to-expand abilities. The original layout is now called Single NPC selector. List and hover tooltip is the default.
